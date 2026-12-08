@@ -59,7 +59,7 @@ def actualizar(cuando, tipos, distrito, publico, extras, barrio, persona=None):
     if casa:  # «cerca de mí»: primero lo más próximo al barrio de la persona
         en_lista = ordenar_por_cercania(en_lista, *store.centroides()[casa])
     nombre = store.barrios().set_index("cod_barrio")["barrio"].get(barrio, "").split(" - ")[0] if barrio else ""
-    figura = figura_mapa(store.geojson(), store.barrios(), en_mapa, barrio or casa)
+    figura = figura_mapa(store.geojson(), store.barrios(), en_mapa, barrio or casa, (barrio, store.centroides()[barrio]) if barrio else None)
     fechados, en_cartel = en_lista[~en_lista["larga_duracion"]], en_lista[en_lista["larga_duracion"]]
     n = len(en_lista)
     resumen = [html.Strong(f"{len(fechados)} con fecha" if not cartel else f"{n} eventos"), f" · {CUANDO[cuando].lower()}" + (f" · {nombre}" if nombre else "")]

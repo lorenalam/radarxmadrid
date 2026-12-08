@@ -5,6 +5,9 @@ import plotly.graph_objects as go
 from src.viz import theme
 
 CENTRO = {"lat": 40.425, "lon": -3.68}
+ZOOM_INICIAL = 10.1
+ZOOM_BARRIO = 13.6  # al elegir un barrio se ven los puntos de color
+ZOOM_PUNTOS = 12.4  # por debajo de este zoom los eventos se agrupan
 ETIQUETAS_TRAMO = ["0", "1", "2-3", "4-7", "8-15", "16+"]
 
 
@@ -16,7 +19,8 @@ def _escala_en_pasos(colores: list[str]) -> list[list]:
     return paso
 
 
-def figura_mapa(geo: dict, barrios: pd.DataFrame, eventos: pd.DataFrame, seleccionado: int | None) -> go.Figure:
+def figura_mapa(geo: dict, barrios: pd.DataFrame, eventos: pd.DataFrame, seleccionado: int | None, enfocar: tuple[int, tuple[float, float]] | None = None) -> go.Figure:
+    """enfocar = (cod_barrio, (lat, lon)): al elegir un barrio la vista se acerca a él; sin barrio, conserva el zoom del usuario."""
     por_barrio = eventos.groupby("cod_barrio").size().reindex(barrios["cod_barrio"]).fillna(0)
     tramo = pd.cut(por_barrio, bins=[-1, 0, 1, 3, 7, 15, float("inf")], labels=False)  # tramos fijos: 0, 1, 2-3, 4-7, 8-15, 16+
     fig = go.Figure()
@@ -39,18 +43,21 @@ def figura_mapa(geo: dict, barrios: pd.DataFrame, eventos: pd.DataFrame, selecci
         )
     pts = eventos[eventos["lat"].notna()]
     if len(pts):
-        for tam, color in ((17, "#FFFFFF"), (13, theme.TINTA)):
-            fig.add_trace(go.Scattermap(lat=pts["lat"], lon=pts["lon"], mode="markers", marker=dict(size=tam, color=color), hoverinfo="skip", showlegend=False))
+        # Hasta ZOOM_PUNTOS los eventos se agrupan en círculos cuyo tamaño crece con cuántos hay; al acercar, vuelven los puntos de color.
+        agrupar = lambda tam_extra, color: dict(enabled=True, maxzoom=ZOOM_PUNTOS, step=[8, 30, -1], size=[16 + tam_extra, 24 + tam_extra, 34 + tam_extra], color=color, opacity=1)
+        for extra, tam, color in ((6, 17, "#FFFFFF"), (3, 13, theme.TINTA)):
+            fig.add_trace(go.Scattermap(lat=pts["lat"], lon=pts["lon"], mode="markers", marker=dict(size=tam, color=color), cluster=agrupar(extra, color), hoverinfo="skip", showlegend=False))
         fig.add_trace(
             go.Scattermap(
                 lat=pts["lat"], lon=pts["lon"], mode="markers", showlegend=False,
-                marker=dict(size=9, color=[theme.COLOR_TIPO[g][0] for g in pts["grupo"]]),
+                marker=dict(size=9, color=[theme.COLOR_TIPO[g][0] for g in pts["grupo"]]), cluster=agrupar(0, "#FFFFFF"),
                 customdata=pts[["cod_barrio", "titulo", "grupo"]].fillna(0).values,
                 hovertemplate="<b>%{customdata[1]}</b><br>%{customdata[2]}<extra></extra>",
             )
         )
+    centro, zoom, revision = (CENTRO, ZOOM_INICIAL, "mapa") if not enfocar else ({"lat": enfocar[1][0], "lon": enfocar[1][1]}, ZOOM_BARRIO, f"mapa-{enfocar[0]}")
     fig.update_layout(
-        map=dict(style="white-bg", center=CENTRO, zoom=10.1), margin=dict(l=0, r=0, t=0, b=0),
-        uirevision="mapa", clickmode="event", showlegend=False,
+        map=dict(style="white-bg", center=centro, zoom=zoom), margin=dict(l=0, r=0, t=0, b=0),
+        uirevision=revision, clickmode="event", showlegend=False,
     )
     return fig
