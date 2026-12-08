@@ -60,6 +60,6 @@ Se genera con `PYTHONPATH=. venv/bin/python -m src.data.pipeline [--hoy AAAA-MM-
 Decisiones:
 - **Vigente** = `fecha_fin >= hoy`. Incluye exposiciones y cursos de larga duración (`larga_duracion`); los indicadores cuentan ambos (`eventos_total`) y solo los puntuales (`eventos_puntuales_total`).
 - **Público**: `publico_origen` indica si viene de `AUDIENCIA` (declarado, 39 %), se infiere de la categoría (inferido, 1 %) o no hay dato (sin_dato, 60 %). La inferencia es deliberadamente conservadora.
-- `gratuito` combina la marca del portal (`GRATUITO=1`) con el texto de precio ("gratuito", "acceso libre"): en el portal `0` significa "no marcado", no "de pago". `precio_origen` = gratuito / texto (hay importe, 74 eventos) / sin_dato (286, sin estimar).
+- `gratuito` combina la marca del portal (`GRATUITO=1`) con el texto de precio ("gratuito", "acceso libre"): en el portal `0` significa "no marcado", no "de pago". `precio_origen` = gratuito / texto (hay importe, 74 eventos) / sin_dato (286). Para estos hay un precio orientativo aparte (`precio_clase`, `p_pago`, `precio_orientativo_eur`), ver `docs/SINTETICOS.md`.
 - Eventos sin coordenadas (163) quedan con `cod_barrio` vacío.
 - 33 barrios no tienen ningún evento vigente; Sol no aparece en ningún evento del dato original.

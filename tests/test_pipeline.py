@@ -148,3 +148,19 @@ def test_precio_gratuito_texto_y_sin_dato_sin_estimar():
     assert r["precio_origen"].tolist() == ["texto", "sin_dato", "gratuito", "gratuito", "texto"]
     assert r["gratuito"].tolist() == [False, False, True, True, False]  # el texto recupera gratuitos sin marca
     assert r["precio_final_eur"].isna().tolist() == [False, True, False, False, False]  # sin_dato queda vacío
+
+
+def test_precio_orientativo_usa_sede_y_no_toca_el_dato_real():
+    from src.data import pricing
+
+    def ev(titulo, sede, origen, eur):
+        return {"titulo": titulo, "instalacion": sede, "categoria": "Música", "precio_origen": origen, "precio_eur": eur,
+                "precio_final_eur": 0.0 if origen == "gratuito" else eur}
+
+    filas = [ev(f"g{i}", "Centro Cultural", "gratuito", None) for i in range(10)]
+    filas += [ev(f"p{i}", "Teatro", "texto", 20.0) for i in range(6)]
+    filas += [ev("nuevo1", "Centro Cultural", "sin_dato", None), ev("nuevo2", "Teatro", "sin_dato", None)]
+    r = pricing.add_price_estimates(pd.DataFrame(filas)).set_index("titulo")
+    assert r.loc["nuevo1", "precio_clase"] == "probable_gratuito" and r.loc["nuevo1", "precio_orientativo_eur"] == 0
+    assert r.loc["nuevo2", "precio_clase"] == "probable_pago" and r.loc["nuevo2", "precio_orientativo_eur"] == 20.0
+    assert r.loc["p0", "precio_origen"] == "texto" and r.loc["p0", "p_pago"] == 1.0  # lo real no cambia

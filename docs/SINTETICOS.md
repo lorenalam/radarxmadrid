@@ -31,8 +31,19 @@ Objetivo: que la app sea un mock-up con contenido suficiente para gráficos, mod
 ### Por qué no se imputa el público (resultado negativo, medido)
 Se entrenó un clasificador (TF-IDF + regresión logística, validación cruzada) con los 570 eventos que declaran público. Sale una métrica excelente (F1 0,92-0,97), pero **es engañosa**: el 92 % de los declarados son de infancia o familias, así que cualquier umbral "acierta". Al aplicarlo a los vacíos etiquetaba como familiares exposiciones de pintura y un podcast. La causa es que `AUDIENCIA` solo la rellenan los eventos con un público específico: el vacío significa "sin público específico", no "dato perdido" (datos no ausentes al azar). Las reglas por palabras clave tampoco sirven (recall 51 %, falsos positivos como "Concierto de Navidad"). Se mantiene el dato real y se explica la limitación en la app.
 
-### Por qué tampoco se estima el precio
-Se probó la mediana por categoría y daba un precio a una cabalgata o a un coro de navidad en un centro sociocultural (casi seguro gratuitos), mientras otros sin importe (Teatro Circo Price, Cineteca) son claramente de pago. Ni "todo gratis" ni "mediana" es correcto: se prefiere decir "sin información".
+### Precio orientativo (decidido tras medirlo)
+La mediana por categoría fallaba, pero la **sede** sí informa: ninguno de los 730 eventos conocidos en centros culturales, socioculturales o bibliotecas es de pago; Conde Duque, Matadero o "Programación destacada" (61 %) sí. `src/data/pricing.py` estima `p_pago` con una jerarquía suavizada (mismo título -> sede -> categoría -> global) y lo traduce a `precio_clase`:
+
+| `precio_clase` | Eventos | Qué muestra la app |
+|---|---|---|
+| `probable_gratuito` (p < 0,15) | 175 | "Probablemente gratuito" |
+| `probable_pago` (p >= 0,60) | 65 | "Probablemente de pago, ~X €" |
+| `incierto` | 46 | "Por confirmar" (+ `precio_si_pago_eur` si se quiere orientar) |
+
+Validación ocultando uno a uno los 1.181 eventos con precio conocido: AUC 0,984; solo 1 de 74 eventos de pago se clasifica como probable gratuito; el 82 % de los "probable pago" lo son; error mediano del precio 3,5 € (precio mediano real 15 €). **Límite**: se valida sobre eventos que ya traen información de precio, y los que no la traen pueden comportarse distinto; por eso es *orientativo* y va en columnas aparte (`p_pago`, `precio_clase`, `precio_orientativo_eur`, `precio_si_pago_eur`) sin tocar `precio_origen` ni `precio_final_eur`.
+
+### Por qué la mediana por categoría no sirve
+Se probó primero la mediana por categoría y daba un precio a una cabalgata o a un coro de navidad en un centro sociocultural (casi seguro gratuitos), mientras otros sin importe (Teatro Circo Price, Cineteca) son claramente de pago. Ni "todo gratis" ni "mediana" es correcto: se prefiere decir "sin información".
 
 El modelo de scikit-learn que exige la asignatura irá sobre las capas simuladas (previsión semanal y ocupación), documentado como tal.
 

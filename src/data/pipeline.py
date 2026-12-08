@@ -7,13 +7,13 @@ import argparse
 import pandas as pd
 
 from src import config
-from src.data import events, geo, indicators, loaders, socioeconomic
+from src.data import events, geo, indicators, loaders, pricing, socioeconomic
 
 
 def run(today: pd.Timestamp) -> dict[str, int]:
     barrios = geo.prepare_barrios(loaders.load_barrios())
 
-    eventos = events.clean_events(loaders.load_events(), today)
+    eventos = pricing.add_price_estimates(events.clean_events(loaders.load_events(), today))
     eventos["cod_barrio"] = geo.assign_barrio(eventos, barrios)
 
     equip_raw = {n: loaders.load_equipamiento(n) for n in config.TIPOS_EQUIPAMIENTO}
