@@ -77,3 +77,23 @@ def modelo_necesidades() -> dict:
     import joblib
 
     return joblib.load(config.ROOT / "models" / "necesidades.joblib")
+
+
+@lru_cache(maxsize=1)
+def metricas() -> dict:
+    """Métricas de validación de los modelos (models/metricas.json)."""
+    return json.loads((config.ROOT / "models" / "metricas.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def resumen_datos() -> dict:
+    """Cifras para la página de metodología, calculadas de los datos reales."""
+    todos = pd.read_csv(config.PROCESSED / "eventos.csv", usecols=["larga_duracion", "cod_barrio"])
+    return {
+        "eventos": len(todos),
+        "puntuales": int((~todos["larga_duracion"]).sum()),
+        "larga": int(todos["larga_duracion"].sum()),
+        "barrios": len(barrios()),
+        "habitantes": int(barrios()["pob_total"].sum()),
+        "equipamientos": len(pd.read_csv(config.PROCESSED / "equipamientos.csv")),
+    }
