@@ -5,7 +5,7 @@ Los datos son **reales, limpios y suficientes** para la vista del vecino. Para l
 
 ## Lo que está bien
 - Padrón: 3.541.885 habitantes, 131 barrios, sin nulos; los 4 tramos de edad suman el total.
-- Eventos -> barrio por coordenadas: 100 % de los 1.304 eventos con coordenadas caen en un barrio. El distrito original coincide con el asignado (las "discrepancias" son solo de formato: `SAN BLAS-CANILLEJAS` vs `San Blas - Canillejas`; 2 filas traen el literal `DISTRITO`).
+- Eventos -> barrio por coordenadas. Que los 1.304 puntos caigan dentro de algún barrio solo descarta coordenadas absurdas (los barrios cubren toda la ciudad). La validación real es el distrito: el original coincide con el asignado en 1.302 de 1.304 (comparando sin formato); las 2 restantes traen el literal `DISTRITO` en el dato original. No se puede validar el barrio, porque su nombre original viene abreviado.
 - Equipamientos: 276, todos con barrio, sin duplicados.
 - `eventos_estructura.pdf` leído: confirma `AUDIENCIA` = "tipo de usuario al que se dirige" y `LARGA-DURACION` = talleres/exposiciones.
 
