@@ -25,11 +25,14 @@ Objetivo: que la app sea un mock-up con contenido suficiente para gráficos, mod
 | Hueco | Resultado | Marca |
 |---|---|---|
 | 60 % de eventos sin público | **Probado y descartado** (ver abajo). Lo vacío se trata como "público general / sin especificar" | `publico_origen = "sin_dato"` |
-| 83 % de eventos de pago sin importe | Mediana de su categoría (la global si no hay) | `precio_origen = "estimado"` (74 `texto`, 309 `estimado`, 1.084 `gratuito`) |
+| Precio de los eventos no marcados como gratuitos | **No se estima.** `GRATUITO = 0` significa "no marcado", no "de pago". Si el texto de precio dice "gratuito" se recupera como gratuito; si trae importe se usa; si no, queda `sin_dato` (1.107 `gratuito`, 74 `texto`, 286 `sin_dato`) | `precio_origen` |
 | 163 eventos sin ubicación | No inventar sede: quedan fuera del mapa y se cuentan como "sin sede" | - |
 
 ### Por qué no se imputa el público (resultado negativo, medido)
 Se entrenó un clasificador (TF-IDF + regresión logística, validación cruzada) con los 570 eventos que declaran público. Sale una métrica excelente (F1 0,92-0,97), pero **es engañosa**: el 92 % de los declarados son de infancia o familias, así que cualquier umbral "acierta". Al aplicarlo a los vacíos etiquetaba como familiares exposiciones de pintura y un podcast. La causa es que `AUDIENCIA` solo la rellenan los eventos con un público específico: el vacío significa "sin público específico", no "dato perdido" (datos no ausentes al azar). Las reglas por palabras clave tampoco sirven (recall 51 %, falsos positivos como "Concierto de Navidad"). Se mantiene el dato real y se explica la limitación en la app.
+
+### Por qué tampoco se estima el precio
+Se probó la mediana por categoría y daba un precio a una cabalgata o a un coro de navidad en un centro sociocultural (casi seguro gratuitos), mientras otros sin importe (Teatro Circo Price, Cineteca) son claramente de pago. Ni "todo gratis" ni "mediana" es correcto: se prefiere decir "sin información".
 
 El modelo de scikit-learn que exige la asignatura irá sobre las capas simuladas (previsión semanal y ocupación), documentado como tal.
 

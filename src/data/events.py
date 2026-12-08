@@ -59,19 +59,23 @@ def _precio_eur(precio: object) -> float | None:
     return float(m.group(1).replace(",", ".")) if m else None
 
 
-def _con_precio_final(df: pd.DataFrame) -> pd.DataFrame:
-    """Añade `precio_final_eur` y `precio_origen` (gratuito / texto / estimado).
+_TEXTO_GRATIS = re.compile(r"gratuit|acceso libre|entrada libre|libre hasta", flags=re.IGNORECASE)
 
-    Los eventos de pago sin importe en el texto reciben la mediana de su categoría
-    (o la global) y quedan marcados como `estimado`.
+
+def _con_precio(df: pd.DataFrame) -> pd.DataFrame:
+    """Normaliza gratuidad y precio sin inventar importes.
+
+    `GRATUITO = 0` en el portal significa "no marcado", no "de pago": si el texto de precio dice
+    que es gratuito (y no trae importe) se considera gratuito. `precio_origen` toma tres valores:
+    gratuito, texto (hay importe) y sin_dato (no se sabe; NO se estima).
     """
-    mediana_categoria = df.groupby("categoria")["precio_eur"].transform("median")
-    estimado = mediana_categoria.fillna(df["precio_eur"].median())
-    origen = pd.Series("estimado", index=df.index)
+    dice_gratis = df["precio_texto"].fillna("").str.contains(_TEXTO_GRATIS) & df["precio_eur"].isna()
+    gratuito = df["gratuito"] | dice_gratis
+    origen = pd.Series("sin_dato", index=df.index)
     origen[df["precio_eur"].notna()] = "texto"
-    origen[df["gratuito"]] = "gratuito"
-    final = df["precio_eur"].where(df["precio_eur"].notna(), estimado).where(~df["gratuito"], 0.0)
-    return df.assign(precio_final_eur=final.round(2), precio_origen=origen)
+    origen[gratuito] = "gratuito"
+    final = df["precio_eur"].where(~gratuito, 0.0)  # NaN si no se sabe
+    return df.assign(gratuito=gratuito, precio_final_eur=final, precio_origen=origen)
 
 
 def clean_events(raw: pd.DataFrame, today: pd.Timestamp) -> pd.DataFrame:
@@ -109,4 +113,4 @@ def clean_events(raw: pd.DataFrame, today: pd.Timestamp) -> pd.DataFrame:
         }
     )
     vigentes = out[out["fecha_fin"] >= today.normalize()].reset_index(drop=True)
-    return _con_precio_final(vigentes)
+    return _con_precio(vigentes)

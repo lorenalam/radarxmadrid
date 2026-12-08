@@ -136,14 +136,15 @@ def test_socioeconomico_toma_el_ultimo_ano_y_traduce_codigos():
     assert fila["pct_estudios_superiores"] == 25.0
 
 
-def test_precio_final_gratuito_texto_y_estimado():
+def test_precio_gratuito_texto_y_sin_dato_sin_estimar():
     df = pd.DataFrame(
         {
-            "categoria": ["Música", "Música", "Música", "Cine"],
-            "precio_eur": [10.0, 20.0, None, None],
-            "gratuito": [False, False, False, True],
+            "precio_texto": ["18 euros", None, "Entrada gratuita", None, "Gratuito con la compra de 5 euros"],
+            "precio_eur": [18.0, None, None, None, 5.0],
+            "gratuito": [False, False, False, True, False],
         }
     )
-    r = events._con_precio_final(df)
-    assert r["precio_origen"].tolist() == ["texto", "texto", "estimado", "gratuito"]
-    assert r["precio_final_eur"].tolist() == [10.0, 20.0, 15.0, 0.0]  # mediana de Música = 15
+    r = events._con_precio(df)
+    assert r["precio_origen"].tolist() == ["texto", "sin_dato", "gratuito", "gratuito", "texto"]
+    assert r["gratuito"].tolist() == [False, False, True, True, False]  # el texto recupera gratuitos sin marca
+    assert r["precio_final_eur"].isna().tolist() == [False, True, False, False, False]  # sin_dato queda vacío
