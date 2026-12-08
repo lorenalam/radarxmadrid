@@ -38,5 +38,5 @@ def panel_planificador() -> html.Section:
             ),
             html.Div([html.Button("Descargar plan (CSV)", id="pl-descargar", n_clicks=0, className="boton"), dcc.Download(id="pl-descarga")], className="plan-pie"),
         ],
-        className="panel plan",
+        className="panel plan plan-herramienta",
     )

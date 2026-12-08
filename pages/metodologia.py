@@ -18,7 +18,7 @@ def _layout() -> html.Main:
     tipos = store.tipologia()
     return html.Main(
         [
-            html.Div([html.H2("De dónde salen los datos y qué es real"), html.P("Cada cifra de la app lleva una etiqueta que dice si es dato oficial, estimación o simulación.", className="nota")]),
+            html.Div([html.H2("De dónde salen los datos y qué es real"), html.P("Cada cifra de la app lleva una etiqueta que dice si es dato oficial, estimación o simulación.", className="nota")], className="banner"),
             seccion(
                 "Cuatro tipos de dato, siempre con la misma marca",
                 html.Div(
@@ -65,17 +65,19 @@ def _layout() -> html.Main:
                             "Afluencia prevista", "¿Cuánto se llenará un evento? Se muestra como «Suele llenarse» en la lista de vecinos.",
                             [("Error medio", f"{_es(a['mae_validacion_pct'], 1)} puntos"), ("Línea base", f"{_es(a['mae_base_pct'], 1)} puntos"), ("Eventos", _es(a["n_eventos"]))],
                             "Aprende de una ocupación simulada: reproduce las reglas con las que se generó, no la realidad. Validado por sede, nunca con una sede ya vista.",
+                            acento="#0072B2",
                         ),
                         modelo(
                             "Actividades que le corresponden a cada barrio", "Si el total de la oferta se repartiera según la necesidad, ¿cuántas actividades de cada tipo le tocarían a cada barrio y edad?",
                             [("R² en barrios no vistos", _es(n["r2_barrios_no_vistos"], 2)), ("Solo por población", _es(n["r2_base_solo_poblacion"], 2)), ("Elasticidad", _es(n["elasticidad_poblacion"], 2))],
                             "No es una previsión: aplica un criterio de reparto equitativo sobre una demanda simulada. El deslizador del Ayuntamiento cambia la población y recalcula con este modelo.",
+                            acento="#D55E00",
                         ),
                         modelo(
                             "Tipos de barrio", "¿Qué barrios se parecen? Agrupa los barrios por su perfil real y compara su oferta con la de sus parecidos.",
                             [("Tipos (K-Means)", _es(tipos.k)), ("Silhouette", _es(tipos.silhouette, 2)), ("Barrios", _es(len(tipos.barrios)))],
                             "Agrupa con datos reales (edad, renta, paro, estudios, extranjeros, densidad). Una silhouette de 0,3 es modesta: los barrios forman un continuo y los tipos simplifican. La oferta no entra en el agrupamiento.",
-                            origen="real",
+                            origen="real", acento="#009E73",
                         ),
                     ],
                     className="met-rejilla met-rejilla-2",

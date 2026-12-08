@@ -56,5 +56,5 @@ def panel_tipos() -> html.Section:
             html.P(id="tp-texto", className="resumen-escenario"),
             html.Div(dcc.Graph(id="tp-parecidos", config=_GRAFICO), role="img", **{"aria-label": "Oferta por 1.000 habitantes del barrio elegido frente a los cinco barrios más parecidos."}),
         ],
-        className="panel plan",
+        className="panel plan panel-pizarra",
     )

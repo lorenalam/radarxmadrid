@@ -177,3 +177,34 @@ a { color: inherit; }
 .esq-corta { width: 60%; }
 @keyframes pulso { 50% { background: #EEF0F1; } }
 @media (prefers-reduced-motion: reduce) { .esq-fecha, .esq-linea { animation: none; } }
+
+/* Color en Ayuntamiento y Metodología. Oro: faltan / atención. Pizarra: contexto o sobran. Los acentos de tipo de dato y de modelo no codifican datos. */
+.banner { background: var(--signal); border: var(--borde); padding: 14px 16px; }
+.banner h2 { margin: 0; }
+.banner .nota { color: var(--ink); margin: 4px 0 0; }
+.ay-cabecera.banner .selector { background: var(--card); }
+.panel-oro { border-top: 12px solid var(--signal); }
+.panel-pizarra { border-top: 12px solid #9AA5AE; }
+.plan-herramienta { border-top: 12px solid var(--signal); background: #FFF6D6; }
+.kpi-acento { border-top: 10px solid var(--acento); }
+
+.met-seccion { border-top: 12px solid var(--sec, var(--signal)); }
+.met-seccion:nth-of-type(6n+1) { --sec: #E8B000; }
+.met-seccion:nth-of-type(6n+2) { --sec: #56B4E9; }
+.met-seccion:nth-of-type(6n+3) { --sec: #009E73; }
+.met-seccion:nth-of-type(6n+4) { --sec: #0072B2; }
+.met-seccion:nth-of-type(6n+5) { --sec: #CC79A7; }
+.met-seccion:nth-of-type(6n+6) { --sec: #D55E00; }
+.met-origen { position: relative; padding-top: 22px; background: var(--card); }
+.met-origen::before { content: ""; position: absolute; left: -2px; right: -2px; top: -2px; height: 10px; background: var(--ink); }
+.met-origen-orientativo::before { background: #9AA5AE; }
+.met-origen-simulado::before { background: var(--signal); }
+.met-origen-simulado { background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(16, 24, 32, .05) 8px 10px); }
+.met-origen-mixto::before { background: linear-gradient(90deg, var(--ink) 50%, var(--signal) 50%); }
+.met-modelo { border-top: 10px solid var(--acento, var(--ink)); background: var(--card); }
+.met-tabla th { background: #FFF6D6; }
+.met-tabla tbody tr:nth-child(even) { background: #F6F7F8; }
+ol.met-lista { list-style: none; padding-left: 0; counter-reset: paso; }
+ol.met-lista li { counter-increment: paso; position: relative; padding-left: 42px; min-height: 30px; }
+ol.met-lista li::before { content: counter(paso); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; background: var(--signal); border: var(--borde-fino); font-family: var(--font-display); font-weight: 800; }
+.plan-herramienta .plan-graficos > div { background: var(--card); border: var(--borde-fino); padding: 4px 14px 10px; }
