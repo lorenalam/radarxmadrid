@@ -125,3 +125,72 @@ def plan_curva(curvas: dict[str, pd.DataFrame], nombres: dict[str, str], n: int,
     fig.update_yaxes(title=dict(text="Barrios con déficit", standoff=12), rangemode="tozero", automargin=True, ticklabelstandoff=8)
     fig.update_layout(margin=dict(l=8, r=16, t=40, b=8), height=360, legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0))
     return fig
+
+
+TONOS_TIPO = ["#101820", "#4D4D4D", "#777777", "#BDBDBD", "#E4E4E4"]  # de más a menos renta: más oscuro, más renta
+
+
+def mapa_tipos(geo: dict, t) -> go.Figure:
+    """Mapa de Madrid coloreado por tipo de barrio (los tipos van de más a menos renta)."""
+    b = t.barrios
+    n = len(t.perfiles)
+    fig = go.Figure(
+        go.Choroplethmap(
+            geojson=geo, featureidkey="properties.cod_barrio", locations=b["cod_barrio"], z=b["tipo"], zmin=1, zmax=n,
+            colorscale=_escala_tipos(n), showscale=False, marker=dict(line=dict(color="#FFFFFF", width=0.6)),
+            customdata=list(zip(b["nombre_tipo"], b["tipo"])), hovertemplate="<b>%{text}</b><br>%{customdata[0]}<extra></extra>", text=b["cod_barrio"].map(_nombres_barrio()),
+        )
+    )
+    fig.update_layout(map=dict(style="white-bg", center={"lat": 40.425, "lon": -3.68}, zoom=9.4), margin=dict(l=0, r=0, t=0, b=0), uirevision="tipos")
+    return fig
+
+
+def _escala_tipos(n: int) -> list[list]:
+    """Escala en escalones: un tono fijo por tipo."""
+    tonos = [TONOS_TIPO[round(i * (len(TONOS_TIPO) - 1) / max(n - 1, 1))] for i in range(n)]
+    pasos = []
+    for i, c in enumerate(tonos):
+        pasos += [[i / n, c], [(i + 1) / n, c]]
+    return pasos
+
+
+def _nombres_barrio() -> pd.Series:
+    from src.data import store
+
+    return store.barrios().set_index("cod_barrio")["barrio"].str.split(" - ").str[0]
+
+
+def tipos_brecha(resumen: pd.DataFrame) -> go.Figure:
+    """Brecha mediana por barrio en cada tipo: oro si faltan actividades, pizarra si sobran."""
+    r = resumen.iloc[::-1]
+    colores = [theme.SENAL if v < 0 else "#9AA5AE" for v in r["brecha_mediana"]]
+    fig = go.Figure(
+        go.Bar(
+            x=r["brecha_mediana"], y=[f"Tipo {i}" for i in r.index], orientation="h", marker=dict(color=colores, line=dict(color=theme.TINTA, width=2)),
+            text=[f"{v:+.1f}" for v in r["brecha_mediana"]], textposition="outside", cliponaxis=False,
+            customdata=list(zip(r["nombre"], r["barrios"], r["pct_deficit"])),
+            hovertemplate="<b>Tipo %{y}</b><br>%{customdata[0]}<br>%{customdata[1]} barrios, %{customdata[2]:.0f} % con déficit<extra></extra>",
+        )
+    )
+    fig.add_vline(x=0, line=dict(color=theme.TINTA, width=2))
+    fig.update_xaxes(title=dict(text="Actividades que faltan (−) o sobran (+) en el barrio típico", standoff=16), zeroline=False, automargin=True, ticklabelstandoff=6)
+    fig.update_yaxes(automargin=True, ticklabelstandoff=12)
+    fig.update_layout(margin=dict(l=8, r=40, t=12, b=8), height=330, bargap=0.35)
+    return fig
+
+
+def parecidos_barras(d: pd.DataFrame) -> go.Figure:
+    """Oferta por 1.000 habitantes del barrio elegido (negro) frente a los barrios más parecidos."""
+    d = d.iloc[::-1]
+    colores = [theme.TINTA if e else "#BDBDBD" for e in d["elegido"]]
+    fig = go.Figure(
+        go.Bar(
+            x=d["reales_por_1000"], y=[_corto(b, 26) for b in d["barrio"]], orientation="h", marker=dict(color=colores, line=dict(color=theme.TINTA, width=2)),
+            text=[f"{v:.2f}" for v in d["reales_por_1000"]], textposition="outside", cliponaxis=False,
+            hovertemplate="<b>%{y}</b><br>%{x:.2f} actividades por 1.000 habitantes<extra></extra>",
+        )
+    )
+    fig.update_xaxes(title=dict(text="Actividades de las próximas 5 semanas por 1.000 habitantes", standoff=16), automargin=True, ticklabelstandoff=6, rangemode="tozero")
+    fig.update_yaxes(automargin=True, ticklabelstandoff=12)
+    fig.update_layout(margin=dict(l=8, r=48, t=12, b=8), height=360, bargap=0.35)
+    return fig

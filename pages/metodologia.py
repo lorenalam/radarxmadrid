@@ -15,6 +15,7 @@ def _es(n: float, decimales: int = 0) -> str:
 def _layout() -> html.Main:
     d, m = store.resumen_datos(), store.metricas()
     a, n = m["afluencia"], m["necesidades"]
+    tipos = store.tipologia()
     return html.Main(
         [
             html.Div([html.H2("De dónde salen los datos y qué es real"), html.P("Cada cifra de la app lleva una etiqueta que dice si es dato oficial, estimación o simulación.", className="nota")]),
@@ -57,7 +58,7 @@ def _layout() -> html.Main:
                 ),
             ),
             seccion(
-                "Dos modelos de scikit-learn",
+                "Tres modelos de scikit-learn",
                 html.Div(
                     [
                         modelo(
@@ -70,10 +71,16 @@ def _layout() -> html.Main:
                             [("R² en barrios no vistos", _es(n["r2_barrios_no_vistos"], 2)), ("Solo por población", _es(n["r2_base_solo_poblacion"], 2)), ("Elasticidad", _es(n["elasticidad_poblacion"], 2))],
                             "No es una previsión: aplica un criterio de reparto equitativo sobre una demanda simulada. El deslizador del Ayuntamiento cambia la población y recalcula con este modelo.",
                         ),
+                        modelo(
+                            "Tipos de barrio", "¿Qué barrios se parecen? Agrupa los barrios por su perfil real y compara su oferta con la de sus parecidos.",
+                            [("Tipos (K-Means)", _es(tipos.k)), ("Silhouette", _es(tipos.silhouette, 2)), ("Barrios", _es(len(tipos.barrios)))],
+                            "Agrupa con datos reales (edad, renta, paro, estudios, extranjeros, densidad). Una silhouette de 0,3 es modesta: los barrios forman un continuo y los tipos simplifican. La oferta no entra en el agrupamiento.",
+                            origen="real",
+                        ),
                     ],
                     className="met-rejilla met-rejilla-2",
                 ),
-                nota="Se entrenan en el pipeline y se validan agrupando por sede o por barrio, para no medir con datos ya vistos.",
+                nota="Los dos primeros se entrenan en el pipeline y se validan agrupando por sede o por barrio, para no medir con datos ya vistos. El tercero no predice: agrupa los 131 barrios al arrancar la app (tarda milisegundos).",
             ),
             seccion(
                 "Lo que probamos y descartamos",

@@ -29,3 +29,13 @@ Dos modelos de scikit-learn, entrenados con `PYTHONPATH=. venv/bin/python -m src
 
 ## Lo que se ha descartado y por qué
 Ver `docs/AUDITORIA.md` (la oferta no sigue a la población, por lo que un "déficit" predicho no es defendible) y `docs/SINTETICOS.md` (el clasificador de público falla por datos no ausentes al azar). El precio orientativo (`src/data/pricing.py`) es una estimación jerárquica validada con datos reales (AUC 0,98), no un modelo de aprendizaje.
+
+
+## Tercer modelo: tipos de barrio (K-Means)
+
+`src/models/typology.py`. Agrupa los 131 barrios por perfil real: % de 0-14, 15-29 y 65+, renta por persona, paro, estudios superiores, % de población extranjera y densidad (estandarizados). El número de tipos (3 a 6) se elige por silhouette, descartando agrupamientos con algún tipo de menos de 8 barrios; sale k = 5 con silhouette 0,29. Los tipos se numeran de más a menos renta y se nombran por su nivel de renta y su rasgo no económico más marcado.
+
+- La oferta de eventos **no** entra en el agrupamiento: se compara después (brecha mediana por tipo y barrios más parecidos).
+- Es una simplificación: una silhouette de 0,29 indica que los barrios forman un continuo, no grupos separados.
+- Datos de entrada reales (padrón, renta); la brecha que se compara mezcla eventos reales con demanda simulada.
+- No se guarda en disco: se calcula al arrancar la app (131 filas, milisegundos, semilla fija).

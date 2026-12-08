@@ -4,8 +4,10 @@ from dash import Input, Output, State, ctx, dcc, html, no_update
 
 from src.components.kpi import chip_origen, kpi
 from src.components.planner import panel_planificador
+from src.components.tipos import panel_tipos
 from src.data import store
 from src.logic import gap, planner
+from src.logic import typology as logica_tipos
 from src.viz import gap as fig_gap
 
 dash.register_page(__name__, path="/ayuntamiento", title="RadarXmadrid · Ayuntamiento")
@@ -68,6 +70,7 @@ layout = html.Main(
             ],
             className="ay-fila ay-fila-2",
         ),
+        panel_tipos(),
         panel_planificador(),
         dcc.Store(id="ay-barrio"),
     ],
@@ -169,3 +172,21 @@ def descargar(_clics, distrito, n, tipo, estrategia):
     tabla = planner.plan_por_barrio(seqs[estrategia], n)
     tabla["total"] = tabla.sum(axis=1)
     return dcc.send_data_frame(tabla.reset_index().to_csv, "plan_actuaciones.csv", index=False)
+
+
+@dash.callback(
+    Output("tp-titulo", "children"), Output("tp-texto", "children"), Output("tp-parecidos", "figure"),
+    Input("ay-barrio", "data"), Input("ay-distrito", "value"),
+)
+def barrios_parecidos(elegido, distrito):
+    sel = gap.barrio_efectivo(_df(distrito), elegido)
+    t, brecha = store.tipologia(), store.brecha()
+    d = logica_tipos.con_parecidos(t, brecha, sel)
+    nombre, propio = d.iloc[0]["barrio"], d.iloc[0]["reales_por_1000"]
+    media = d.iloc[1:]["reales_por_1000"].mean()
+    tipo = t.perfiles.loc[d.iloc[0]["tipo"], "nombre"]
+    if media > 0 and propio < media:
+        texto = f"{nombre} ({tipo.lower()}) tiene {propio:.2f} actividades por 1.000 habitantes; los barrios que más se le parecen, {media:.2f} de media."
+    else:
+        texto = f"{nombre} ({tipo.lower()}) tiene {propio:.2f} actividades por 1.000 habitantes; los barrios que más se le parecen, {media:.2f} de media: no destaca por tener menos."
+    return f"{nombre} frente a los barrios que más se le parecen", texto, fig_gap.parecidos_barras(d)

@@ -89,6 +89,14 @@ def modelo_necesidades() -> dict:
 
 
 @lru_cache(maxsize=1)
+def tipologia():
+    """Tipos de barrio (K-Means sobre el perfil social). Se calcula una vez al arrancar: son 131 barrios y tarda milisegundos."""
+    from src.models import typology
+
+    return typology.ajustar(barrios())
+
+
+@lru_cache(maxsize=1)
 def metricas() -> dict:
     """Métricas de validación de los modelos (models/metricas.json)."""
     return json.loads((config.ROOT / "models" / "metricas.json").read_text(encoding="utf-8"))
