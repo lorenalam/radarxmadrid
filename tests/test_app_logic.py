@@ -71,3 +71,13 @@ def test_seleccion_de_barrio_alterna():
     assert vecinos.elegir_barrio(click, 401) is None
     punto = {"points": [{"customdata": [402, "t", "Música"]}]}
     assert vecinos.elegir_barrio(punto, None) == 402
+
+
+def test_pagina_metodologia_usa_datos_reales():
+    import app  # noqa: F401
+    from pages import metodologia
+
+    d = store.resumen_datos()
+    assert d["barrios"] == 131 and d["puntuales"] + d["larga"] == d["eventos"]
+    texto = str(metodologia.layout())
+    assert "Afluencia prevista" in texto and "CC BY 4.0" in texto and str(d["barrios"]) in texto
