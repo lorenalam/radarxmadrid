@@ -36,9 +36,13 @@ def filtrar(
     accesible: bool = False,
     precio_max: float | None = None,
     franja: str | None = None,
+    en_cartel: bool = False,
 ) -> pd.DataFrame:
-    """Devuelve los eventos que cumplen todos los filtros activos."""
-    m = (df["fecha_inicio"] >= rango[0]) & (df["fecha_inicio"] <= rango[1])
+    """Devuelve los eventos que cumplen todos los filtros activos. Los de larga duración solo entran con en_cartel."""
+    puntual = ~df["larga_duracion"]
+    m = puntual & (df["fecha_inicio"] >= rango[0]) & (df["fecha_inicio"] <= rango[1])
+    if en_cartel:  # larga duración: vale si está abierta en algún día del rango
+        m |= df["larga_duracion"] & (df["fecha_inicio"] <= rango[1]) & (df["fecha_fin"] >= rango[0])
     if grupos:
         m &= df["grupo"].isin(grupos)
     if distrito:

@@ -22,7 +22,7 @@ def barra_filtros(distritos: list[str], personas: list[str]) -> html.Details:
                     dcc.RadioItems(id="f-cuando", options=[{"label": v, "value": k} for k, v in CUANDO.items()], value="semana", className="chips chips-uno", inline=True),
                     dcc.Dropdown(id="f-distrito", options=distritos, placeholder="Distrito", className="selector"),
                     dcc.Dropdown(id="f-publico", options=[{"label": v, "value": k} for k, v in PUBLICOS.items()], placeholder="Público", className="selector"),
-                    dcc.Checklist(id="f-extras", options=[{"label": "Gratis", "value": "gratis"}, {"label": "Accesible", "value": "accesible"}], value=[], className="chips", inline=True),
+                    dcc.Checklist(id="f-extras", options=[{"label": "Gratis", "value": "gratis"}, {"label": "Accesible", "value": "accesible"}, {"label": "En cartel", "value": "cartel"}], value=[], className="chips", inline=True),
                 ],
                 className="fila-filtros",
             ),

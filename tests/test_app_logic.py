@@ -12,8 +12,9 @@ def ev():
     return store.eventos()
 
 
-def test_eventos_solo_puntuales_y_con_tipo(ev):
-    assert not ev["larga_duracion"].any()
+def test_eventos_con_tipo_y_fecha_de_referencia(ev):
+    assert ev["larga_duracion"].any() and (~ev["larga_duracion"]).any()
+    assert store.fecha_referencia() == ev.loc[~ev["larga_duracion"], "fecha_inicio"].min()
     assert ev["grupo"].notna().all() and ev["grupo"].nunique() <= 7
 
 
@@ -112,3 +113,29 @@ def test_orden_por_cercania(ev):
     lat, lon = store.centroides()[205]
     orden = ordenar_por_cercania(ev.dropna(subset=["lat"]), lat, lon)
     assert (orden["distancia_km"].diff().dropna() >= -1e-9).all()
+
+
+def test_en_cartel_suma_los_de_larga_duracion(ev):
+    rango = rango_fechas("semana", store.fecha_referencia())
+    sin = filtrar(ev, rango)
+    con = filtrar(ev, rango, en_cartel=True)
+    assert not sin["larga_duracion"].any() and len(con) > len(sin)
+    larga = con[con["larga_duracion"]]
+    assert (larga["fecha_inicio"] <= rango[1]).all() and (larga["fecha_fin"] >= rango[0]).all()
+
+
+def test_lista_separa_con_fecha_y_en_cartel():
+    import app  # noqa: F401
+    from pages import vecinos
+
+    _, lista, resumen, _ = vecinos.actualizar("semana", [], None, None, ["cartel"], None)
+    assert "En cartel estos días" in str(lista) and "en cartel" in str(resumen)
+    _, lista, resumen, _ = vecinos.actualizar("semana", [], None, None, [], None)
+    assert "En cartel estos días" not in str(lista) and "actívalas" in str(resumen)
+
+
+def test_texto_dias_de_apertura():
+    from src.logic.format import dias_apertura
+
+    assert dias_apertura("L,M,X,J,V,S,D") == "Todos los días"
+    assert dias_apertura("J") == "Abre: J" and dias_apertura(None) == ""

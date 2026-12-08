@@ -18,9 +18,16 @@ def tarjeta_evento(row) -> html.Article:
         etiquetas.append(html.Span("Suele llenarse · simulado", className="chip chip-sim"))
     lugar = ", ".join(x for x in (str(row["instalacion"]) if str(row["instalacion"]) != "nan" else "", row["barrio_corto"]) if x)
     titulo = html.A(row["titulo"], href=row["url"], target="_blank", rel="noopener") if isinstance(row.get("url"), str) else row["titulo"]
+    if row["larga_duracion"]:
+        dias = fmt.dias_apertura(row.get("dias_apertura"))
+        if dias:
+            etiquetas.append(html.Span(dias, className="chip"))
+        tile = [html.Small("Hasta", className="hasta"), fmt.fecha_corta(row["fecha_fin"]), html.Small("En cartel")]
+    else:
+        tile = [fmt.fecha_corta(row["fecha_inicio"]), html.Small(fmt.hora(row))]
     return html.Article(
         [
-            html.Div([fmt.fecha_corta(row["fecha_inicio"]), html.Small(fmt.hora(row))], className="fecha", style={"background": relleno, "color": texto}),
+            html.Div(tile, className="fecha", style={"background": relleno, "color": texto}),
             html.Div([html.H3(titulo), html.P(lugar), html.Div(etiquetas, className="etiquetas")]),
         ],
         className="evento",

@@ -35,9 +35,9 @@ def geojson() -> dict:
 
 @lru_cache(maxsize=1)
 def eventos() -> pd.DataFrame:
-    """Eventos puntuales con barrio, distrito, tipo visual y afluencia prevista (simulada)."""
+    """Eventos (puntuales y de larga duración) con barrio, distrito, tipo visual y afluencia prevista (simulada)."""
     df = pd.read_csv(config.PROCESSED / "eventos.csv", parse_dates=["fecha_inicio", "fecha_fin"])
-    df = df[~df["larga_duracion"]].copy()
+    df = df.copy()
     b = barrios().set_index("cod_barrio")
     df["barrio"] = df["cod_barrio"].map(b["barrio"]).fillna("")
     df["barrio_corto"] = df["barrio"].str.split(" - ").str[0]
@@ -46,12 +46,13 @@ def eventos() -> pd.DataFrame:
     df["precio_num"] = _precio_numerico(df)
     afluencia = pd.read_csv(config.ROOT / "data" / "synthetic" / "afluencia_prevista.csv")[["id", "nivel"]]
     df = df.merge(afluencia.rename(columns={"nivel": "afluencia"}), on="id", how="left")
-    return df.sort_values(["fecha_inicio", "hora_inicio"], na_position="last").reset_index(drop=True)
+    return df.sort_values(["larga_duracion", "fecha_inicio", "hora_inicio"], na_position="last").reset_index(drop=True)
 
 
 def fecha_referencia() -> pd.Timestamp:
-    """Día de la foto de datos: primer día con eventos. La app lo trata como 'hoy' para ser reproducible."""
-    return eventos()["fecha_inicio"].min()
+    """Día de la foto de datos: primer día con eventos puntuales. La app lo trata como 'hoy' para ser reproducible."""
+    ev = eventos()
+    return ev.loc[~ev["larga_duracion"], "fecha_inicio"].min()
 
 
 def unir_grupo(grupo: pd.Series) -> pd.Series:

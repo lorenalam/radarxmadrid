@@ -23,3 +23,11 @@ def fecha_corta(fecha: pd.Timestamp) -> str:
 def hora(row) -> str:
     h = row["hora"]
     return str(h)[:5] if pd.notna(h) else "Sin hora"
+
+
+def dias_apertura(codigos) -> str:
+    """«Todos los días» o «Abre: M X J…» a partir de los códigos L,M,X,J,V,S,D."""
+    if not isinstance(codigos, str) or not codigos:
+        return ""
+    dias = codigos.split(",")
+    return "Todos los días" if len(dias) == 7 else "Abre: " + " ".join(dias)
