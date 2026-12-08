@@ -205,3 +205,14 @@ ol.met-lista { list-style: none; padding-left: 0; counter-reset: paso; }
 ol.met-lista li { counter-increment: paso; position: relative; padding-left: 42px; min-height: 30px; }
 ol.met-lista li::before { content: counter(paso); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; display: grid; place-items: center; background: var(--signal); border: var(--borde-fino); font-family: var(--font-display); font-weight: 800; }
 .plan-herramienta .plan-graficos > div { background: var(--card); border: var(--borde-fino); padding: 4px 14px 10px; }
+
+/* Ayuntamiento: adornos de colores variados (las gráficas conservan su significado) */
+.banner-azul { background: #0072B2; color: #fff; }
+.banner-azul h2 { color: #fff; }
+.panel-verde { border-top: 12px solid #009E73; }
+.panel-cielo { border-top: 12px solid #56B4E9; }
+.panel-bermellon { border-top: 12px solid #D55E00; }
+.panel-rosa { border-top: 12px solid #CC79A7; }
+.panel-azul { border-top: 12px solid #0072B2; }
+.plan-herramienta { border-top-color: #0072B2; background: #E6F1F8; }
+.banner-azul .chip { color: var(--ink); background: var(--card); }

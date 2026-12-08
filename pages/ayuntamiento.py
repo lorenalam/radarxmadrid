@@ -29,7 +29,7 @@ layout = html.Main(
                 chip_origen("mixto", _AYUDA),
                 dcc.Dropdown(id="ay-distrito", options=_DISTRITOS, placeholder="Todos los distritos", className="selector"),
             ],
-            className="ay-cabecera banner",
+            className="ay-cabecera banner banner-azul",
         ),
         html.Div(id="ay-kpis", className="kpis"),
         html.Div(
@@ -37,19 +37,19 @@ layout = html.Main(
                 html.Section(
                     [html.H3("Barrios con más déficit, por tipo de actividad"), html.P("Actividades de las próximas 5 semanas frente a las que corresponden. Oro: faltan. Pizarra: sobran.", className="nota"),
                      html.Div(dcc.Graph(id="ay-grid", config=_GRAFICO), role="img", **{"aria-label": "Rejilla de los 15 barrios con más déficit por tipo de actividad: cada celda indica cuántas actividades faltan (negativo) o sobran (positivo)."})],
-                    className="panel panel-oro",
+                    className="panel panel-verde",
                 ),
                 html.Section(
                     [html.H3("Mapa de la brecha"), html.P("Un clic elige barrio.", className="nota"),
                      html.Div(dcc.Graph(id="ay-mapa", config=_GRAFICO, className="ay-mapa"), role="img", **{"aria-label": "Mapa de Madrid coloreado por barrio según falten o sobren actividades."})],
-                    className="panel panel-oro",
+                    className="panel panel-cielo",
                 ),
             ],
             className="ay-fila ay-fila-1",
         ),
         html.Div(
             [
-                html.Section([html.H3("Dónde actuar primero"), html.P("Actividades que faltan, en las próximas 5 semanas.", className="nota"), dcc.Graph(id="ay-rank", config=_GRAFICO)], className="panel panel-oro"),
+                html.Section([html.H3("Dónde actuar primero"), html.P("Actividades que faltan, en las próximas 5 semanas.", className="nota"), dcc.Graph(id="ay-rank", config=_GRAFICO)], className="panel panel-bermellon"),
                 html.Section(
                     [
                         html.H3(id="ay-detalle-titulo"),
@@ -66,7 +66,7 @@ layout = html.Main(
                         dcc.Graph(id="ay-necesidades", config=_GRAFICO),
                         html.Div([chip_origen("simulado", "El modelo se apoya en una demanda simulada: demuestra el método, no descubre nada sobre Madrid.")], className="etiquetas"),
                     ],
-                    className="panel panel-pizarra",
+                    className="panel panel-rosa",
                 ),
             ],
             className="ay-fila ay-fila-2",
@@ -92,10 +92,10 @@ def actualizar(distrito, elegido):
     sel = gap.barrio_efectivo(df, elegido)
     k = gap.indicadores_clave(df)
     tarjetas = [
-        kpi("Barrios con déficit", f"{k['barrios_deficit']} de {k['barrios_total']}", "faltan 1 o más actividades", acento=theme.SENAL),
-        kpi("Mal repartidas", f"{k['mal_repartidas']:.0f} de {k['reales']:.0f}", f"{k['mal_repartidas'] / max(k['reales'], 1):.0%} habría que moverlas", acento="#9AA5AE"),
+        kpi("Barrios con déficit", f"{k['barrios_deficit']} de {k['barrios_total']}", "faltan 1 o más actividades", acento="#D55E00"),
+        kpi("Mal repartidas", f"{k['mal_repartidas']:.0f} de {k['reales']:.0f}", f"{k['mal_repartidas'] / max(k['reales'], 1):.0%} habría que moverlas", acento="#0072B2"),
         kpi("Tipo que más falta", k["tipo_peor"], f"faltan {k['tipo_peor_valor']:.0f} en total", acento=theme.COLOR_TIPO.get(k["tipo_peor"], ("#8A949C",))[0]),
-        kpi("Barrio con más déficit", k["barrio_peor"], f"faltan {k['barrio_peor_valor']:.1f} actividades", acento=theme.TINTA),
+        kpi("Barrio con más déficit", k["barrio_peor"], f"faltan {k['barrio_peor_valor']:.1f} actividades", acento="#CC79A7"),
     ]
     return tarjetas, fig_gap.rejilla(df, sel), fig_gap.ranking(df, sel), fig_gap.mapa_brecha(store.geojson(), df, sel)
 
@@ -153,8 +153,8 @@ def planificar(distrito, n, tipo, estrategia, coste):
     df, seqs = _plan(distrito, tipo)
     r = planner.resumen(df, seqs[estrategia], n, coste)
     tarjetas = [
-        kpi("Déficit cubierto", f"{r['reduccion']:.0%}", f"de {r['antes']:.0f} actividades que faltan", "simulado", acento=theme.SENAL),
-        kpi("Barrios que salen del déficit", f"{r['barrios_salen']}", f"{r['barrios']} barrios reciben actividades", "simulado", acento="#8A6100"),
+        kpi("Déficit cubierto", f"{r['reduccion']:.0%}", f"de {r['antes']:.0f} actividades que faltan", "simulado", acento="#009E73"),
+        kpi("Barrios que salen del déficit", f"{r['barrios_salen']}", f"{r['barrios']} barrios reciben actividades", "simulado", acento="#0072B2"),
         kpi("Coste estimado", f"{r['coste']:,.0f} €".replace(",", "."), f"{r['asignadas']} actividades a {coste:,.0f} €".replace(",", "."), "simulado", acento=theme.TINTA),
         kpi("Déficit que queda", f"{r['despues']:.0f}", "actividades pendientes", "simulado", acento="#9AA5AE"),
     ]
