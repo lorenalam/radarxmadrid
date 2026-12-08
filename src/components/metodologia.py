@@ -18,7 +18,7 @@ def tabla(cabeceras: list[str], filas: list[list]) -> html.Div:
     return html.Div(html.Table([html.Thead(html.Tr([html.Th(c) for c in cabeceras])), html.Tbody(cuerpo)], className="met-tabla"), className="tabla-scroll")
 
 
-def modelo(titulo: str, pregunta: str, cifras: list[tuple[str, str]], aviso: str, origen: str = "simulado", acento: str = "#0072B2") -> html.Div:
+def modelo(titulo: str, pregunta: str, cifras: list[tuple[str, str]], aviso: str, origen: str = "enriquecido", acento: str = "#0072B2") -> html.Div:
     return html.Div(
         [
             html.H4(titulo), html.P(pregunta),

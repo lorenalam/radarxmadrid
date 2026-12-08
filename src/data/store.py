@@ -5,7 +5,7 @@ from functools import lru_cache
 import pandas as pd
 
 from src import config
-from src.synthetic import rules
+from src.enriched import rules
 
 # Los 6 tipos con color (+ "Otras"): "Cursos y talleres" y "Letras y debate" se unen (docs/DESIGN.md).
 _UNIR = {"Cursos y talleres": "Cursos y letras", "Letras y debate": "Cursos y letras"}
@@ -35,7 +35,7 @@ def geojson() -> dict:
 
 @lru_cache(maxsize=1)
 def eventos() -> pd.DataFrame:
-    """Eventos (puntuales y de larga duración) con barrio, distrito, tipo visual y afluencia prevista (simulada)."""
+    """Eventos (puntuales y de larga duración) con barrio, distrito, tipo visual y afluencia prevista (enriquecida)."""
     df = pd.read_csv(config.PROCESSED / "eventos.csv", parse_dates=["fecha_inicio", "fecha_fin"])
     df = df.copy()
     b = barrios().set_index("cod_barrio")
@@ -44,7 +44,7 @@ def eventos() -> pd.DataFrame:
     df["distrito"] = df["cod_barrio"].map(b["distrito"]).fillna("")
     df["grupo"] = grupo_visual(df["categoria"])
     df["precio_num"] = _precio_numerico(df)
-    afluencia = pd.read_csv(config.ROOT / "data" / "synthetic" / "afluencia_prevista.csv")[["id", "nivel"]]
+    afluencia = pd.read_csv(config.ROOT / "data" / "enriched" / "afluencia_prevista.csv")[["id", "nivel"]]
     df = df.merge(afluencia.rename(columns={"nivel": "afluencia"}), on="id", how="left")
     return df.sort_values(["larga_duracion", "fecha_inicio", "hora_inicio"], na_position="last").reset_index(drop=True)
 
@@ -63,7 +63,7 @@ def unir_grupo(grupo: pd.Series) -> pd.Series:
 @lru_cache(maxsize=1)
 def brecha() -> pd.DataFrame:
     """Oferta real frente a lo que corresponde, por barrio y tipo de la interfaz (origen mixto)."""
-    df = pd.read_csv(config.ROOT / "data" / "synthetic" / "brecha_actual.csv")
+    df = pd.read_csv(config.ROOT / "data" / "enriched" / "brecha_actual.csv")
     df["grupo"] = unir_grupo(df["grupo"])
     df = df.groupby(["cod_barrio", "grupo"], as_index=False)[["reales", "corresponden", "brecha"]].sum()
     b = barrios().set_index("cod_barrio")
@@ -75,8 +75,8 @@ def brecha() -> pd.DataFrame:
 
 @lru_cache(maxsize=1)
 def necesidades() -> pd.DataFrame:
-    """Actividades al mes que corresponden a cada barrio, tramo de edad y tipo (simulado)."""
-    df = pd.read_csv(config.ROOT / "data" / "synthetic" / "necesidades_barrio.csv")
+    """Actividades al mes que corresponden a cada barrio, tramo de edad y tipo (enriquecido)."""
+    df = pd.read_csv(config.ROOT / "data" / "enriched" / "necesidades_barrio.csv")
     df["grupo"] = unir_grupo(df["grupo"])
     return df.groupby(["cod_barrio", "tramo", "grupo", "mes"], as_index=False)[["pob_tramo", "corresponden"]].agg({"pob_tramo": "first", "corresponden": "sum"})
 

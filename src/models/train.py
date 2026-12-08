@@ -1,7 +1,7 @@
-"""Entrena los dos modelos y guarda modelos (models/) y salidas para la app (data/synthetic/).
+"""Entrena los dos modelos y guarda modelos (models/) y salidas para la app (data/enriched/).
 
 Uso:  python -m src.models.train [--hoy AAAA-MM-DD]
-Requiere haber ejecutado antes src.data.pipeline y src.synthetic.generate.
+Requiere haber ejecutado antes src.data.pipeline y src.enriched.generate.
 """
 import argparse
 import json
@@ -11,18 +11,18 @@ import pandas as pd
 
 from src import config
 from src.models import attendance, needs
-from src.synthetic import rules
+from src.enriched import rules
 
 MODELS_DIR = config.ROOT / "models"
-SYNTHETIC = config.ROOT / "data" / "synthetic"
+ENRICHED = config.ROOT / "data" / "enriched"
 
 
 def run(today: pd.Timestamp) -> dict:
     eventos = pd.read_csv(config.PROCESSED / "eventos.csv", parse_dates=["fecha_inicio", "fecha_fin"])
     indicadores = pd.read_csv(config.PROCESSED / "barrios_indicadores.csv")
-    ocupacion = pd.read_csv(SYNTHETIC / "ocupacion_eventos.csv")
-    demanda = pd.read_csv(SYNTHETIC / "demanda_barrio.csv")
-    historico = pd.read_csv(SYNTHETIC / "historico_semanal.csv")
+    ocupacion = pd.read_csv(ENRICHED / "ocupacion_eventos.csv")
+    demanda = pd.read_csv(ENRICHED / "demanda_barrio.csv")
+    historico = pd.read_csv(ENRICHED / "historico_semanal.csv")
 
     # Modelo 1: afluencia prevista
     tabla = attendance.build_features(eventos, ocupacion, indicadores)
@@ -40,9 +40,9 @@ def run(today: pd.Timestamp) -> dict:
     (MODELS_DIR / "metricas.json").write_text(
         json.dumps({"afluencia": met_afluencia, "necesidades": met_needs, "fecha": str(today.date())}, indent=2, ensure_ascii=False)
     )
-    prediccion.assign(origen=rules.ORIGEN).to_csv(SYNTHETIC / "afluencia_prevista.csv", index=False)
-    corresponden.round({"corresponden": 3}).assign(origen=rules.ORIGEN).to_csv(SYNTHETIC / "necesidades_barrio.csv", index=False)
-    brecha.assign(origen="mixto").to_csv(SYNTHETIC / "brecha_actual.csv", index=False)
+    prediccion.assign(origen=rules.ORIGEN).to_csv(ENRICHED / "afluencia_prevista.csv", index=False)
+    corresponden.round({"corresponden": 3}).assign(origen=rules.ORIGEN).to_csv(ENRICHED / "necesidades_barrio.csv", index=False)
+    brecha.assign(origen="mixto").to_csv(ENRICHED / "brecha_actual.csv", index=False)
     return {"afluencia": met_afluencia, "necesidades": met_needs}
 
 

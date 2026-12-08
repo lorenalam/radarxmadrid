@@ -1,8 +1,8 @@
-"""C3: demanda vecinal simulada por barrio, grupo de actividad y tramo de edad."""
+"""C3: demanda vecinal enriquecida por barrio, grupo de actividad y tramo de edad."""
 import numpy as np
 import pandas as pd
 
-from src.synthetic import rules
+from src.enriched import rules
 
 
 def generate_demand(indicadores: pd.DataFrame) -> pd.DataFrame:

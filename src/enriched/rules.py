@@ -1,9 +1,9 @@
-"""Reglas de la simulación. Todo lo inventado está aquí y se explica en docs/SINTETICOS.md."""
+"""Reglas de la enriquecimiento. Todo lo inventado está aquí y se explica en docs/ENRIQUECIDOS.md."""
 import numpy as np
 
 SEMILLA = 42
-ORIGEN = "simulado"
-SYNTHETIC_DIR_NAME = "synthetic"
+ORIGEN = "enriquecido"
+ENRICHED_DIR_NAME = "enriched"
 
 # --- Agrupación de categorías reales en 8 grupos (para que las tablas sean manejables)
 GRUPOS = [

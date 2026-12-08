@@ -1,4 +1,4 @@
-"""Metodología: de dónde salen los datos y qué es real, orientativo o simulado."""
+"""Metodología: de dónde salen los datos y qué es real, orientativo o enriquecido."""
 import dash
 from dash import html
 
@@ -18,15 +18,15 @@ def _layout() -> html.Main:
     tipos = store.tipologia()
     return html.Main(
         [
-            html.Div([html.H2("De dónde salen los datos y qué es real"), html.P("Cada cifra de la app lleva una etiqueta que dice si es dato oficial, estimación o simulación.", className="nota")], className="banner"),
+            html.Div([html.H2("De dónde salen los datos y qué es real"), html.P("Cada cifra de la app lleva una etiqueta que dice si es dato oficial, estimación o enriquecimiento.", className="nota")], className="banner"),
             seccion(
                 "Cuatro tipos de dato, siempre con la misma marca",
                 html.Div(
                     [
                         tarjeta_origen("real", "Dato oficial del Ayuntamiento, sin tocar. Es lo normal y no lleva marca.", "Eventos, población por barrio y edad, renta, equipamientos."),
                         tarjeta_origen("orientativo", "Estimación a partir de datos reales. Lleva «~» y borde discontinuo.", "Precio de los eventos que no lo indican."),
-                        tarjeta_origen("simulado", "Inventado con reglas fijas y semilla, para demostrar la app. Borde discontinuo y rayado.", "Ocupación, afluencia prevista, demanda por edad."),
-                        tarjeta_origen("mixto", "Mezcla real y simulado: la oferta es real, el reparto que le corresponde es simulado.", "La brecha de oferta del Ayuntamiento."),
+                        tarjeta_origen("enriquecido", "Generado con reglas fijas y semilla a partir de datos reales, no observado. Borde discontinuo y rayado.", "Ocupación, afluencia prevista, demanda por edad."),
+                        tarjeta_origen("mixto", "Mezcla real y enriquecido: la oferta es real, el reparto que le corresponde es enriquecido.", "La brecha de oferta del Ayuntamiento."),
                     ],
                     className="met-rejilla",
                 ),
@@ -52,7 +52,7 @@ def _layout() -> html.Main:
                         html.Li("Se limpian los textos de los eventos (entidades HTML) y se separan los puntuales de los de larga duración."),
                         html.Li("Cada evento se asigna a un barrio comprobando en qué polígono cae su coordenada. Los que no tienen coordenadas no se pueden situar."),
                         html.Li("Se calculan indicadores por barrio: población por edad, equipamientos y eventos por 1.000 habitantes."),
-                        html.Li("Se estima el precio de los eventos sin dato, se genera la capa simulada y se entrenan los dos modelos. Todo se guarda antes de abrir la app: la web solo lee ficheros."),
+                        html.Li("Se estima el precio de los eventos sin dato, se genera la capa enriquecida y se entrenan los dos modelos. Todo se guarda antes de abrir la app: la web solo lee ficheros."),
                     ],
                     className="met-lista",
                 ),
@@ -64,13 +64,13 @@ def _layout() -> html.Main:
                         modelo(
                             "Afluencia prevista", "¿Cuánto se llenará un evento? Se muestra como «Suele llenarse» en la lista de vecinos.",
                             [("Error medio", f"{_es(a['mae_validacion_pct'], 1)} puntos"), ("Línea base", f"{_es(a['mae_base_pct'], 1)} puntos"), ("Eventos", _es(a["n_eventos"]))],
-                            "Aprende de una ocupación simulada: reproduce las reglas con las que se generó, no la realidad. Validado por sede, nunca con una sede ya vista.",
+                            "Aprende de una ocupación enriquecida: reproduce las reglas con las que se generó, no la realidad. Validado por sede, nunca con una sede ya vista.",
                             acento="#0072B2",
                         ),
                         modelo(
                             "Actividades que le corresponden a cada barrio", "Si el total de la oferta se repartiera según la necesidad, ¿cuántas actividades de cada tipo le tocarían a cada barrio y edad?",
                             [("R² en barrios no vistos", _es(n["r2_barrios_no_vistos"], 2)), ("Solo por población", _es(n["r2_base_solo_poblacion"], 2)), ("Elasticidad", _es(n["elasticidad_poblacion"], 2))],
-                            "No es una previsión: aplica un criterio de reparto equitativo sobre una demanda simulada. El deslizador del Ayuntamiento cambia la población y recalcula con este modelo.",
+                            "No es una previsión: aplica un criterio de reparto equitativo sobre una demanda enriquecida. El deslizador del Ayuntamiento cambia la población y recalcula con este modelo.",
                             acento="#D55E00",
                         ),
                         modelo(
@@ -99,10 +99,10 @@ def _layout() -> html.Main:
                 "Límites a tener en cuenta",
                 html.Ul(
                     [
-                        html.Li("La agenda cubre unos 100 días. No hay histórico real, por eso la demanda y el histórico se simulan."),
+                        html.Li("La agenda cubre unos 100 días. No hay histórico real, por eso la demanda y el histórico se generan."),
                         html.Li("Un barrio de menos de 5.000 habitantes puede tener tasas muy variables: se marca como «pocos habitantes»."),
                         html.Li("Las exposiciones y actividades de larga duración (más de 14 días) solo salen si activas «En cartel», en una sección aparte: no tienen una hora de inicio concreta."),
-                        html.Li("Es una maqueta: nadie debe tomar decisiones reales con la parte simulada."),
+                        html.Li("Es una maqueta: nadie debe tomar decisiones reales con la parte enriquecida."),
                     ],
                     className="met-lista",
                 ),

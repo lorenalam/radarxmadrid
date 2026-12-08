@@ -6,7 +6,7 @@
     "r2_base_media_por_grupo": 0.028,
     "mae_base_pct": 12.72,
     "sigma_error_pct": 13.46,
-    "validacion": "5 bloques agrupados por sede; el objetivo es simulado"
+    "validacion": "5 bloques agrupados por sede; el objetivo es enriquecido"
   },
   "necesidades": {
     "filas_entrenamiento": 50304,
@@ -15,7 +15,7 @@
     "r2_base_solo_poblacion": 0.8552,
     "mae_base_solo_poblacion": 0.0364,
     "elasticidad_poblacion": 0.998,
-    "validacion": "5 bloques agrupados por barrio; el objetivo se deriva de datos simulados"
+    "validacion": "5 bloques agrupados por barrio; el objetivo se deriva de datos enriquecidos"
   },
   "fecha": "2026-12-08"
 }

@@ -1,6 +1,6 @@
-"""Genera las capas simuladas en data/synthetic a partir de data/processed.
+"""Genera las capas enriquecidas en data/enriched a partir de data/processed.
 
-Uso:  python -m src.synthetic.generate [--hoy AAAA-MM-DD]
+Uso:  python -m src.enriched.generate [--hoy AAAA-MM-DD]
 Misma semilla -> mismos datos.
 """
 import argparse
@@ -8,9 +8,9 @@ import argparse
 import pandas as pd
 
 from src import config
-from src.synthetic import attendance, demand, history
+from src.enriched import attendance, demand, history
 
-SYNTHETIC = config.ROOT / "data" / "synthetic"
+ENRICHED = config.ROOT / "data" / "enriched"
 
 
 def run(today: pd.Timestamp) -> dict[str, int]:
@@ -22,16 +22,16 @@ def run(today: pd.Timestamp) -> dict[str, int]:
         "ocupacion_eventos": attendance.generate_attendance(eventos, indicadores),
         "demanda_barrio": demand.generate_demand(indicadores),
     }
-    SYNTHETIC.mkdir(parents=True, exist_ok=True)
+    ENRICHED.mkdir(parents=True, exist_ok=True)
     for nombre, df in capas.items():
-        df.to_csv(SYNTHETIC / f"{nombre}.csv", index=False)
+        df.to_csv(ENRICHED / f"{nombre}.csv", index=False)
     return {nombre: len(df) for nombre, df in capas.items()}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hoy", default=str(pd.Timestamp.today().date()), help="fecha de referencia (AAAA-MM-DD)")
-    print("Capas simuladas generadas:", run(pd.Timestamp(parser.parse_args().hoy)))
+    print("Capas enriquecidas generadas:", run(pd.Timestamp(parser.parse_args().hoy)))
 
 
 if __name__ == "__main__":

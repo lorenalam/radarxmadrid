@@ -23,8 +23,8 @@ Los datos son **reales, limpios y suficientes** para la vista del vecino. Para l
 - `padron.csv` (34 MB) no está en el repo: el pipeline no se reproduce desde un clon sin descargarlo (los datos procesados sí están).
 - Carpeta `.claude/` sin versionar.
 
-## Qué hacer con los datos sintéticos
+## Qué hacer con los datos enriquecidos
 No generar eventos ni "oferta" falsos: contaminarían justo la pregunta del Ayuntamiento y en la presentación se vería. Alternativas:
 1. **Enriquecer con datos reales** (preferible): renta por hogares (ya prevista), más equipamientos (teatros, museos, polideportivos, mercados), más fuentes de agenda.
 2. **Cambiar el indicador**: comparar contra un criterio normativo y transparente (ej. acceso a eventos para infancia o mayores en cada barrio, distancia al equipamiento más cercano, número de sedes activas) en vez de contra un modelo con R² bajo.
-3. Si se quiere simulación (p. ej. histórico semanal o un "perfil de vecino"), usarla **solo como capa etiquetada "simulado"**, nunca mezclada con el indicador de déficit.
+3. Si se quiere enriquecimiento (p. ej. histórico semanal o un "perfil de vecino"), usarla **solo como capa etiquetada "enriquecido"**, nunca mezclada con el indicador de déficit.

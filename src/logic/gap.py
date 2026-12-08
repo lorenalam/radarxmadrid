@@ -3,7 +3,7 @@ import pandas as pd
 
 from src.data import store
 from src.models import needs
-from src.synthetic import rules
+from src.enriched import rules
 
 POCOS_HABITANTES = 5000
 TRAMOS = {"pob_0_14": "0-14", "pob_15_29": "15-29", "pob_30_64": "30-64", "pob_65_mas": "65+"}
@@ -47,7 +47,7 @@ def matriz(df: pd.DataFrame, n: int = 15) -> pd.DataFrame:
 
 
 def necesidad_barrio(cod_barrio: int, tramo: str, mes: int) -> pd.Series:
-    """Actividades al mes que le corresponden al barrio, por tipo (modelo, simulado)."""
+    """Actividades al mes que le corresponden al barrio, por tipo (modelo, enriquecido)."""
     n = store.necesidades()
     sel = n[(n["cod_barrio"] == cod_barrio) & (n["tramo"] == tramo) & (n["mes"] == mes)]
     return sel.set_index("grupo")["corresponden"]

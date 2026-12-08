@@ -6,7 +6,7 @@ from src.logic import planner
 from src.viz import theme
 
 _AYUDA = (
-    "Reparte N actividades nuevas entre barrios y tipos para cubrir el déficit. Usa la brecha del modelo de necesidades (que se apoya en demanda simulada) "
+    "Reparte N actividades nuevas entre barrios y tipos para cubrir el déficit. Usa la brecha del modelo de necesidades (que se apoya en demanda enriquecida) "
     "y un coste por actividad que tú puedes cambiar: es un supuesto, no un dato."
 )
 _GRAFICO = {"displayModeBar": False}
@@ -16,7 +16,7 @@ def panel_planificador() -> html.Section:
     tipos = [{"label": "Todos los tipos", "value": ""}] + [{"label": t, "value": t} for t in theme.COLOR_TIPO if t != "Otras"] + [{"label": "Otras", "value": "Otras"}]
     return html.Section(
         [
-            html.Div([html.H3("Planificador de actuaciones"), chip_origen("simulado", _AYUDA)], className="plan-titulo"),
+            html.Div([html.H3("Planificador de actuaciones"), chip_origen("enriquecido", _AYUDA)], className="plan-titulo"),
             html.P("¿Dónde programar actividades nuevas para reducir el déficit? Elige cuántas, de qué tipo y con qué criterio.", className="nota"),
             html.Div(
                 [

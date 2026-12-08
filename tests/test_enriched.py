@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from src.synthetic import attendance, demand, history, rules
+from src.enriched import attendance, demand, history, rules
 
 HOY = pd.Timestamp("2026-12-08")
 
@@ -43,7 +43,7 @@ def test_historico_es_reproducible_y_cubre_104_semanas():
     b = history.generate_history(ev, barrios, HOY)
     pd.testing.assert_frame_equal(a, b)
     assert a["semana"].nunique() <= rules.N_SEMANAS
-    assert (a["eventos"] > 0).all() and (a["origen"] == "simulado").all()
+    assert (a["eventos"] > 0).all() and (a["origen"] == "enriquecido").all()
     assert pd.Timestamp(a["semana"].max()) < HOY  # solo pasado
 
 

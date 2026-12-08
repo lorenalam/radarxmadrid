@@ -47,8 +47,8 @@ a { color: inherit; }
 .evento h3 a:hover { text-decoration: underline; }
 .evento p { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
 .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip-orient, .chip-sim { border-style: dashed; background: var(--card); }
-.chip-sim { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(16,24,32,.09) 5px 7px); }
+.chip-orient, .chip-enr { border-style: dashed; background: var(--card); }
+.chip-enr { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(16,24,32,.09) 5px 7px); }
 .nota { font-size: 13px; color: var(--muted); }
 
 .vacio { background: var(--card); border: var(--borde); padding: 24px 16px; text-align: center; }
@@ -195,8 +195,8 @@ a { color: inherit; }
 .met-origen { position: relative; padding-top: 22px; background: var(--card); }
 .met-origen::before { content: ""; position: absolute; left: -2px; right: -2px; top: -2px; height: 10px; background: var(--ink); }
 .met-origen-orientativo::before { background: #9AA5AE; }
-.met-origen-simulado::before { background: var(--signal); }
-.met-origen-simulado { background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(16, 24, 32, .05) 8px 10px); }
+.met-origen-enriquecido::before { background: var(--signal); }
+.met-origen-enriquecido { background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(16, 24, 32, .05) 8px 10px); }
 .met-origen-mixto::before { background: linear-gradient(90deg, var(--ink) 50%, var(--signal) 50%); }
 .met-modelo { border-top: 10px solid var(--acento, var(--ink)); background: var(--card); }
 .met-tabla th { background: #FFF6D6; }

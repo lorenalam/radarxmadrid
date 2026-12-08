@@ -15,7 +15,7 @@ def tarjeta_evento(row) -> html.Article:
     if row.get("accesible"):
         etiquetas.append(html.Span("Accesible", className="chip"))
     if row.get("afluencia") == "alta":
-        etiquetas.append(html.Span("Suele llenarse · simulado", className="chip chip-sim"))
+        etiquetas.append(html.Span("Suele llenarse · enriquecido", className="chip chip-enr"))
     lugar = ", ".join(x for x in (str(row["instalacion"]) if str(row["instalacion"]) != "nan" else "", row["barrio_corto"]) if x)
     titulo = html.A(row["titulo"], href=row["url"], target="_blank", rel="noopener") if isinstance(row.get("url"), str) else row["titulo"]
     if row["larga_duracion"]:

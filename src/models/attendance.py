@@ -1,6 +1,6 @@
 """Modelo 1: afluencia prevista de cada evento (% de aforo que se llenará).
 
-Regresión con gradient boosting. El objetivo (`ocupacion_pct`) es SIMULADO (ver docs/SINTETICOS.md),
+Regresión con gradient boosting. El objetivo (`ocupacion_pct`) es ENRIQUECIDO (ver docs/ENRIQUECIDOS.md),
 así que el modelo redescubre las reglas con que se generó: es una demostración de método.
 Validación agrupada por sede (un evento nunca se predice con su propia sede en el entrenamiento).
 """
@@ -12,7 +12,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import GroupKFold, cross_val_predict
 
-from src.synthetic import rules
+from src.enriched import rules
 
 UMBRAL_LLENO_PCT = 80.0  # "se llena" = ocupación >= 80 %
 NIVELES = [(75.0, "alta"), (50.0, "media"), (0.0, "baja")]  # desde el umbral hacia abajo
@@ -65,7 +65,7 @@ def train(tabla: pd.DataFrame) -> tuple[HistGradientBoostingRegressor, pd.DataFr
         "r2_base_media_por_grupo": round(r2_score(y, base), 3),
         "mae_base_pct": round(mean_absolute_error(y, base), 2),
         "sigma_error_pct": round(sigma, 2),
-        "validacion": "5 bloques agrupados por sede; el objetivo es simulado",
+        "validacion": "5 bloques agrupados por sede; el objetivo es enriquecido",
     }
     return _modelo().fit(X, y), prediccion, metricas
 

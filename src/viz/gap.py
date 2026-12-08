@@ -83,7 +83,7 @@ def necesidades(base: pd.Series, escenario: pd.Series) -> go.Figure:
     fig.add_trace(go.Bar(y=tipos, x=base[tipos], orientation="h", name="Hoy", marker=dict(color=colores, line=dict(color=theme.TINTA, width=2)), hovertemplate="%{y}: %{x:.2f} al mes<extra>Hoy</extra>"))
     fig.add_trace(
         go.Bar(
-            y=tipos, x=escenario[tipos], orientation="h", name="Escenario (simulado)",
+            y=tipos, x=escenario[tipos], orientation="h", name="Escenario (hipotético)",
             marker=dict(color=colores, pattern=dict(shape="/", fgcolor=theme.TINTA, size=6, bgcolor="#FFFFFF"), line=dict(color=theme.TINTA, width=2)),
             hovertemplate="%{y}: %{x:.2f} al mes<extra>Escenario</extra>",
         )

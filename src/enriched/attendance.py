@@ -1,8 +1,8 @@
-"""C2: aforo, ocupación (reservas), interés y valoración simulados para cada evento real."""
+"""C2: aforo, ocupación (reservas), interés y valoración enriquecidos para cada evento real."""
 import numpy as np
 import pandas as pd
 
-from src.synthetic import history, rules
+from src.enriched import history, rules
 
 
 def _sigmoide(z: np.ndarray) -> np.ndarray:
@@ -10,7 +10,7 @@ def _sigmoide(z: np.ndarray) -> np.ndarray:
 
 
 def generate_attendance(eventos: pd.DataFrame, indicadores: pd.DataFrame) -> pd.DataFrame:
-    """Una fila por evento real (`id`), con columnas simuladas."""
+    """Una fila por evento real (`id`), con columnas enriquecidas."""
     rng = np.random.default_rng(rules.SEMILLA + 1)
     ef = rules.EFECTO_OCUPACION
     grupo = history.asignar_grupo(eventos["categoria"])

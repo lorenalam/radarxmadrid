@@ -18,7 +18,7 @@ _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agost
 _GRAFICO = {"displayModeBar": False}
 _AYUDA = (
     "Compara las actividades reales de las próximas 5 semanas con las que le corresponderían a cada barrio si el total se repartiera según "
-    "la necesidad (población por edad y preferencias simuladas). Negativo: faltan. Positivo: sobran. La suma por tipo es cero por construcción."
+    "la necesidad (población por edad y preferencias enriquecidas). Negativo: faltan. Positivo: sobran. La suma por tipo es cero por construcción."
 )
 
 layout = html.Main(
@@ -64,7 +64,7 @@ layout = html.Main(
                         dcc.Slider(id="ay-pct", min=-30, max=50, step=5, value=0, marks={-30: "-30 %", 0: "0", 25: "+25 %", 50: "+50 %"}, tooltip={"placement": "bottom"}),
                         html.P(id="ay-escenario", className="resumen-escenario"),
                         dcc.Graph(id="ay-necesidades", config=_GRAFICO),
-                        html.Div([chip_origen("simulado", "El modelo se apoya en una demanda simulada: demuestra el método, no descubre nada sobre Madrid.")], className="etiquetas"),
+                        html.Div([chip_origen("enriquecido", "El modelo se apoya en una demanda enriquecida: demuestra el método, no descubre nada sobre Madrid.")], className="etiquetas"),
                     ],
                     className="panel panel-rosa",
                 ),
@@ -153,10 +153,10 @@ def planificar(distrito, n, tipo, estrategia, coste):
     df, seqs = _plan(distrito, tipo)
     r = planner.resumen(df, seqs[estrategia], n, coste)
     tarjetas = [
-        kpi("Déficit cubierto", f"{r['reduccion']:.0%}", f"de {r['antes']:.0f} actividades que faltan", "simulado", acento="#009E73"),
-        kpi("Barrios que salen del déficit", f"{r['barrios_salen']}", f"{r['barrios']} barrios reciben actividades", "simulado", acento="#0072B2"),
-        kpi("Coste estimado", f"{r['coste']:,.0f} €".replace(",", "."), f"{r['asignadas']} actividades a {coste:,.0f} €".replace(",", "."), "simulado", acento=theme.TINTA),
-        kpi("Déficit que queda", f"{r['despues']:.0f}", "actividades pendientes", "simulado", acento="#9AA5AE"),
+        kpi("Déficit cubierto", f"{r['reduccion']:.0%}", f"de {r['antes']:.0f} actividades que faltan", "enriquecido", acento="#009E73"),
+        kpi("Barrios que salen del déficit", f"{r['barrios_salen']}", f"{r['barrios']} barrios reciben actividades", "enriquecido", acento="#0072B2"),
+        kpi("Coste estimado", f"{r['coste']:,.0f} €".replace(",", "."), f"{r['asignadas']} actividades a {coste:,.0f} €".replace(",", "."), "enriquecido", acento=theme.TINTA),
+        kpi("Déficit que queda", f"{r['despues']:.0f}", "actividades pendientes", "enriquecido", acento="#9AA5AE"),
     ]
     nota = f"Solo se pueden repartir {r['asignadas']} de las {n} actividades: no queda más déficit en ese tipo." if r["sin_asignar"] else ""
     curvas = {k: planner.curva(df, s, 10) for k, s in seqs.items()}

@@ -8,7 +8,7 @@ from src.viz import gap as fig_gap
 
 _AYUDA = (
     "Los barrios se agrupan con K-Means según su perfil real (edad, renta, paro, estudios, población extranjera y densidad). La oferta no entra en el agrupamiento: "
-    "se compara después. La brecha sí mezcla datos reales (eventos) con demanda simulada."
+    "se compara después. La brecha sí mezcla datos reales (eventos) con demanda enriquecida."
 )
 _GRAFICO = {"displayModeBar": False}
 

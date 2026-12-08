@@ -21,8 +21,8 @@ Cada número se ve como lo que es, siempre con el mismo código visual:
 |---|---|---|
 | **Real** (portal de datos abiertos) | Sin marca; es lo normal | eventos, población, renta, equipamientos |
 | **Orientativo** (estimación con datos reales) | Prefijo `~` y etiqueta "Orientativo" | precio de eventos sin dato (`precio_clase`) |
-| **Simulado** | Etiqueta "Simulado" con borde discontinuo y **relleno rayado** en barras y áreas | ocupación, demanda, histórico, afluencia prevista |
-| **Mixto** (real + simulado) | Etiqueta "Real + simulado" | brecha de oferta (`brecha_actual`) |
+| **Enriquecido** | Etiqueta "Enriquecido" con borde discontinuo y **relleno rayado** en barras y áreas | ocupación, demanda, histórico, afluencia prevista |
+| **Mixto** (real + enriquecido) | Etiqueta "Real + enriquecido" | brecha de oferta (`brecha_actual`) |
 
 - Un número aparece igual en todas partes (no hay dos cifras para lo mismo).
 - Sin dato se escribe `Sin información`, nunca `0` ni `0 €`.
@@ -119,11 +119,11 @@ Recomendación de conjunto: **V1 + C1**. Así las dos vistas se distinguen (una 
 ## 4. Cómo se implementa
 - `assets/tokens.css`: variables CSS (`--page`, `--card`, `--ink`, `--signal`, colores de tipo, escalas) con valores para claro y, si sobra tiempo, oscuro. Una sola definición por token.
 - `src/viz/theme.py`: plantilla Plotly que lee los mismos valores; funciones que devuelven figuras (una función, una pregunta).
-- `src/components/`: tarjeta de evento, chip de origen (Real/Orientativo/Simulado/Mixto), barra de filtros, estados vacío/carga/error.
+- `src/components/`: tarjeta de evento, chip de origen (Real/Orientativo/Enriquecido/Mixto), barra de filtros, estados vacío/carga/error.
 - Fuentes de Google Fonts cargadas desde `assets/`.
 
 ## 5. Revisión antes de dar una pantalla por terminada
-Capturas a 1440 y 390 px, con los datos reales y en los cuatro estados. Comprobar: los números coinciden con `data/processed`, el ojo cae primero en lo importante, ningún texto explicativo fuera de tooltips y estados vacíos, todo lo simulado está etiquetado, y el contraste y el foco cumplen. Listar los cinco peores defectos y corregirlos.
+Capturas a 1440 y 390 px, con los datos reales y en los cuatro estados. Comprobar: los números coinciden con `data/processed`, el ojo cae primero en lo importante, ningún texto explicativo fuera de tooltips y estados vacíos, todo lo enriquecido está etiquetado, y el contraste y el foco cumplen. Listar los cinco peores defectos y corregirlos.
 
 ## 6. Decisiones tomadas y pendientes
 - **Dirección visual: Placa con color**, con **Bricolage Grotesque + Public Sans** (decidido 2026-12-08, para toda la app).

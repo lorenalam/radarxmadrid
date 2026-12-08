@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 
 from src.models import attendance, needs
-from src.synthetic import attendance as sim_attendance
-from src.synthetic import demand, history, rules
-from tests.test_synthetic import HOY, _eventos, _indicadores
+from src.enriched import attendance as sim_attendance
+from src.enriched import demand, history, rules
+from tests.test_enriched import HOY, _eventos, _indicadores
 
 
 def _tabla_afluencia(n=500):

@@ -19,7 +19,7 @@ def pie(fecha_datos: str) -> html.Footer:
     return html.Footer(
         [
             html.Span(f"Datos: Ayuntamiento de Madrid (datos.madrid.es), licencia CC BY 4.0. Foto de la agenda: {fecha_datos}."),
-            html.Span("Algunos datos son simulados y se marcan con borde discontinuo."),
+            html.Span("Algunos datos son enriquecidos y se marcan con borde discontinuo."),
         ],
         className="pie",
     )

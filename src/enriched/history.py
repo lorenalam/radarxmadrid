@@ -1,8 +1,8 @@
-"""C1: histórico semanal simulado de eventos por barrio y grupo de actividad."""
+"""C1: histórico semanal enriquecido de eventos por barrio y grupo de actividad."""
 import numpy as np
 import pandas as pd
 
-from src.synthetic import rules
+from src.enriched import rules
 
 
 def asignar_grupo(categoria: pd.Series) -> pd.Series:

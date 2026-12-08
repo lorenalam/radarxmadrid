@@ -1,7 +1,7 @@
-"""Tarjeta de cifra clave y chip de origen del dato (Real / Orientativo / Simulado / Mixto)."""
+"""Tarjeta de cifra clave y chip de origen del dato (Real / Orientativo / Enriquecido / Mixto)."""
 from dash import html
 
-ORIGEN = {"real": ("Real", ""), "orientativo": ("Orientativo", "chip-orient"), "simulado": ("Simulado", "chip-sim"), "mixto": ("Real + simulado", "chip-orient")}
+ORIGEN = {"real": ("Real", ""), "orientativo": ("Orientativo", "chip-orient"), "enriquecido": ("Enriquecido", "chip-enr"), "mixto": ("Real + enriquecido", "chip-orient")}
 
 
 def chip_origen(tipo: str, ayuda: str = "") -> html.Span:

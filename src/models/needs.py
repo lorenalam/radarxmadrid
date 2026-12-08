@@ -2,8 +2,8 @@
 
 Criterio: "si la oferta total de Madrid se repartiera según la necesidad de cada barrio,
 cuántas actividades de cada tipo le tocarían a cada grupo de edad en cada mes".
- - Total mensual por tipo: histórico semanal simulado, calibrado con la oferta real.
- - Reparto: demanda simulada por barrio, tramo de edad y tipo (población x preferencia x renta).
+ - Total mensual por tipo: histórico semanal enriquecido, calibrado con la oferta real.
+ - Reparto: demanda enriquecida por barrio, tramo de edad y tipo (población x preferencia x renta).
  - Modelo: regresión de Poisson interpretable que aprende ese reparto y permite escenarios
    (p. ej. +15 % de población infantil). NO es una previsión: estima bajo un criterio.
 """
@@ -16,7 +16,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-from src.synthetic import rules
+from src.enriched import rules
 
 SEMANAS_POR_MES = 52 / 12
 CATEGORICAS = ["tramo_grupo", "grupo_mes"]
@@ -90,7 +90,7 @@ def train(indicadores: pd.DataFrame, demanda: pd.DataFrame, historico: pd.DataFr
         "r2_base_solo_poblacion": round(r2_score(y, base), 4),
         "mae_base_solo_poblacion": round(mean_absolute_error(y, base), 4),
         "elasticidad_poblacion": None,
-        "validacion": "5 bloques agrupados por barrio; el objetivo se deriva de datos simulados",
+        "validacion": "5 bloques agrupados por barrio; el objetivo se deriva de datos enriquecidos",
     }
     modelo = _modelo().fit(X, y)
     coef = dict(zip(modelo.named_steps["pre"].get_feature_names_out(), modelo.named_steps["glm"].coef_))
@@ -118,7 +118,7 @@ def gap_with_real(corresponden: pd.DataFrame, eventos: pd.DataFrame, today: pd.T
 
     El total por tipo es el real; el modelo solo decide el reparto. Por construcción la brecha suma 0 por tipo.
     """
-    from src.synthetic import history
+    from src.enriched import history
 
     ventana = eventos[~eventos["larga_duracion"] & eventos["cod_barrio"].notna()
                       & (eventos["fecha_inicio"] <= today.normalize() + pd.Timedelta(days=dias)) & (eventos["fecha_fin"] >= today.normalize())].copy()
