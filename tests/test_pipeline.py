@@ -134,3 +134,16 @@ def test_socioeconomico_toma_el_ultimo_ano_y_traduce_codigos():
     fila = socioeconomic.build_socioeconomic(panel, barrios).loc[101]
     assert fila["renta_hogar"] == 45000  # año más reciente
     assert fila["pct_estudios_superiores"] == 25.0
+
+
+def test_precio_final_gratuito_texto_y_estimado():
+    df = pd.DataFrame(
+        {
+            "categoria": ["Música", "Música", "Música", "Cine"],
+            "precio_eur": [10.0, 20.0, None, None],
+            "gratuito": [False, False, False, True],
+        }
+    )
+    r = events._con_precio_final(df)
+    assert r["precio_origen"].tolist() == ["texto", "texto", "estimado", "gratuito"]
+    assert r["precio_final_eur"].tolist() == [10.0, 20.0, 15.0, 0.0]  # mediana de Música = 15

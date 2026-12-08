@@ -21,14 +21,17 @@ Objetivo: que la app sea un mock-up con contenido suficiente para gráficos, mod
 | Días de apertura de exposiciones (`DIAS-SEMANA`) | eventos | "qué hay hoy" correcto en larga duración |
 | Renta por hogares (a descargar) | portal | contexto socioeconómico real; clave para el análisis del Ayuntamiento |
 
-## B. Imputar huecos (modelo real de scikit-learn)
-| Hueco | Propuesta | Marca |
+## B. Imputar huecos
+| Hueco | Resultado | Marca |
 |---|---|---|
-| 60 % de eventos sin público | Clasificador (TF-IDF del título y descripción + categoría + hora), entrenado con el 40 % etiquetado y validado con validación cruzada | `publico_origen = "predicho"` (con probabilidad) |
-| 91 % sin `precio_eur` | Estimar rango por categoría para los de pago | `precio_origen = "estimado"` |
-| 163 eventos sin ubicación | No inventar sede: se quedan fuera del mapa y se cuentan como "sin sede" | - |
+| 60 % de eventos sin público | **Probado y descartado** (ver abajo). Lo vacío se trata como "público general / sin especificar" | `publico_origen = "sin_dato"` |
+| 83 % de eventos de pago sin importe | Mediana de su categoría (la global si no hay) | `precio_origen = "estimado"` (74 `texto`, 309 `estimado`, 1.084 `gratuito`) |
+| 163 eventos sin ubicación | No inventar sede: quedan fuera del mapa y se cuentan como "sin sede" | - |
 
-Esto cumple el requisito del modelo con algo útil y medible (se puede mostrar su exactitud real).
+### Por qué no se imputa el público (resultado negativo, medido)
+Se entrenó un clasificador (TF-IDF + regresión logística, validación cruzada) con los 570 eventos que declaran público. Sale una métrica excelente (F1 0,92-0,97), pero **es engañosa**: el 92 % de los declarados son de infancia o familias, así que cualquier umbral "acierta". Al aplicarlo a los vacíos etiquetaba como familiares exposiciones de pintura y un podcast. La causa es que `AUDIENCIA` solo la rellenan los eventos con un público específico: el vacío significa "sin público específico", no "dato perdido" (datos no ausentes al azar). Las reglas por palabras clave tampoco sirven (recall 51 %, falsos positivos como "Concierto de Navidad"). Se mantiene el dato real y se explica la limitación en la app.
+
+El modelo de scikit-learn que exige la asignatura irá sobre las capas simuladas (previsión semanal y ocupación), documentado como tal.
 
 ## C. Capas simuladas (nuevas)
 | # | Capa | Qué contiene | Cómo se genera | Qué habilita |
