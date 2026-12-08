@@ -63,10 +63,3 @@ def filtrar(
     return df[m]
 
 
-def ordenar_por_cercania(df: pd.DataFrame, lat: float, lon: float) -> pd.DataFrame:
-    """Ordena por distancia aproximada (km) al punto; los que no tienen coordenadas quedan al final."""
-    import numpy as np
-
-    dy = (df["lat"] - lat) * 111.2
-    dx = (df["lon"] - lon) * 111.2 * np.cos(np.radians(lat))
-    return df.assign(distancia_km=np.hypot(dx, dy)).sort_values(["distancia_km", "fecha_inicio"], na_position="last")

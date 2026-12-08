@@ -25,7 +25,7 @@ def _layout() -> html.Main:
                     [
                         tarjeta_origen("real", "Dato oficial del Ayuntamiento, sin tocar. Es lo normal y no lleva marca.", "Eventos, población por barrio y edad, renta, equipamientos."),
                         tarjeta_origen("orientativo", "Estimación a partir de datos reales. Lleva «~» y borde discontinuo.", "Precio de los eventos que no lo indican."),
-                        tarjeta_origen("simulado", "Inventado con reglas fijas y semilla, para demostrar la app. Borde discontinuo y rayado.", "Ocupación, afluencia prevista, demanda por edad y perfiles de vecino."),
+                        tarjeta_origen("simulado", "Inventado con reglas fijas y semilla, para demostrar la app. Borde discontinuo y rayado.", "Ocupación, afluencia prevista, demanda por edad."),
                         tarjeta_origen("mixto", "Mezcla real y simulado: la oferta es real, el reparto que le corresponde es simulado.", "La brecha de oferta del Ayuntamiento."),
                     ],
                     className="met-rejilla",

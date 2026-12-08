@@ -12,13 +12,12 @@ def _opcion_tipo(grupo: str) -> dict:
     return {"label": html.Span([html.I(style={"background": color}), grupo], className="opt-tipo"), "value": grupo}
 
 
-def barra_filtros(distritos: list[str], personas: list[str]) -> html.Details:
+def barra_filtros(distritos: list[str]) -> html.Details:
     return html.Details(
         [
             html.Summary("Filtros", className="filtros-resumen"),
             html.Div(
                 [
-                    dcc.Dropdown(id="f-persona", options=personas, placeholder="Ver como…", className="selector selector-persona"),
                     dcc.RadioItems(id="f-cuando", options=[{"label": v, "value": k} for k, v in CUANDO.items()], value="semana", className="chips chips-uno", inline=True),
                     dcc.Dropdown(id="f-distrito", options=distritos, placeholder="Distrito", className="selector"),
                     dcc.Dropdown(id="f-publico", options=[{"label": v, "value": k} for k, v in PUBLICOS.items()], placeholder="Público", className="selector"),

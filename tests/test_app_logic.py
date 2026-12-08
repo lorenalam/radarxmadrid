@@ -57,10 +57,9 @@ def test_callback_actualiza_y_vacio():
     import app  # noqa: F401  (registra las páginas)
     from pages import vecinos
 
-    figura, lista, resumen, tarjeta = vecinos.actualizar("semana", [], None, None, [], None)
-    assert tarjeta is None
+    figura, lista, resumen = vecinos.actualizar("semana", [], None, None, [], None)
     assert len(figura.data) >= 2 and len(lista) > 0
-    _, vacio, _, _ = vecinos.actualizar("hoy", ["Fiestas y Navidad"], "Vallecas", "mayores", ["gratis", "accesible"], None)
+    _, vacio, _ = vecinos.actualizar("hoy", ["Fiestas y Navidad"], "Vallecas", "mayores", ["gratis", "accesible"], None)
     assert "No hay eventos" in str(vacio)
 
 
@@ -93,28 +92,6 @@ def test_presupuesto_y_franja(ev):
     assert (noche["hora_inicio"].dropna() >= 20).all()
 
 
-def test_ver_como_cada_persona_tiene_planes():
-    import app  # noqa: F401
-    from pages import vecinos
-
-    assert vecinos.filtros_de_persona("Nadie") is None
-    for nombre in store.personas()["nombre"]:
-        f = vecinos.filtros_de_persona(nombre)
-        assert f["tipos"] and f["cuando"] in ("mes", "finde")
-        _, lista, _, tarjeta = vecinos.actualizar(f["cuando"], f["tipos"], None, None, f["extras"], None, nombre)
-        assert tarjeta is not None and len(lista) > 0, nombre
-    antonio = vecinos.filtros_de_persona("Antonio")
-    assert antonio["extras"] == ["accesible"]
-
-
-def test_orden_por_cercania(ev):
-    from src.logic.filters import ordenar_por_cercania
-
-    lat, lon = store.centroides()[205]
-    orden = ordenar_por_cercania(ev.dropna(subset=["lat"]), lat, lon)
-    assert (orden["distancia_km"].diff().dropna() >= -1e-9).all()
-
-
 def test_en_cartel_suma_los_de_larga_duracion(ev):
     rango = rango_fechas("semana", store.fecha_referencia())
     sin = filtrar(ev, rango)
@@ -128,9 +105,9 @@ def test_lista_separa_con_fecha_y_en_cartel():
     import app  # noqa: F401
     from pages import vecinos
 
-    _, lista, resumen, _ = vecinos.actualizar("semana", [], None, None, ["cartel"], None)
+    _, lista, resumen = vecinos.actualizar("semana", [], None, None, ["cartel"], None)
     assert "En cartel estos días" in str(lista) and "en cartel" in str(resumen)
-    _, lista, resumen, _ = vecinos.actualizar("semana", [], None, None, [], None)
+    _, lista, resumen = vecinos.actualizar("semana", [], None, None, [], None)
     assert "En cartel estos días" not in str(lista) and "actívalas" in str(resumen)
 
 

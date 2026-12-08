@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from src.synthetic import attendance, demand, history, personas, rules
+from src.synthetic import attendance, demand, history, rules
 
 HOY = pd.Timestamp("2026-12-08")
 
@@ -70,9 +70,3 @@ def test_demanda_proporcional_a_la_poblacion_del_tramo():
     infantil = d[(d["grupo"] == "Familiar e infantil") & (d["tramo"] == "pob_0_14")].set_index("cod_barrio")["interes_mes"]
     mayores = d[(d["grupo"] == "Familiar e infantil") & (d["tramo"] == "pob_65_mas")].set_index("cod_barrio")["interes_mes"]
     assert (infantil > 0).all() and infantil.sum() > mayores.sum() * 0.5  # infancia pesa más en lo familiar por habitante
-
-
-def test_personas_apuntan_a_barrios_existentes():
-    ind = pd.DataFrame({"cod_barrio": range(1, 10), "barrio": ["Delicias", "Universidad", "Argüelles", "Chopera", "Palomeras Sureste", "Opañel", "x", "y", "z"]})
-    p = personas.generate_personas(ind)
-    assert len(p) == 6 and p["cod_barrio"].isin(ind["cod_barrio"]).all()

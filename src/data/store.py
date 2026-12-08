@@ -117,22 +117,6 @@ def resumen_datos() -> dict:
 
 
 @lru_cache(maxsize=1)
-def personas() -> pd.DataFrame:
-    """Seis vecinos ficticios (simulados) para la demostración de «Ver como…»."""
-    df = pd.read_csv(config.ROOT / "data" / "synthetic" / "personas.csv")
-    df["tipos"] = df["intereses"].apply(lambda t: sorted(set(unir_grupo(pd.Series(t.split(","))))))
-    df["distrito"] = df["cod_barrio"].map(barrios().set_index("cod_barrio")["distrito"])
-    return df
-
-
-def persona(nombre: str | None) -> pd.Series | None:
-    """Ficha de una persona ficticia por su nombre; None si no existe."""
-    df = personas()
-    sel = df[df["nombre"] == nombre]
-    return sel.iloc[0] if len(sel) else None
-
-
-@lru_cache(maxsize=1)
 def centroides() -> dict[int, tuple[float, float]]:
     """(lat, lon) aproximado del centro de cada barrio: media de los vértices de su polígono mayor."""
     out = {}

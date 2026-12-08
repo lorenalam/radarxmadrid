@@ -8,7 +8,7 @@ import argparse
 import pandas as pd
 
 from src import config
-from src.synthetic import attendance, demand, history, personas
+from src.synthetic import attendance, demand, history
 
 SYNTHETIC = config.ROOT / "data" / "synthetic"
 
@@ -21,7 +21,6 @@ def run(today: pd.Timestamp) -> dict[str, int]:
         "historico_semanal": history.generate_history(eventos, pd.Index(indicadores["cod_barrio"]), today),
         "ocupacion_eventos": attendance.generate_attendance(eventos, indicadores),
         "demanda_barrio": demand.generate_demand(indicadores),
-        "personas": personas.generate_personas(indicadores),
     }
     SYNTHETIC.mkdir(parents=True, exist_ok=True)
     for nombre, df in capas.items():

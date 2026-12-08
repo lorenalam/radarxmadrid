@@ -21,7 +21,7 @@ Cada número se ve como lo que es, siempre con el mismo código visual:
 |---|---|---|
 | **Real** (portal de datos abiertos) | Sin marca; es lo normal | eventos, población, renta, equipamientos |
 | **Orientativo** (estimación con datos reales) | Prefijo `~` y etiqueta "Orientativo" | precio de eventos sin dato (`precio_clase`) |
-| **Simulado** | Etiqueta "Simulado" con borde discontinuo y **relleno rayado** en barras y áreas | ocupación, demanda, histórico, afluencia prevista, personas |
+| **Simulado** | Etiqueta "Simulado" con borde discontinuo y **relleno rayado** en barras y áreas | ocupación, demanda, histórico, afluencia prevista |
 | **Mixto** (real + simulado) | Etiqueta "Real + simulado" | brecha de oferta (`brecha_actual`) |
 
 - Un número aparece igual en todas partes (no hay dos cifras para lo mismo).
@@ -33,7 +33,7 @@ Cada número se ve como lo que es, siempre con el mismo código visual:
 - Cabecera con nombre del producto, navegación (Vecinos, Ayuntamiento, Metodología) y la frase de propuesta.
 - Dash Pages: una página por vista. Mapa = control principal: clic en un barrio filtra todo lo demás.
 - Barra de filtros siempre visible (se pliega en móvil): **cuándo** (hoy, esta semana, fin de semana, rango), **categoría**, **distrito y barrio**, **público**, y dos interruptores: **gratuito** y **accesible**.
-- Vecinos añade "Ver como…" (6 personas ficticias) para demostrar la personalización; Ayuntamiento añade mes, tipo de actividad, tramo de edad y el deslizador de escenario de población.
+- Ayuntamiento añade mes, tipo de actividad, tramo de edad y el deslizador de escenario de población.
 
 ### Estados (todos se diseñan; ninguna pantalla en blanco)
 - **Carga**: esqueleto con la forma final (nunca un aro girando sobre el vacío).

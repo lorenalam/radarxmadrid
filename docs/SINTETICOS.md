@@ -53,20 +53,19 @@ El modelo de scikit-learn que exige la asignatura irá sobre las capas simuladas
 | 1 | **Histórico semanal de oferta** | Eventos por barrio, categoría y semana, 2 años | Total de las últimas semanas = foto real; estacionalidad (Navidad, verano bajo, picos de primavera); tendencia suave; ruido | Líneas temporales, mapa de calor barrio x mes, **previsión** con scikit-learn |
 | 2 | **Asistencia y valoración por evento** | Entradas, ocupación %, nota 1-5 | Función de categoría, gratuito, hora, día, tamaño de sede y barrio, más ruido | Ranking "lo más popular", modelo de ocupación, recomendador |
 | 3 | **Demanda vecinal** | Interés (búsquedas, guardados) por barrio, categoría y público | Proporcional a la población real por tramo de edad, con perfiles de preferencia (infancia -> cuentacuentos, mayores -> conferencias...) | **Indicador del Ayuntamiento con sentido: demanda - oferta real** (sustituye al modelo de déficit que no se sostenía) |
-| 4 | **Perfiles de vecino (personas ficticias)** | 5-8 personas tipo (familia con niños, mayor, joven...) con barrio e intereses | Escritas a mano | Demo de "para ti" y de la vista del vecino sin datos personales |
 | 5 | **Presupuesto cultural por distrito** (opcional) | Presupuesto, coste medio por evento | Proporcional a población, con variación | Gráficos de eficiencia para el Ayuntamiento |
 
 **Lo que NO propongo simular**: eventos ni sedes inventados dentro de la oferta real, ni rellenar los 33 barrios sin eventos. Eso falsearía justo el hallazgo que la app quiere mostrar. Si se quiere una agenda vecinal, sería una capa separada con interruptor.
 
 ## Qué obtiene cada vista
-- **Vecino**: mapa y lista reales + ficha con horario y accesibilidad (A) + "popular en tu barrio" y "para ti" (C2, C4) + público predicho (B).
+- **Vecino**: mapa y lista reales + ficha con horario y accesibilidad (A) + "popular en tu barrio" y "para ti" (C2) + público predicho (B).
 - **Ayuntamiento**: oferta real por barrio + demanda simulada (C3) + renta real (A) + evolución temporal (C1) + previsión (C1) + coste (C5).
 - **Modelo (requisito de la asignatura)**: clasificador de público (B, real y validable) y previsión semanal (C1).
 
 ## Orden de trabajo sugerido
 1. A: extraer datos reales no usados y descargar renta.
 2. B: clasificador de público y precio estimado, con métricas.
-3. C1, C2, C3 (y C4): módulo `src/synthetic/` con semilla, tests y documentación de reglas.
+3. C1, C2 y C3: módulo `src/synthetic/` con semilla, tests y documentación de reglas.
 4. Regenerar con un solo comando y subir a GitHub.
 
 ---
@@ -80,7 +79,6 @@ Se generan con `PYTHONPATH=. venv/bin/python -m src.synthetic.generate [--hoy AA
 | `historico_semanal.csv` | 8.311 | semana x barrio x grupo de actividad (solo semanas con eventos) |
 | `ocupacion_eventos.csv` | 1.467 | evento real (`id`) |
 | `demanda_barrio.csv` | 4.192 | barrio x grupo x tramo de edad |
-| `personas.csv` | 6 | persona ficticia |
 
 ## Reglas de generación
 **C1 Histórico semanal** (104 semanas hasta el lunes anterior a hoy)
@@ -93,9 +91,9 @@ Se generan con `PYTHONPATH=. venv/bin/python -m src.synthetic.generate [--hoy AA
 
 **C3 Demanda vecinal**: `interés = habitantes del tramo x preferencia (tramo, grupo) x 0,02 x efecto renta x ruido lognormal`. Matriz de preferencias en `rules.PREFERENCIAS` (p. ej. 0-14 años: lo familiar pesa 3,0 y las letras 0,3; 65+: letras 1,6, lo familiar 0,3).
 
-**C4 Personas**: seis perfiles escritos a mano (familia, estudiante, jubilada, remoto, madre soltera, jubilado con movilidad reducida).
-
 ## Cómo leerlas (y cómo NO)
 - La demanda y la ocupación responden a las reglas de arriba: un modelo que las "descubra" solo recupera mis supuestos. Sirve para demostrar la app, no para concluir nada sobre Madrid.
 - El indicador del Ayuntamiento (demanda simulada - oferta real) es un **ejemplo de método**; hay que decirlo en pantalla.
 - Fuera de lo simulado, lo real sigue intacto en `data/processed/`.
+
+> Nota: se probó una capa C4 (seis vecinos ficticios con «Ver como…»); se retiró porque repetía lo que ya hacen los filtros.

@@ -1,7 +1,0 @@
-persona_id,nombre,edad,perfil,barrio,cod_barrio,intereses,presupuesto_max_eur,necesita_accesibilidad,franja_preferida,origen
-1,Lucía,38,Madre con dos hijos (4 y 9 años),Delicias,205,"Familiar e infantil,Cursos y talleres",10,False,tarde,simulado
-2,Javier,24,Estudiante universitario,Universidad,105,"Música,Exposiciones y cine",8,False,noche,simulado
-3,Carmen,71,"Jubilada, le gusta leer y el teatro",Argüelles,902,"Letras y debate,Escena",12,False,mañana,simulado
-4,Mateo,45,"Trabaja en remoto, busca planes de fin de semana",Chopera,203,"Música,Escena",25,False,fin de semana,simulado
-5,Aisha,33,Madre soltera con una hija de 6 años,Palomeras Sureste,1304,"Familiar e infantil,Fiestas y Navidad",5,False,tarde,simulado
-6,Antonio,78,Jubilado con movilidad reducida,Opañel,1102,"Letras y debate,Exposiciones y cine",6,True,mañana,simulado
