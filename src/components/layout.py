@@ -7,7 +7,7 @@ NAV = [("Vecinos", "/"), ("Ayuntamiento", "/ayuntamiento"), ("Metodología", "/m
 def cabecera() -> html.Header:
     return html.Header(
         [
-            html.A("RadarXmadrid", href="/", className="logo"),
+            html.A([html.Img(src="/assets/favicon.svg", alt="", className="logo-icono"), html.Span("RadarXmadrid", className="logo")], href="/", className="marca", **{"aria-label": "RadarXmadrid, ir al inicio"}),
             html.Span("Qué pasa en tu barrio esta semana", className="lema"),
             html.Nav([dcc.Link(n, href=h, id=f"nav-{h.strip('/') or 'vecinos'}", className="nav-link") for n, h in NAV]),
         ],

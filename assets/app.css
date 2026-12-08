@@ -4,6 +4,8 @@
 a { color: inherit; }
 
 .cabecera { display: flex; align-items: center; gap: 20px; padding: 12px var(--gutter); background: var(--card); border-bottom: var(--borde); flex-wrap: wrap; }
+.marca { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.logo-icono { width: 44px; height: 44px; display: block; }
 .logo { font-family: var(--font-display); font-weight: 800; font-size: 28px; text-decoration: none; border: var(--borde); padding: 0 12px; background: var(--signal); line-height: 1.3; }
 .lema { color: var(--ink-2); font-size: 15px; }
 .cabecera nav { display: flex; gap: 6px; margin-left: auto; }
@@ -67,6 +69,7 @@ a { color: inherit; }
   .cabecera nav { margin-left: 0; width: 100%; }
   .nav-link { flex: 1; justify-content: center; padding: 8px 6px; }
   .logo { font-size: 24px; }
+  .logo-icono { width: 38px; height: 38px; }
   .filtros-resumen { display: block; }
   .chips label { padding: 6px 10px; font-size: 14px; }
   .fila-filtros { gap: 8px; }
