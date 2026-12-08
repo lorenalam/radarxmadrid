@@ -11,6 +11,13 @@ from src.synthetic import rules
 _UNIR = {"Cursos y talleres": "Cursos y letras", "Letras y debate": "Cursos y letras"}
 
 
+def _precio_numerico(df: pd.DataFrame) -> pd.Series:
+    """Precio en euros para filtrar por presupuesto: 0 si es gratis, el importe o su estimación; vacío si se desconoce."""
+    gratis = df["gratuito"] | (df["precio_clase"] == "probable_gratuito")
+    importe = df["precio_eur"].where(df["precio_origen"] == "texto", df["precio_orientativo_eur"])
+    return importe.mask(gratis, 0.0)
+
+
 def grupo_visual(categoria: pd.Series) -> pd.Series:
     grupo = categoria.map(rules.GRUPO_DE_CATEGORIA).fillna(rules.GRUPO_POR_DEFECTO)
     return grupo.replace(_UNIR)
@@ -36,6 +43,7 @@ def eventos() -> pd.DataFrame:
     df["barrio_corto"] = df["barrio"].str.split(" - ").str[0]
     df["distrito"] = df["cod_barrio"].map(b["distrito"]).fillna("")
     df["grupo"] = grupo_visual(df["categoria"])
+    df["precio_num"] = _precio_numerico(df)
     afluencia = pd.read_csv(config.ROOT / "data" / "synthetic" / "afluencia_prevista.csv")[["id", "nivel"]]
     df = df.merge(afluencia.rename(columns={"nivel": "afluencia"}), on="id", how="left")
     return df.sort_values(["fecha_inicio", "hora_inicio"], na_position="last").reset_index(drop=True)
@@ -97,3 +105,31 @@ def resumen_datos() -> dict:
         "habitantes": int(barrios()["pob_total"].sum()),
         "equipamientos": len(pd.read_csv(config.PROCESSED / "equipamientos.csv")),
     }
+
+
+@lru_cache(maxsize=1)
+def personas() -> pd.DataFrame:
+    """Seis vecinos ficticios (simulados) para la demostración de «Ver como…»."""
+    df = pd.read_csv(config.ROOT / "data" / "synthetic" / "personas.csv")
+    df["tipos"] = df["intereses"].apply(lambda t: sorted(set(unir_grupo(pd.Series(t.split(","))))))
+    df["distrito"] = df["cod_barrio"].map(barrios().set_index("cod_barrio")["distrito"])
+    return df
+
+
+def persona(nombre: str | None) -> pd.Series | None:
+    """Ficha de una persona ficticia por su nombre; None si no existe."""
+    df = personas()
+    sel = df[df["nombre"] == nombre]
+    return sel.iloc[0] if len(sel) else None
+
+
+@lru_cache(maxsize=1)
+def centroides() -> dict[int, tuple[float, float]]:
+    """(lat, lon) aproximado del centro de cada barrio: media de los vértices de su polígono mayor."""
+    out = {}
+    for f in geojson()["features"]:
+        g = f["geometry"]
+        anillos = [g["coordinates"][0]] if g["type"] == "Polygon" else [p[0] for p in g["coordinates"]]
+        mayor = max(anillos, key=len)
+        out[int(f["properties"]["cod_barrio"])] = (sum(c[1] for c in mayor) / len(mayor), sum(c[0] for c in mayor) / len(mayor))
+    return out
