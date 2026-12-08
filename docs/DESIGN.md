@@ -1,6 +1,6 @@
 # DESIGN.md: diseño de la app
 
-Estado: **dirección Placa con color y fuentes Bricolage Grotesque + Public Sans decididas (2026-12-08)**; layouts por defecto V1 y C1; nombre pendiente (sección 6). Todo lo demás es fijo salvo que se cambie aquí.
+Estado: **dirección Placa con color y fuentes Bricolage Grotesque + Public Sans decididas (2026-12-08)**; layouts por defecto V1 y C1; nombre **RadarXmadrid** (sección 6). Todo lo demás es fijo salvo que se cambie aquí.
 Se ha elaborado con las skills `visual-style` (proyecto), `dashboard-design`, `visualization` y `frontend-design`.
 
 ## 1. Decisiones fijas
@@ -72,7 +72,7 @@ Inspirada en la placa de calle: contornos gruesos, rectángulos rectos, rotulaci
 | `muted` | `#4A5560` | notas, ejes | 6,7 sobre page |
 | `signal` | `#E8B000` | logo, selección y avisos | texto `ink` encima: 9,1 |
 | Secuencial (cantidad) | `#F1F1F1 #D9D9D9 #BDBDBD #9A9A9A #777777 #4D4D4D` | mapa y barras de cantidad | se distingue por luminosidad |
-| Divergente (brecha) | `#8A6100 #E8B000 #F4F4F0 #9AA5AE #101820` | faltan actividades ↔ sobran (amarillo = falta, pizarra = sobra) | **por verificar** con simulación de daltonismo en el gráfico real |
+| Divergente (brecha) | `#8A6100 #E8B000 #F4F4F0 #9AA5AE #101820` | faltan actividades ↔ sobran (amarillo = falta, pizarra = sobra) | se distingue por luminosidad; no se hace simulación de daltonismo (decisión de Lorena) |
 
 ### Color por tipo de actividad (paleta Okabe-Ito, máximo 6)
 | Tipo | Relleno | Texto encima | Contraste |
@@ -128,4 +128,5 @@ Capturas a 1440 y 390 px, con los datos reales y en los cuatro estados. Comproba
 ## 6. Decisiones tomadas y pendientes
 - **Dirección visual: Placa con color**, con **Bricolage Grotesque + Public Sans** (decidido 2026-12-08, para toda la app).
 - Layouts: V1 *Mapa protagonista* y C1 *Rejilla de seguimiento* por defecto (recomendados); se cambian si Lorena prefiere V2/C2.
-- Nombre del producto: pendiente ("Cerca", "Plaza" o "A pie de barrio"); mientras tanto, nombre de trabajo "RadarXmadrid".
+- Nombre del producto: **RadarXmadrid** (decidido 2026-12-08; se descartan Cerca, Plaza y A pie de barrio).
+- Simulación de daltonismo: no se hace (decisión de Lorena). Se mantienen la paleta Okabe-Ito, el borde y el nombre junto a cada color.
