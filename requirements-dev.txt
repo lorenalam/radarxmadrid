@@ -2,3 +2,4 @@
 geopandas==1.2.1
 pyogrio==0.13.0
 shapely==2.2.0
+pytest==9.2.0
