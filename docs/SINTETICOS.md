@@ -54,3 +54,34 @@ El modelo de scikit-learn que exige la asignatura irá sobre las capas simuladas
 2. B: clasificador de público y precio estimado, con métricas.
 3. C1, C2, C3 (y C4): módulo `src/synthetic/` con semilla, tests y documentación de reglas.
 4. Regenerar con un solo comando y subir a GitHub.
+
+---
+
+# Estado: capas generadas (2026-12-08)
+
+Se generan con `PYTHONPATH=. venv/bin/python -m src.synthetic.generate [--hoy AAAA-MM-DD]` (semilla 42; mismo comando = mismos datos). Todos los parámetros están en [`src/synthetic/rules.py`](../src/synthetic/rules.py). Cada fila lleva `origen = "simulado"`.
+
+| Fichero (`data/synthetic/`) | Filas | Una fila por |
+|---|---|---|
+| `historico_semanal.csv` | 8.311 | semana x barrio x grupo de actividad (solo semanas con eventos) |
+| `ocupacion_eventos.csv` | 1.467 | evento real (`id`) |
+| `demanda_barrio.csv` | 4.192 | barrio x grupo x tramo de edad |
+| `personas.csv` | 6 | persona ficticia |
+
+## Reglas de generación
+**C1 Histórico semanal** (104 semanas hasta el lunes anterior a hoy)
+- Reparto territorial y por grupo: heredado de los eventos puntuales reales por barrio (suavizado con +1 evento para no dar tasa 0 exacta). *Consecuencia: el histórico no puede mostrar que un barrio "mejora"; refleja el mismo reparto que hoy.*
+- Estacionalidad mensual suavizada (mínimo en agosto 0,45, máximo en mayo 1,30; "Fiestas y Navidad" con su propio calendario, 5x en diciembre).
+- Tendencia lineal de +8 % en dos años. Ruido gamma-Poisson (semanas irregulares).
+- **Calibración**: se escala para que la semana típica de las próximas 5 semanas coincida con la foto real (201 eventos puntuales/semana).
+
+**C2 Ocupación y valoración** (por evento real): aforo = base del grupo x ruido x 1,8 si la sede acoge 15 o más eventos. La ocupación sale de un logit con efectos explícitos (gratuito +0,50, hora punta 17-20 h +0,35, fin de semana +0,30, familiar +0,40, fiestas +0,25, larga duración -0,30, renta del barrio +0,15 por desviación típica) más ruido. Valoración = 3,9 + 0,5 x (ocupación - 0,5) + ruido, entre 1 y 5.
+
+**C3 Demanda vecinal**: `interés = habitantes del tramo x preferencia (tramo, grupo) x 0,02 x efecto renta x ruido lognormal`. Matriz de preferencias en `rules.PREFERENCIAS` (p. ej. 0-14 años: lo familiar pesa 3,0 y las letras 0,3; 65+: letras 1,6, lo familiar 0,3).
+
+**C4 Personas**: seis perfiles escritos a mano (familia, estudiante, jubilada, remoto, madre soltera, jubilado con movilidad reducida).
+
+## Cómo leerlas (y cómo NO)
+- La demanda y la ocupación responden a las reglas de arriba: un modelo que las "descubra" solo recupera mis supuestos. Sirve para demostrar la app, no para concluir nada sobre Madrid.
+- El indicador del Ayuntamiento (demanda simulada - oferta real) es un **ejemplo de método**; hay que decirlo en pantalla.
+- Fuera de lo simulado, lo real sigue intacto en `data/processed/`.
