@@ -137,6 +137,6 @@ def quitar_barrio(n):
 
 # Ancho del mapa en el navegador: sirve para que Madrid entre entero también en el móvil.
 dash.clientside_callback(
-    "function(_) { var w = window.innerWidth; return w < 900 ? w - 32 : w - 480; }",
+    "function(_) { var w = window.innerWidth; return w < 900 ? w - 32 : Math.max(w - 480, 300); }",
     Output("ancho-mapa", "data"), Input("url", "pathname"),
 )

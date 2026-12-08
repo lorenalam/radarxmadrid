@@ -9,7 +9,6 @@ from src.viz import theme
 CENTRO = {"lat": 40.425, "lon": -3.68}
 ZOOM_INICIAL = 10.1
 ZOOM_BARRIO = 13.6  # al elegir un barrio se ven los puntos de color
-ZOOM_PUNTOS = 12.4  # por debajo de este zoom los eventos se agrupan
 ETIQUETAS_TRAMO = ["0", "1", "2-3", "4-7", "8-15", "16+"]
 
 
@@ -17,7 +16,7 @@ def zoom_inicial(ancho: float | None) -> float:
     """Zoom que deja Madrid entero en un mapa de ese ancho en píxeles (referencia: 960 px a zoom 10,1)."""
     if not ancho:
         return ZOOM_INICIAL
-    return round(min(ZOOM_INICIAL, max(8.8, ZOOM_INICIAL + math.log2(ancho / 960))), 2)
+    return round(min(ZOOM_INICIAL, max(8.8, ZOOM_INICIAL + math.log2(max(ancho, 200) / 960))), 2)
 
 
 def _escala_en_pasos(colores: list[str]) -> list[list]:
@@ -52,14 +51,12 @@ def figura_mapa(geo: dict, barrios: pd.DataFrame, eventos: pd.DataFrame, selecci
         )
     pts = eventos[eventos["lat"].notna()]
     if len(pts):
-        # Hasta ZOOM_PUNTOS los eventos se agrupan en círculos cuyo tamaño crece con cuántos hay; al acercar, vuelven los puntos de color.
-        agrupar = lambda tam_extra, color: dict(enabled=True, maxzoom=ZOOM_PUNTOS, step=[8, 30, -1], size=[16 + tam_extra, 24 + tam_extra, 34 + tam_extra], color=color, opacity=1)
-        for extra, tam, color in ((6, 17, "#FFFFFF"), (3, 13, theme.TINTA)):
-            fig.add_trace(go.Scattermap(lat=pts["lat"], lon=pts["lon"], mode="markers", marker=dict(size=tam, color=color), cluster=agrupar(extra, color), hoverinfo="skip", showlegend=False))
+        for tam, color in ((17, "#FFFFFF"), (13, theme.TINTA)):
+            fig.add_trace(go.Scattermap(lat=pts["lat"], lon=pts["lon"], mode="markers", marker=dict(size=tam, color=color), hoverinfo="skip", showlegend=False))
         fig.add_trace(
             go.Scattermap(
                 lat=pts["lat"], lon=pts["lon"], mode="markers", showlegend=False,
-                marker=dict(size=9, color=[theme.COLOR_TIPO[g][0] for g in pts["grupo"]]), cluster=agrupar(0, "#FFFFFF"),
+                marker=dict(size=9, color=[theme.COLOR_TIPO[g][0] for g in pts["grupo"]]),
                 customdata=pts[["cod_barrio", "titulo", "grupo"]].fillna(0).values,
                 hovertemplate="<b>%{customdata[1]}</b><br>%{customdata[2]}<extra></extra>",
             )

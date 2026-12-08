@@ -141,15 +141,15 @@ def test_texto_dias_de_apertura():
     assert dias_apertura("J") == "Abre: J" and dias_apertura(None) == ""
 
 
-def test_mapa_agrupa_puntos_y_se_acerca_al_barrio(ev):
-    from src.viz.map import ZOOM_BARRIO, ZOOM_INICIAL, ZOOM_PUNTOS, figura_mapa
+def test_mapa_se_acerca_al_barrio_y_aguanta_anchos_raros(ev):
+    from src.viz.map import ZOOM_BARRIO, ZOOM_INICIAL, figura_mapa
 
     rango = rango_fechas("semana", store.fecha_referencia())
     datos = filtrar(ev, rango)
     general = figura_mapa(store.geojson(), store.barrios(), datos, None)
-    assert general.layout.map.zoom == ZOOM_INICIAL < ZOOM_PUNTOS
-    assert all(t.cluster.enabled for t in general.data if t.type == "scattermap")
+    assert general.layout.map.zoom == ZOOM_INICIAL
+    assert figura_mapa(store.geojson(), store.barrios(), datos, None, None, -20).layout.map.zoom == 8.8
     cod = int(datos["cod_barrio"].dropna().iloc[0])
     cerca = figura_mapa(store.geojson(), store.barrios(), datos, cod, (cod, store.centroides()[cod]))
-    assert cerca.layout.map.zoom == ZOOM_BARRIO > ZOOM_PUNTOS
+    assert cerca.layout.map.zoom == ZOOM_BARRIO
     assert cerca.layout.uirevision != general.layout.uirevision
