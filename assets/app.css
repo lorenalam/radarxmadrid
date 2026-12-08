@@ -139,3 +139,18 @@ a { color: inherit; }
 .titulo-cartel { margin: 8px 0 0; font-size: 18px; border-top: var(--borde); padding-top: 12px; }
 .fecha .hasta { margin: 0 0 2px; }
 .resumen .nota { flex-basis: 100%; margin: 0; }
+
+/* Pulido: leyenda en móvil, estados hover, esqueleto de carga y texto solo para lectores de pantalla */
+.leyenda-mapa { flex-wrap: wrap; row-gap: 2px; max-width: calc(100% - 24px); }
+.leyenda-mapa span { white-space: nowrap; }
+@media (max-width: 899px) { .leyenda-mapa { font-size: 11px; left: 8px; bottom: 8px; } .leyenda-mapa i { width: 14px; } }
+.chips label:hover, .nav-link:hover, .filtros-resumen:hover { background: var(--ink-2); color: #fff; }
+.chips label:has(input:checked):hover { background: var(--ink-2) !important; }
+.nav-link:hover { text-decoration: none; }
+.esqueleto { pointer-events: none; }
+.esq-fecha, .esq-linea { background: #D9D9D9; border: 2px solid transparent; animation: pulso 1.4s ease-in-out infinite; }
+.esq-fecha { height: 64px; }
+.esq-linea { height: 14px; margin: 6px 0 10px; }
+.esq-corta { width: 60%; }
+@keyframes pulso { 50% { background: #EEF0F1; } }
+@media (prefers-reduced-motion: reduce) { .esq-fecha, .esq-linea { animation: none; } }

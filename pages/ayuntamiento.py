@@ -32,12 +32,12 @@ layout = html.Main(
             [
                 html.Section(
                     [html.H3("Barrios con más déficit, por tipo de actividad"), html.P("Actividades de las próximas 5 semanas frente a las que corresponden. Oro: faltan. Pizarra: sobran.", className="nota"),
-                     dcc.Graph(id="ay-grid", config=_GRAFICO)],
+                     html.Div(dcc.Graph(id="ay-grid", config=_GRAFICO), role="img", **{"aria-label": "Rejilla de los 15 barrios con más déficit por tipo de actividad: cada celda indica cuántas actividades faltan (negativo) o sobran (positivo)."})],
                     className="panel",
                 ),
                 html.Section(
                     [html.H3("Mapa de la brecha"), html.P("Un clic elige barrio.", className="nota"),
-                     dcc.Graph(id="ay-mapa", config=_GRAFICO, className="ay-mapa")],
+                     html.Div(dcc.Graph(id="ay-mapa", config=_GRAFICO, className="ay-mapa"), role="img", **{"aria-label": "Mapa de Madrid coloreado por barrio según falten o sobren actividades."})],
                     className="panel",
                 ),
             ],

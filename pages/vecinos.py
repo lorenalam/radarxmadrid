@@ -4,7 +4,7 @@ from dash import Input, Output, State, dcc, html, no_update
 
 from src.components.event_card import tarjeta_evento
 from src.components.filters import barra_filtros
-from src.components.layout import estado_vacio
+from src.components.layout import esqueleto_lista, estado_vacio
 from src.components.persona import tarjeta_persona
 from src.data import store
 from src.logic.filters import CUANDO, FRANJAS, filtrar, ordenar_por_cercania, rango_fechas
@@ -25,16 +25,19 @@ layout = html.Main(
                 html.Section(
                     [
                         html.H2("Dónde pasa", className="titulo-mapa"),
-                        dcc.Loading(dcc.Graph(id="mapa", config={"displayModeBar": False, "scrollZoom": True}, className="grafico-mapa"), type="dot", color="#101820"),
+                        html.Div(
+                            dcc.Loading(dcc.Graph(id="mapa", config={"displayModeBar": False, "scrollZoom": True}, className="grafico-mapa"), type="dot", color="#101820"),
+                            role="img", **{"aria-label": "Mapa de los barrios de Madrid con los eventos del periodo elegido. La lista de al lado recoge los mismos eventos en texto."},
+                        ),
                         html.Div(["Eventos por barrio:", *[html.Span([html.I(style={"background": c}), t]) for c, t in zip(theme.SECUENCIAL, ETIQUETAS_TRAMO)]], className="leyenda-mapa"),
                     ],
                     className="panel mapa-panel",
                 ),
-                html.Aside([html.Div(id="persona"), html.Div(id="resumen", className="resumen"), html.Div(id="lista", className="lista")], className="lateral"),
+                html.Aside([html.Div(id="persona"), html.Div(id="resumen", className="resumen"), html.Div(esqueleto_lista(), id="lista", className="lista")], className="lateral"),
             ],
             className="cuerpo",
         ),
-        dcc.Store(id="sel-barrio"),
+        dcc.Store(id="sel-barrio"), dcc.Store(id="ancho-mapa"),
     ],
     className="pagina",
 )
@@ -43,9 +46,9 @@ layout = html.Main(
 @dash.callback(
     Output("mapa", "figure"), Output("lista", "children"), Output("resumen", "children"), Output("persona", "children"),
     Input("f-cuando", "value"), Input("f-tipos", "value"), Input("f-distrito", "value"), Input("f-publico", "value"),
-    Input("f-extras", "value"), Input("sel-barrio", "data"), Input("f-persona", "value"),
+    Input("f-extras", "value"), Input("sel-barrio", "data"), Input("f-persona", "value"), Input("ancho-mapa", "data"),
 )
-def actualizar(cuando, tipos, distrito, publico, extras, barrio, persona=None):
+def actualizar(cuando, tipos, distrito, publico, extras, barrio, persona=None, ancho=None):
     ev = store.eventos()
     rango = rango_fechas(cuando, store.fecha_referencia())
     cartel = "cartel" in (extras or [])
@@ -59,7 +62,7 @@ def actualizar(cuando, tipos, distrito, publico, extras, barrio, persona=None):
     if casa:  # «cerca de mí»: primero lo más próximo al barrio de la persona
         en_lista = ordenar_por_cercania(en_lista, *store.centroides()[casa])
     nombre = store.barrios().set_index("cod_barrio")["barrio"].get(barrio, "").split(" - ")[0] if barrio else ""
-    figura = figura_mapa(store.geojson(), store.barrios(), en_mapa, barrio or casa, (barrio, store.centroides()[barrio]) if barrio else None)
+    figura = figura_mapa(store.geojson(), store.barrios(), en_mapa, barrio or casa, (barrio, store.centroides()[barrio]) if barrio else None, ancho)
     fechados, en_cartel = en_lista[~en_lista["larga_duracion"]], en_lista[en_lista["larga_duracion"]]
     n = len(en_lista)
     resumen = [html.Strong(f"{len(fechados)} con fecha" if not cartel else f"{n} eventos"), f" · {CUANDO[cuando].lower()}" + (f" · {nombre}" if nombre else "")]
@@ -130,3 +133,10 @@ def filtros_de_persona(nombre: str | None) -> dict | None:
 @dash.callback(Output("sel-barrio", "data", allow_duplicate=True), Input("quitar-barrio", "n_clicks"), prevent_initial_call=True)
 def quitar_barrio(n):
     return None if n else no_update
+
+
+# Ancho del mapa en el navegador: sirve para que Madrid entre entero también en el móvil.
+dash.clientside_callback(
+    "function(_) { var w = window.innerWidth; return w < 900 ? w - 32 : w - 480; }",
+    Output("ancho-mapa", "data"), Input("url", "pathname"),
+)

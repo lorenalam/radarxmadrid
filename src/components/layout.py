@@ -30,3 +30,8 @@ def estado_vacio(titulo: str, boton_id: str | None = None) -> html.Div:
     if boton_id:
         hijos.append(html.Button("Quitar filtros", id=boton_id, className="boton"))
     return html.Div(hijos, className="vacio")
+
+
+def esqueleto_lista(n: int = 4) -> list[html.Div]:
+    """Tarjetas vacías con la forma final mientras carga la primera lista."""
+    return [html.Div([html.Div(className="esq-fecha"), html.Div([html.Div(className="esq-linea"), html.Div(className="esq-linea esq-corta")])], className="evento esqueleto", **{"aria-hidden": "true"}) for _ in range(n)]

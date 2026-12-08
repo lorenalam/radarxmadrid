@@ -10,6 +10,7 @@ registrar_plantilla()
 
 app = Dash(__name__, use_pages=True, suppress_callback_exceptions=True, title="RadarXmadrid", update_title=None)
 server = app.server  # lo usa gunicorn en Render
+app.index_string = app.index_string.replace("{%favicon%}", '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">')
 
 app.layout = html.Div(
     [dcc.Location(id="url"), cabecera(), dash.page_container, pie(store.fecha_referencia().strftime("%d/%m/%Y"))],

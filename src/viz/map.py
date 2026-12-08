@@ -1,4 +1,6 @@
 """Mapa de barrios: gris = cantidad de eventos; puntos de color = tipo de actividad."""
+import math
+
 import pandas as pd
 import plotly.graph_objects as go
 
@@ -11,6 +13,13 @@ ZOOM_PUNTOS = 12.4  # por debajo de este zoom los eventos se agrupan
 ETIQUETAS_TRAMO = ["0", "1", "2-3", "4-7", "8-15", "16+"]
 
 
+def zoom_inicial(ancho: float | None) -> float:
+    """Zoom que deja Madrid entero en un mapa de ese ancho en píxeles (referencia: 960 px a zoom 10,1)."""
+    if not ancho:
+        return ZOOM_INICIAL
+    return round(min(ZOOM_INICIAL, max(8.8, ZOOM_INICIAL + math.log2(ancho / 960))), 2)
+
+
 def _escala_en_pasos(colores: list[str]) -> list[list]:
     n = len(colores)
     paso = []
@@ -19,7 +28,7 @@ def _escala_en_pasos(colores: list[str]) -> list[list]:
     return paso
 
 
-def figura_mapa(geo: dict, barrios: pd.DataFrame, eventos: pd.DataFrame, seleccionado: int | None, enfocar: tuple[int, tuple[float, float]] | None = None) -> go.Figure:
+def figura_mapa(geo: dict, barrios: pd.DataFrame, eventos: pd.DataFrame, seleccionado: int | None, enfocar: tuple[int, tuple[float, float]] | None = None, ancho: float | None = None) -> go.Figure:
     """enfocar = (cod_barrio, (lat, lon)): al elegir un barrio la vista se acerca a él; sin barrio, conserva el zoom del usuario."""
     por_barrio = eventos.groupby("cod_barrio").size().reindex(barrios["cod_barrio"]).fillna(0)
     tramo = pd.cut(por_barrio, bins=[-1, 0, 1, 3, 7, 15, float("inf")], labels=False)  # tramos fijos: 0, 1, 2-3, 4-7, 8-15, 16+
@@ -55,7 +64,7 @@ def figura_mapa(geo: dict, barrios: pd.DataFrame, eventos: pd.DataFrame, selecci
                 hovertemplate="<b>%{customdata[1]}</b><br>%{customdata[2]}<extra></extra>",
             )
         )
-    centro, zoom, revision = (CENTRO, ZOOM_INICIAL, "mapa") if not enfocar else ({"lat": enfocar[1][0], "lon": enfocar[1][1]}, ZOOM_BARRIO, f"mapa-{enfocar[0]}")
+    centro, zoom, revision = (CENTRO, zoom_inicial(ancho), f"mapa-{int((ancho or 0) // 150)}") if not enfocar else ({"lat": enfocar[1][0], "lon": enfocar[1][1]}, ZOOM_BARRIO, f"mapa-{enfocar[0]}")
     fig.update_layout(
         map=dict(style="white-bg", center=centro, zoom=zoom), margin=dict(l=0, r=0, t=0, b=0),
         uirevision=revision, clickmode="event", showlegend=False,
