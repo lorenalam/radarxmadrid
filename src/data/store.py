@@ -44,3 +44,36 @@ def eventos() -> pd.DataFrame:
 def fecha_referencia() -> pd.Timestamp:
     """Día de la foto de datos: primer día con eventos. La app lo trata como 'hoy' para ser reproducible."""
     return eventos()["fecha_inicio"].min()
+
+
+def unir_grupo(grupo: pd.Series) -> pd.Series:
+    """Pasa los 8 grupos del modelo a los 7 de la interfaz (une Cursos y talleres con Letras y debate)."""
+    return grupo.replace(_UNIR)
+
+
+@lru_cache(maxsize=1)
+def brecha() -> pd.DataFrame:
+    """Oferta real frente a lo que corresponde, por barrio y tipo de la interfaz (origen mixto)."""
+    df = pd.read_csv(config.ROOT / "data" / "synthetic" / "brecha_actual.csv")
+    df["grupo"] = unir_grupo(df["grupo"])
+    df = df.groupby(["cod_barrio", "grupo"], as_index=False)[["reales", "corresponden", "brecha"]].sum()
+    b = barrios().set_index("cod_barrio")
+    df["barrio"] = df["cod_barrio"].map(b["barrio"]).str.split(" - ").str[0]
+    df["distrito"] = df["cod_barrio"].map(b["distrito"])
+    df["pob_total"] = df["cod_barrio"].map(b["pob_total"])
+    return df
+
+
+@lru_cache(maxsize=1)
+def necesidades() -> pd.DataFrame:
+    """Actividades al mes que corresponden a cada barrio, tramo de edad y tipo (simulado)."""
+    df = pd.read_csv(config.ROOT / "data" / "synthetic" / "necesidades_barrio.csv")
+    df["grupo"] = unir_grupo(df["grupo"])
+    return df.groupby(["cod_barrio", "tramo", "grupo", "mes"], as_index=False)[["pob_tramo", "corresponden"]].agg({"pob_tramo": "first", "corresponden": "sum"})
+
+
+@lru_cache(maxsize=1)
+def modelo_necesidades() -> dict:
+    import joblib
+
+    return joblib.load(config.ROOT / "models" / "necesidades.joblib")
