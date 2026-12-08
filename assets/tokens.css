@@ -1,0 +1,26 @@
+/* Tokens de diseño: dirección B Madroño (docs/DESIGN.md). Una sola fuente de color. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap");
+
+:root {
+  --page: #F3F6F3;
+  --card: #FFFFFF;
+  --ink: #16231F;
+  --ink-2: #44524D;
+  --muted: #586661;
+  --line: rgba(22, 35, 31, .12);
+  --brand: #17665A;
+  --attention: #A8590F;
+  --seq-1: #E6F3F0; --seq-2: #B4DBD2; --seq-3: #7CBFB1;
+  --seq-4: #3F9C8C; --seq-5: #17665A; --seq-6: #0C3F37;
+  --div-neg-2: #A8590F; --div-neg-1: #DDA566; --div-mid: #F4F4F0;
+  --div-pos-1: #7CBFB1; --div-pos-2: #17665A;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --radius: 12px;
+  --gutter: 16px;
+}
+
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 14px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }

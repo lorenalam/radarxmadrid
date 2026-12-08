@@ -1,6 +1,6 @@
 # DESIGN.md: diseño de la app
 
-Estado: **borrador (2026-12-08) con dos decisiones pendientes** (dirección visual y layouts, sección 2 y 3). Todo lo demás es fijo salvo que se cambie aquí.
+Estado: **dirección B Madroño decidida (2026-12-08)**; layouts por defecto V1 y C1; nombre pendiente (sección 6). Todo lo demás es fijo salvo que se cambie aquí.
 Se ha elaborado con las skills `visual-style` (proyecto), `dashboard-design`, `visualization` y `frontend-design`.
 
 ## 1. Decisiones fijas
@@ -120,7 +120,7 @@ Recomendación de conjunto: **V1 + C1**. Así las dos vistas se distinguen (una 
 ## 5. Revisión antes de dar una pantalla por terminada
 Capturas a 1440 y 390 px, con los datos reales y en los cuatro estados. Comprobar: los números coinciden con `data/processed`, el ojo cae primero en lo importante, ningún texto explicativo fuera de tooltips y estados vacíos, todo lo simulado está etiquetado, y el contraste y el foco cumplen. Listar los cinco peores defectos y corregirlos.
 
-## 6. Pendiente de decidir
-1. Dirección visual: **A o B** (o mezcla: A para Ayuntamiento y B para Vecinos).
-2. Layouts: V1 o V2; C1 o C2.
-3. Nombre del producto (provisional): "Cerca", "Plaza" o "A pie de barrio".
+## 6. Decisiones tomadas y pendientes
+- **Dirección visual: B Madroño** (decidido 2026-12-08, para toda la app).
+- Layouts: V1 *Mapa protagonista* y C1 *Rejilla de seguimiento* por defecto (recomendados); se cambian si Lorena prefiere V2/C2.
+- Nombre del producto: pendiente ("Cerca", "Plaza" o "A pie de barrio"); mientras tanto, nombre de trabajo "RadarXmadrid".
