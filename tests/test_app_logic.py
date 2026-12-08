@@ -1,0 +1,73 @@
+"""Pruebas de la lógica de la vista de vecinos (filtros, textos y callbacks)."""
+import pandas as pd
+import pytest
+
+from src.data import store
+from src.logic import format as fmt
+from src.logic.filters import filtrar, rango_fechas
+
+
+@pytest.fixture(scope="module")
+def ev():
+    return store.eventos()
+
+
+def test_eventos_solo_puntuales_y_con_tipo(ev):
+    assert not ev["larga_duracion"].any()
+    assert ev["grupo"].notna().all() and ev["grupo"].nunique() <= 7
+
+
+def test_rangos_de_fechas():
+    martes = pd.Timestamp("2026-12-08")
+    assert rango_fechas("hoy", martes) == (martes, martes)
+    assert rango_fechas("semana", martes)[1] == pd.Timestamp("2026-12-14")
+    assert rango_fechas("finde", martes) == (pd.Timestamp("2026-12-12"), pd.Timestamp("2026-12-13"))
+    domingo = pd.Timestamp("2026-12-13")
+    assert rango_fechas("finde", domingo) == (domingo, domingo)
+
+
+def test_filtros_se_combinan(ev):
+    hoy = store.fecha_referencia()
+    rango = rango_fechas("semana", hoy)
+    base = filtrar(ev, rango)
+    assert len(base) > 0
+    assert (base["fecha_inicio"] >= rango[0]).all() and (base["fecha_inicio"] <= rango[1]).all()
+    musica = filtrar(ev, rango, grupos=["Música"])
+    assert set(musica["grupo"]) == {"Música"} and len(musica) < len(base)
+    assert filtrar(ev, rango, gratis=True)["gratuito"].mean() > 0.8
+    assert filtrar(ev, rango, accesible=True)["accesible"].all()
+    cod = int(base["cod_barrio"].dropna().iloc[0])
+    assert (filtrar(ev, rango, barrio=cod)["cod_barrio"] == cod).all()
+
+
+def test_precio_honesto():
+    gratis = {"gratuito": True, "precio_origen": "gratuito", "precio_eur": None, "precio_clase": "gratuito", "precio_orientativo_eur": None}
+    assert fmt.precio(gratis) == ("Gratis", False)
+    de_pago = {**gratis, "gratuito": False, "precio_origen": "texto", "precio_eur": 3.5, "precio_clase": "de_pago"}
+    assert fmt.precio(de_pago) == ("3,5 €", False)
+    estimado = {**gratis, "gratuito": False, "precio_origen": "sin_dato", "precio_clase": "probable_pago", "precio_orientativo_eur": 12.0}
+    texto, orientativo = fmt.precio(estimado)
+    assert texto.startswith("~12 €") and orientativo
+    incierto = {**estimado, "precio_clase": "incierto"}
+    assert fmt.precio(incierto) == ("Precio sin confirmar", True)
+
+
+def test_callback_actualiza_y_vacio():
+    import app  # noqa: F401  (registra las páginas)
+    from pages import vecinos
+
+    figura, lista, resumen = vecinos.actualizar("semana", [], None, None, [], None)
+    assert len(figura.data) >= 2 and len(lista) > 0
+    _, vacio, _ = vecinos.actualizar("hoy", ["Fiestas y Navidad"], "Vallecas", "mayores", ["gratis", "accesible"], None)
+    assert "No hay eventos" in str(vacio)
+
+
+def test_seleccion_de_barrio_alterna():
+    import app  # noqa: F401
+    from pages import vecinos
+
+    click = {"points": [{"location": 401, "customdata": ["Palacio", 5]}]}
+    assert vecinos.elegir_barrio(click, None) == 401
+    assert vecinos.elegir_barrio(click, 401) is None
+    punto = {"points": [{"customdata": [402, "t", "Música"]}]}
+    assert vecinos.elegir_barrio(punto, None) == 402

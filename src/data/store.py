@@ -1,0 +1,46 @@
+"""Carga (una vez) los datos ya procesados para la app. Solo lee ficheros; no importa geopandas."""
+import json
+from functools import lru_cache
+
+import pandas as pd
+
+from src import config
+from src.synthetic import rules
+
+# Los 6 tipos con color (+ "Otras"): "Cursos y talleres" y "Letras y debate" se unen (docs/DESIGN.md).
+_UNIR = {"Cursos y talleres": "Cursos y letras", "Letras y debate": "Cursos y letras"}
+
+
+def grupo_visual(categoria: pd.Series) -> pd.Series:
+    grupo = categoria.map(rules.GRUPO_DE_CATEGORIA).fillna(rules.GRUPO_POR_DEFECTO)
+    return grupo.replace(_UNIR)
+
+
+@lru_cache(maxsize=1)
+def barrios() -> pd.DataFrame:
+    return pd.read_csv(config.PROCESSED / "barrios_indicadores.csv")
+
+
+@lru_cache(maxsize=1)
+def geojson() -> dict:
+    return json.loads((config.PROCESSED / "barrios.geojson").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def eventos() -> pd.DataFrame:
+    """Eventos puntuales con barrio, distrito, tipo visual y afluencia prevista (simulada)."""
+    df = pd.read_csv(config.PROCESSED / "eventos.csv", parse_dates=["fecha_inicio", "fecha_fin"])
+    df = df[~df["larga_duracion"]].copy()
+    b = barrios().set_index("cod_barrio")
+    df["barrio"] = df["cod_barrio"].map(b["barrio"]).fillna("")
+    df["barrio_corto"] = df["barrio"].str.split(" - ").str[0]
+    df["distrito"] = df["cod_barrio"].map(b["distrito"]).fillna("")
+    df["grupo"] = grupo_visual(df["categoria"])
+    afluencia = pd.read_csv(config.ROOT / "data" / "synthetic" / "afluencia_prevista.csv")[["id", "nivel"]]
+    df = df.merge(afluencia.rename(columns={"nivel": "afluencia"}), on="id", how="left")
+    return df.sort_values(["fecha_inicio", "hora_inicio"], na_position="last").reset_index(drop=True)
+
+
+def fecha_referencia() -> pd.Timestamp:
+    """Día de la foto de datos: primer día con eventos. La app lo trata como 'hoy' para ser reproducible."""
+    return eventos()["fecha_inicio"].min()
