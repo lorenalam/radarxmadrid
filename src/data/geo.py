@@ -12,6 +12,7 @@ def prepare_barrios(raw: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame(
         {
             "cod_barrio": cod,
+            "cod_panel": raw["COD_DISBAR"].astype(int),  # código del panel de indicadores
             "barrio": raw["NOMBRE"].str.strip(),
             "distrito": raw["NOMDIS"].str.strip(),
             "area_km2": raw["AREA"] / 1e6,

@@ -5,3 +5,4 @@ __pycache__/
 .ipynb_checkpoints/
 # Fichero pesado (34 MB): se descarga del portal, no se versiona
 data/raw/padron.csv
+data/raw/indicadores_barrios.csv

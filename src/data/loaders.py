@@ -33,5 +33,15 @@ def load_padron() -> pd.DataFrame:
     return df
 
 
+def load_panel() -> pd.DataFrame:
+    """Panel de indicadores de distritos y barrios (renta, paro, estudios...). Solo filas de barrio."""
+    cols = ["cod_distrito", "cod_barrio", "año", "indicador_completo", "indicador_nivel1", "indicador_nivel2", "valor_indicador"]
+    df = pd.read_csv(config.RAW / "indicadores_barrios.csv", sep=";", encoding="utf-8-sig", usecols=lambda c: c.strip() in cols)
+    df.columns = df.columns.str.strip()
+    for col in ("indicador_completo", "indicador_nivel1", "indicador_nivel2"):
+        df[col] = df[col].str.strip()  # hay valores como 'Neta ' con espacio final
+    return df[df["cod_barrio"].notna()]
+
+
 def load_equipamiento(name: str) -> pd.DataFrame:
     return _read_csv(f"{name}.csv", "latin-1")

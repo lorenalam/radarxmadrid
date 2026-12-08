@@ -58,3 +58,10 @@ TIPOS_EQUIPAMIENTO = {
     "bibliotecas": "biblioteca",
     "centros_mayores": "centro_mayores",
 }
+
+# Indicadores del panel de barrios que usamos: (texto de `indicador_completo`, nivel2 opcional)
+PANEL_RENTA_HOGAR = "Renta neta media anual de los hogares (Urban Audit)"
+PANEL_RENTA_PERSONA = "Renta media disponible por persona"
+PANEL_PARO = "Tasa absoluta de paro registrado (febrero)"
+PANEL_ESTUDIOS_TOTAL = "Nivel de estudios de la población mayor/igual de 25 años"
+PANEL_ESTUDIOS_SUPERIORES_PREFIJO = "Población mayor/igual de 25 años con estudios superiores"
