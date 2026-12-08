@@ -1,5 +1,132 @@
+"""Vista del Ayuntamiento: ¿qué barrios tienen menos oferta de la que les corresponde, y de qué tipo? (layout C1)."""
 import dash
-from dash import html
+from dash import Input, Output, ctx, dcc, html, no_update
+
+from src.components.kpi import chip_origen, kpi
+from src.data import store
+from src.logic import gap
+from src.viz import gap as fig_gap
 
 dash.register_page(__name__, path="/ayuntamiento", title="RadarXmadrid · Ayuntamiento")
-layout = html.Main(html.Div([html.H2("Ayuntamiento"), html.P("Aquí irá el análisis de dónde falta oferta y de qué tipo. En construcción.")], className="panel"), className="pagina")
+
+_DISTRITOS = sorted(store.barrios()["distrito"].unique())
+_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+_GRAFICO = {"displayModeBar": False}
+_AYUDA = (
+    "Compara las actividades reales de las próximas 5 semanas con las que le corresponderían a cada barrio si el total se repartiera según "
+    "la necesidad (población por edad y preferencias simuladas). Negativo: faltan. Positivo: sobran. La suma por tipo es cero por construcción."
+)
+
+layout = html.Main(
+    [
+        html.Div(
+            [
+                html.H2("¿Dónde falta oferta y de qué tipo?"),
+                chip_origen("mixto", _AYUDA),
+                dcc.Dropdown(id="ay-distrito", options=_DISTRITOS, placeholder="Todos los distritos", className="selector"),
+            ],
+            className="ay-cabecera",
+        ),
+        html.Div(id="ay-kpis", className="kpis"),
+        html.Div(
+            [
+                html.Section(
+                    [html.H3("Barrios con más déficit, por tipo de actividad"), html.P("Actividades de las próximas 5 semanas frente a las que corresponden. Oro: faltan. Pizarra: sobran.", className="nota"),
+                     dcc.Graph(id="ay-grid", config=_GRAFICO)],
+                    className="panel",
+                ),
+                html.Section(
+                    [html.H3("Mapa de la brecha"), html.P("Un clic elige barrio.", className="nota"),
+                     dcc.Graph(id="ay-mapa", config=_GRAFICO, className="ay-mapa")],
+                    className="panel",
+                ),
+            ],
+            className="ay-fila ay-fila-1",
+        ),
+        html.Div(
+            [
+                html.Section([html.H3("Dónde actuar primero"), html.P("Actividades que faltan, en las próximas 5 semanas.", className="nota"), dcc.Graph(id="ay-rank", config=_GRAFICO)], className="panel"),
+                html.Section(
+                    [
+                        html.H3(id="ay-detalle-titulo"),
+                        html.Div(
+                            [
+                                dcc.RadioItems(id="ay-tramo", options=[{"label": v, "value": k} for k, v in gap.TRAMOS.items()], value="pob_0_14", className="chips", inline=True),
+                                dcc.Dropdown(id="ay-mes", options=[{"label": m.capitalize(), "value": i} for i, m in enumerate(_MESES, 1)], value=int(store.fecha_referencia().month), clearable=False, className="selector"),
+                            ],
+                            className="fila-filtros",
+                        ),
+                        html.Label("Si la población de ese tramo cambia:", htmlFor="ay-pct", className="nota"),
+                        dcc.Slider(id="ay-pct", min=-30, max=50, step=5, value=0, marks={-30: "-30 %", 0: "0", 25: "+25 %", 50: "+50 %"}, tooltip={"placement": "bottom"}),
+                        html.P(id="ay-escenario", className="resumen-escenario"),
+                        dcc.Graph(id="ay-necesidades", config=_GRAFICO),
+                        html.Div([chip_origen("simulado", "El modelo se apoya en una demanda simulada: demuestra el método, no descubre nada sobre Madrid.")], className="etiquetas"),
+                    ],
+                    className="panel",
+                ),
+            ],
+            className="ay-fila ay-fila-2",
+        ),
+        dcc.Store(id="ay-barrio"),
+    ],
+    className="pagina",
+)
+
+
+def _df(distrito):
+    return gap.filtrar_distrito(store.brecha(), distrito)
+
+
+@dash.callback(
+    Output("ay-kpis", "children"), Output("ay-grid", "figure"), Output("ay-rank", "figure"), Output("ay-mapa", "figure"),
+    Input("ay-distrito", "value"), Input("ay-barrio", "data"),
+)
+def actualizar(distrito, elegido):
+    df = _df(distrito)
+    sel = gap.barrio_efectivo(df, elegido)
+    k = gap.indicadores_clave(df)
+    tarjetas = [
+        kpi("Barrios con déficit", f"{k['barrios_deficit']} de {k['barrios_total']}", "faltan 1 o más actividades"),
+        kpi("Mal repartidas", f"{k['mal_repartidas']:.0f} de {k['reales']:.0f}", f"{k['mal_repartidas'] / max(k['reales'], 1):.0%} habría que moverlas"),
+        kpi("Tipo que más falta", k["tipo_peor"], f"faltan {k['tipo_peor_valor']:.0f} en total"),
+        kpi("Barrio con más déficit", k["barrio_peor"], f"faltan {k['barrio_peor_valor']:.1f} actividades"),
+    ]
+    return tarjetas, fig_gap.rejilla(df, sel), fig_gap.ranking(df, sel), fig_gap.mapa_brecha(store.geojson(), df, sel)
+
+
+@dash.callback(
+    Output("ay-barrio", "data"), Input("ay-grid", "clickData"), Input("ay-rank", "clickData"), Input("ay-mapa", "clickData"), Input("ay-distrito", "value"),
+    prevent_initial_call=True,
+)
+def elegir(grid, rank, mapa, _distrito):
+    if ctx.triggered_id == "ay-distrito":
+        return None
+    click = {"ay-grid": grid, "ay-rank": rank, "ay-mapa": mapa}.get(ctx.triggered_id)
+    return barrio_de_click(ctx.triggered_id, click) if click else no_update
+
+
+def barrio_de_click(origen: str, click: dict) -> int:
+    """Código de barrio según dónde se hizo clic: rejilla, ranking o mapa."""
+    p = click["points"][0]
+    if origen == "ay-grid":
+        return int(p["customdata"][0])
+    if origen == "ay-rank":
+        return int(p["customdata"])
+    return int(p["location"])
+
+
+@dash.callback(
+    Output("ay-detalle-titulo", "children"), Output("ay-necesidades", "figure"), Output("ay-escenario", "children"),
+    Input("ay-barrio", "data"), Input("ay-distrito", "value"), Input("ay-tramo", "value"), Input("ay-mes", "value"), Input("ay-pct", "value"),
+)
+def detalle(elegido, distrito, tramo, mes, pct):
+    sel = gap.barrio_efectivo(_df(distrito), elegido)
+    nombre = store.barrios().set_index("cod_barrio").loc[sel, "barrio"].split(" - ")[0]
+    base = gap.necesidad_barrio(sel, tramo, mes)
+    esc = gap.escenario(sel, tramo, mes, pct)
+    dif = esc.sum() - base.sum()
+    texto = (
+        f"Con {pct:+d} % de población de {gap.TRAMOS[tramo]} años, le corresponden {esc.sum():.1f} actividades al mes ({dif:+.1f})."
+        if pct else f"A {nombre} le corresponden {base.sum():.1f} actividades al mes para {gap.TRAMOS[tramo]} años. Mueve el control para simular un cambio de población."
+    )
+    return f"Qué le corresponde a {nombre}", fig_gap.necesidades(base, esc), texto

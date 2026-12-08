@@ -20,7 +20,7 @@ a { color: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips label { display: inline-flex; align-items: center; gap: 6px; border: var(--borde-fino); background: var(--card); padding: 8px 14px; min-height: 40px; font-weight: 600; cursor: pointer; }
 .chips input { position: absolute; opacity: 0; pointer-events: none; }
-.chips label:has(input:checked) { background: var(--ink); color: #fff; }
+.chips label:has(input:checked), .chips label.selected { background: var(--ink) !important; color: #fff !important; }
 .chips label:has(input:focus-visible) { outline: 3px solid var(--signal); outline-offset: 2px; }
 .opt-tipo { display: inline-flex; align-items: center; gap: 8px; }
 .opt-tipo i { width: 14px; height: 14px; border: 2px solid var(--ink); display: inline-block; background: var(--card); }
@@ -75,4 +75,36 @@ a { color: inherit; }
   .mapa-panel, .grafico-mapa { min-height: 360px; height: 360px; }
   .lista { max-height: none; }
   .selector { flex: 1 1 140px; }
+}
+
+/* Vista del Ayuntamiento */
+.ay-cabecera { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ay-cabecera h2 { margin: 0; font-size: 28px; }
+.ay-cabecera .selector { margin-left: auto; min-width: 220px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kpi { background: var(--card); border: var(--borde); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kpi-titulo { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.kpi-valor { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.1; overflow-wrap: anywhere; }
+.kpi-detalle { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.ay-fila { display: grid; gap: 14px; }
+.ay-fila-1 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.ay-fila-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.panel h3 { margin: 0 0 2px; font-size: 18px; }
+.panel .nota { margin: 0 0 8px; }
+.ay-mapa { height: 460px; }
+.resumen-escenario { font-weight: 600; margin: 10px 0; }
+/* Control deslizante con el estilo de placa */
+.dash-slider-track { background: #D9D9D9 !important; border: 1px solid var(--ink); height: 8px; border-radius: 0; }
+.dash-slider-range { background: var(--signal) !important; border-radius: 0; height: 100%; }
+.dash-slider-thumb { background: var(--ink) !important; border: 2px solid var(--ink); border-radius: 0; width: 18px; height: 18px; }
+.dash-slider-thumb:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.dash-slider-mark { color: var(--ink-2); font-size: 12px; }
+.dash-input-container.dash-range-slider-input { border: var(--borde-fino); border-radius: 0; font: inherit; font-weight: 600; color: var(--ink); }
+@media (max-width: 899px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ay-fila-1, .ay-fila-2 { grid-template-columns: minmax(0, 1fr); }
+  .ay-mapa { height: 320px; }
+  .ay-cabecera h2 { font-size: 22px; }
+  .ay-cabecera .selector { margin-left: 0; width: 100%; }
+  .kpi-valor { font-size: 24px; }
 }
