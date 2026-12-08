@@ -92,7 +92,7 @@ def _layout() -> html.Main:
                     [
                         html.Li("La agenda cubre unos 100 días. No hay histórico real, por eso la demanda y el histórico se simulan."),
                         html.Li("Un barrio de menos de 5.000 habitantes puede tener tasas muy variables: se marca como «pocos habitantes»."),
-                        html.Li("Las exposiciones y actividades de larga duración todavía no aparecen en la lista de vecinos."),
+                        html.Li("Las exposiciones y actividades de larga duración (más de 14 días) solo salen si activas «En cartel», en una sección aparte: no tienen una hora de inicio concreta."),
                         html.Li("Es una maqueta: nadie debe tomar decisiones reales con la parte simulada."),
                     ],
                     className="met-lista",
