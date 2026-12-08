@@ -1,12 +1,12 @@
 # DESIGN.md: diseño de la app
 
-Estado: **dirección B Madroño decidida (2026-12-08)**; layouts por defecto V1 y C1; nombre pendiente (sección 6). Todo lo demás es fijo salvo que se cambie aquí.
+Estado: **dirección Placa con color y fuentes Bricolage Grotesque + Public Sans decididas (2026-12-08)**; layouts por defecto V1 y C1; nombre pendiente (sección 6). Todo lo demás es fijo salvo que se cambie aquí.
 Se ha elaborado con las skills `visual-style` (proyecto), `dashboard-design`, `visualization` y `frontend-design`.
 
 ## 1. Decisiones fijas
 
 ### Qué es y cómo debe sentirse
-App de eventos de barrio de Madrid con datos del territorio, para dos públicos. Debe parecer un **producto real de una administración que cuida los detalles**: clara, tranquila, cercana. Un solo elemento memorable por pantalla (el mapa); el resto, sobrio.
+App de eventos de barrio de Madrid con datos del territorio, para dos públicos. Debe parecer un **producto real de una administración que cuida los detalles**: clara, directa, cercana. Un solo elemento memorable por pantalla (el mapa); el resto, sobrio.
 
 | Vista | Pregunta que responde al primer vistazo | Para quién |
 |---|---|---|
@@ -51,7 +51,7 @@ Cada número se ve como lo que es, siempre con el mismo código visual:
 - Plantilla propia en `src/viz/theme.py` basada en la skill `visualization`: sin rejilla pesada, etiquetas directas, `hovertemplate` cuidado, números con `.1f` o enteros, ordenar barras por valor. **Sin** la nota "Chart created"; sin 3D; sin tartas de más de 5 porciones; sin ejes duales.
 - `autosize=True` y tamaño del contenedor (la plantilla de la skill fija 700×400, que anulamos).
 - Cada gráfico: título-pregunta, una frase que anota lo importante, unidad y fuente.
-- Escala **secuencial** para cantidades; **divergente** solo para la brecha (déficit frente a exceso, con 0 como punto medio).
+- Escala **secuencial** (grises) para cantidades; color de tipo solo para tipos de actividad; **divergente** solo para la brecha (déficit frente a exceso, con 0 como punto medio).
 
 ### Tono de los textos
 Español, frase en minúscula inicial salvo la primera palabra, verbos sencillos, voz activa. Los botones dicen lo que hacen ("Guardar filtros", no "Enviar"). Sin mayúsculas sostenidas en etiquetas ni flechas decorativas en los enlaces.
@@ -59,45 +59,50 @@ Español, frase en minúscula inicial salvo la primera palabra, verbos sencillos
 ### Lo que evitamos a propósito
 Tarjetas idénticas con la misma sombra y degradados de adorno; etiquetas en mayúsculas sobre cada título; numeración 01/02/03 donde no hay secuencia; resaltar una sola palabra del titular; fondo crema con terracota; el azul genérico de dashboard. Un solo gran gesto (el mapa), el resto discreto.
 
-## 2. Dirección visual: elige A o B
+## 2. Dirección visual: Placa con color (decidida 2026-12-08)
 
-Ambas: fondo claro neutro, superficies blancas con borde de 1 px y sombra mínima, esquinas de 12 px, espaciado en múltiplos de 8, texto base de 15 px, y cumplen AA y la prueba de daltonismo (distancia de color mínima 32 entre marca y acento, donde 25 ya se distingue bien).
+Inspirada en la placa de calle: contornos gruesos, rectángulos rectos, rotulación clara. Sobre ella, **una regla de color**: el **gris indica cantidad** y el **color indica tipo de actividad**. Nunca se mezclan en el mismo gráfico. Maqueta de referencia: `docs/mockups/direccion_4_placa_color.html`.
 
-### A. Azulejo (fría, cartográfica, institucional)
-Inspirada en las placas cerámicas de las calles de Madrid y en los planos de barrio.
+### Tokens base
+| Token | Valor | Uso | Contraste |
+|---|---|---|---|
+| `page` / `card` | `#EEF0F1` / `#FFFFFF` | fondo / paneles | |
+| `ink` | `#101820` | texto, bordes, botón activo | 15,7 sobre page; 17,9 sobre card |
+| `ink-2` | `#3A4650` | texto secundario | 8,5 sobre page |
+| `muted` | `#4A5560` | notas, ejes | 6,7 sobre page |
+| `signal` | `#E8B000` | logo, selección y avisos | texto `ink` encima: 9,1 |
+| Secuencial (cantidad) | `#F1F1F1 #D9D9D9 #BDBDBD #9A9A9A #777777 #4D4D4D` | mapa y barras de cantidad | se distingue por luminosidad |
+| Divergente (brecha) | `#8A6100 #E8B000 #F4F4F0 #9AA5AE #101820` | faltan actividades ↔ sobran (amarillo = falta, pizarra = sobra) | **por verificar** con simulación de daltonismo en el gráfico real |
 
-| Token | Valor | Uso |
-|---|---|---|
-| `page` / `card` | `#F4F6F8` / `#FFFFFF` | fondo / paneles |
-| `ink` / `ink-2` / `muted` | `#12203A` / `#44506A` / `#5A667F` | texto (14,99 / 8,07 / 5,32 sobre su fondo) |
-| `brand` | `#1C4E9C` | marca, selección, enlaces (8,0 sobre blanco) |
-| `attention` | `#B8501A` | solo lo que necesita atención (5,0) |
-| Secuencial | `#EAF1F9 #BBD0EA #7FA6D6 #4478BE #1C4E9C #12306A` | cantidades, mapa |
-| Divergente (brecha) | `#B8501A #E59A6B #F6F6F4 #8FB0DC #1C4E9C` | faltan actividades ↔ sobran |
-- Tipografía: **Bricolage Grotesque** (títulos, con carácter) + **Public Sans** (texto). Escala 12/14/16/20/28/40.
-- Carácter: serena y precisa; el mapa es azul sobre gris, y lo único cálido es lo que requiere acción.
+### Color por tipo de actividad (paleta Okabe-Ito, máximo 6)
+| Tipo | Relleno | Texto encima | Contraste |
+|---|---|---|---|
+| Música | `#0072B2` | blanco | 5,2 |
+| Escena | `#D55E00` | `ink` | 4,6 |
+| Familiar e infantil | `#009E73` | `ink` | 5,2 |
+| Fiestas y Navidad | `#E8B000` | `ink` | 9,1 |
+| Exposiciones y cine | `#CC79A7` | `ink` | 5,8 |
+| Cursos y letras (agrupa "Cursos y talleres" y "Letras y debate") | `#56B4E9` | `ink` | 7,8 |
+| Otras | `#8A949C` | `ink` | 5,8 |
 
-### B. Madroño (verde, cercana, de barrio)
-Inspirada en el madroño del escudo de Madrid: hoja verde y fruto maduro ocre.
+- Siempre con borde de 2 px `ink` y con el nombre al lado: el color nunca va solo.
+- En el mapa, las chinchetas llevan relleno de color, anillo `ink` de 2 px y un halo blanco fino por fuera, para que se vean sobre barrios en gris oscuro (sin halo el azul sobre `#4D4D4D` tiene contraste 1,6).
+- Amarillo `signal` (logo, selección) y Fiestas y Navidad comparten el amarillo: la selección se distingue por el contorno grueso, no solo por el color.
+- Dónde se usa el color: cuadrado de la fecha en cada evento, etiqueta de tipo, chinchetas del mapa y series de los gráficos por tipo. Los avisos (poca población, pocos datos) usan contorno grueso y `signal`, no un color de tipo.
 
-| Token | Valor | Uso |
-|---|---|---|
-| `page` / `card` | `#F3F6F3` / `#FFFFFF` | fondo / paneles |
-| `ink` / `ink-2` / `muted` | `#16231F` / `#44524D` / `#586661` | texto (14,90 / 8,20 / 5,53) |
-| `brand` | `#17665A` | marca, selección (6,8 sobre blanco) |
-| `attention` | `#A8590F` | solo lo que necesita atención (5,1) |
-| Secuencial | `#E6F3F0 #B4DBD2 #7CBFB1 #3F9C8C #17665A #0C3F37` | cantidades, mapa |
-| Divergente (brecha) | `#A8590F #DDA566 #F4F4F0 #7CBFB1 #17665A` | faltan actividades ↔ sobran |
-- Tipografía: **Fraunces** (títulos, serif con calidez) + **Source Sans 3** (texto). Escala 12/14/16/20/28/40; el serif lleva interlineado algo mayor.
-- Carácter: acogedora y vecinal; el verde da identidad propia, lejos del azul típico de dashboard.
+### Tipografía: Bricolage Grotesque + Public Sans
+- **Bricolage Grotesque** (800) para logo, títulos, fechas y cifras grandes; **Public Sans** (400/600) para texto, etiquetas y tablas. Máximo 2 familias. Escala 12/14/16/20/28/40. Los títulos van en minúscula con mayúscula inicial (no en mayúsculas sostenidas).
+- Cifras con `font-variant-numeric: tabular-nums` en tablas y rankings.
+- Cargadas de Google Fonts (`display=swap`); si fallan, `system-ui`.
 
-Descartado por daltonismo: verde azulado con rosa frambuesa (distancia 7 en deuteranopía; no se distinguían).
+### Forma y espacio
+- Bordes de 2-3 px `ink`, esquinas rectas (radio 0-2 px), sin sombras. El grosor jerarquiza: 3 px en paneles, 2 px en chips y botones.
+- Espaciado en múltiplos de 8 px, texto base de 15 px, objetivos táctiles de 40 px o más.
+- Botón activo: fondo `ink` y texto blanco. Foco de teclado: contorno de 3 px `signal` con borde `ink`.
 
-| | A. Azulejo | B. Madroño |
-|---|---|---|
-| Sensación | institucional, precisa | cercana, de barrio |
-| Riesgo | puede parecer fría | el serif exige cuidar el tamaño en móvil |
-| Mejor para | la vista del Ayuntamiento | la vista del vecino |
+### Descartadas (Madroño, Placa y Verbena tienen maqueta en `docs/mockups/`)
+- **Azulejo** (azul institucional) y **Madroño** (verde y ocre): correctas, pero menos propias. Madroño fue la primera elegida y se sustituyó por Placa con color.
+- **Verbena** (modo oscuro): vistosa, pero no encaja con la lectura diurna de una agenda; el modo oscuro queda como extra si sobra tiempo.
 
 ## 3. Layouts: elige uno por vista
 
@@ -112,7 +117,7 @@ Descartado por daltonismo: verde azulado con rosa frambuesa (distancia 7 en deut
 Recomendación de conjunto: **V1 + C1**. Así las dos vistas se distinguen (una es geografía, la otra es análisis) sin repetir la misma pantalla.
 
 ## 4. Cómo se implementa
-- `assets/tokens.css`: variables CSS (`--page`, `--card`, `--ink`, `--brand`, `--attention`, escalas) con valores para claro y, si sobra tiempo, oscuro. Una sola definición por token.
+- `assets/tokens.css`: variables CSS (`--page`, `--card`, `--ink`, `--signal`, colores de tipo, escalas) con valores para claro y, si sobra tiempo, oscuro. Una sola definición por token.
 - `src/viz/theme.py`: plantilla Plotly que lee los mismos valores; funciones que devuelven figuras (una función, una pregunta).
 - `src/components/`: tarjeta de evento, chip de origen (Real/Orientativo/Simulado/Mixto), barra de filtros, estados vacío/carga/error.
 - Fuentes de Google Fonts cargadas desde `assets/`.
@@ -121,6 +126,6 @@ Recomendación de conjunto: **V1 + C1**. Así las dos vistas se distinguen (una 
 Capturas a 1440 y 390 px, con los datos reales y en los cuatro estados. Comprobar: los números coinciden con `data/processed`, el ojo cae primero en lo importante, ningún texto explicativo fuera de tooltips y estados vacíos, todo lo simulado está etiquetado, y el contraste y el foco cumplen. Listar los cinco peores defectos y corregirlos.
 
 ## 6. Decisiones tomadas y pendientes
-- **Dirección visual: B Madroño** (decidido 2026-12-08, para toda la app).
+- **Dirección visual: Placa con color**, con **Bricolage Grotesque + Public Sans** (decidido 2026-12-08, para toda la app).
 - Layouts: V1 *Mapa protagonista* y C1 *Rejilla de seguimiento* por defecto (recomendados); se cambian si Lorena prefiere V2/C2.
 - Nombre del producto: pendiente ("Cerca", "Plaza" o "A pie de barrio"); mientras tanto, nombre de trabajo "RadarXmadrid".

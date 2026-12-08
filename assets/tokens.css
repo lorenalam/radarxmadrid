@@ -1,26 +1,40 @@
-/* Tokens de diseño: dirección B Madroño (docs/DESIGN.md). Una sola fuente de color. */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap");
+/* Tokens de diseño: dirección Placa con color (docs/DESIGN.md). Una sola fuente de color. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600&display=swap");
 
 :root {
-  --page: #F3F6F3;
+  --page: #EEF0F1;
   --card: #FFFFFF;
-  --ink: #16231F;
-  --ink-2: #44524D;
-  --muted: #586661;
-  --line: rgba(22, 35, 31, .12);
-  --brand: #17665A;
-  --attention: #A8590F;
-  --seq-1: #E6F3F0; --seq-2: #B4DBD2; --seq-3: #7CBFB1;
-  --seq-4: #3F9C8C; --seq-5: #17665A; --seq-6: #0C3F37;
-  --div-neg-2: #A8590F; --div-neg-1: #DDA566; --div-mid: #F4F4F0;
-  --div-pos-1: #7CBFB1; --div-pos-2: #17665A;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "Source Sans 3", system-ui, sans-serif;
-  --radius: 12px;
+  --ink: #101820;
+  --ink-2: #3A4650;
+  --muted: #4A5560;
+  --signal: #E8B000;
+
+  /* Cantidad: grises (luminosidad) */
+  --seq-1: #F1F1F1; --seq-2: #D9D9D9; --seq-3: #BDBDBD;
+  --seq-4: #9A9A9A; --seq-5: #777777; --seq-6: #4D4D4D;
+  /* Brecha: faltan (amarillo/oro) ↔ sobran (pizarra) */
+  --div-neg-2: #8A6100; --div-neg-1: #E8B000; --div-mid: #F4F4F0;
+  --div-pos-1: #9AA5AE; --div-pos-2: #101820;
+
+  /* Tipo de actividad (Okabe-Ito) y el texto que lleva encima */
+  --t-musica: #0072B2;      --t-musica-txt: #FFFFFF;
+  --t-escena: #D55E00;      --t-escena-txt: #101820;
+  --t-familiar: #009E73;    --t-familiar-txt: #101820;
+  --t-fiestas: #E8B000;     --t-fiestas-txt: #101820;
+  --t-expos: #CC79A7;       --t-expos-txt: #101820;
+  --t-cursos: #56B4E9;      --t-cursos-txt: #101820;
+  --t-otras: #8A949C;       --t-otras-txt: #101820;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Public Sans", system-ui, sans-serif;
+  --borde: 3px solid var(--ink);
+  --borde-fino: 2px solid var(--ink);
   --gutter: 16px;
 }
 
-body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 14px; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 15px; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; color: var(--ink); }
+.card { background: var(--card); border: var(--borde); padding: 14px 16px; }
+.chip { display: inline-block; border: var(--borde-fino); font-size: 12px; font-weight: 600; padding: 2px 8px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
