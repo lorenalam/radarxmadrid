@@ -123,6 +123,23 @@ nav .on,.filtros .on{background:#FFD060;color:#0D1230;border-color:#FFD060;font-
 .leyenda{color:#AEB6E6}
 """, ["#00204D","#31446B","#666970","#948E77","#C8B866","#FFEA46"], "#0D1230", "#FF6B6B", "RadarXmadrid", "Planes en tu barrio, esta noche y esta semana")
 
+madrono = pagina("Dirección 3 · Madroño", """
+body{background:#F3F6F3;color:#16231F;font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+header{background:transparent}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:26px;color:#17665A}
+.lema{font-size:14px;color:#44524D}
+nav span,.filtros span{border-radius:8px;background:#fff;color:#16231F;border:1px solid rgba(22,35,31,.15)}
+nav .on,.filtros .on{background:#17665A;color:#fff;border-color:#17665A;font-weight:600}
+.card,.ev{background:#fff;border:1px solid rgba(22,35,31,.12);border-radius:12px}
+.tit-mapa{position:absolute;top:16px;left:18px;font-family:Georgia,serif;font-weight:600;font-size:17px}
+.tit{color:#44524D}
+.ev-f{font-weight:700;color:#A8590F}.ev h3{font-family:Georgia,serif;font-weight:600}.ev p{color:#44524D}
+.chip{border-radius:6px;background:#E6F3F0;color:#0C3F37}
+.chip:first-of-type{background:#DDEFEA}
+.leyenda{color:#44524D}
+""", ["#E6F3F0","#B4DBD2","#7CBFB1","#3F9C8C","#17665A","#0C3F37"], "#fff", "#A8590F", "RadarXmadrid", "Qué hay cerca de ti esta semana")
+
 open("docs/mockups/direccion_1_placa.html", "w").write(placa)
 open("docs/mockups/direccion_2_verbena.html", "w").write(verbena)
 print("ok", len(lista))
+open("docs/mockups/direccion_3_madrono.html", "w").write(madrono)
