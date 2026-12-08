@@ -143,3 +143,71 @@ open("docs/mockups/direccion_1_placa.html", "w").write(placa)
 open("docs/mockups/direccion_2_verbena.html", "w").write(verbena)
 print("ok", len(lista))
 open("docs/mockups/direccion_3_madrono.html", "w").write(madrono)
+
+# ---------- Dirección 4: Placa con color (color = categoría, gris = cantidad) ----------
+from src.synthetic import rules as _r
+GRUPOS_COLOR = {  # grupo -> (relleno, texto)
+    "Música": ("#0072B2", "#FFFFFF"), "Escena": ("#D55E00", "#101820"),
+    "Familiar e infantil": ("#009E73", "#101820"), "Fiestas y Navidad": ("#E8B000", "#101820"),
+    "Exposiciones y cine": ("#CC79A7", "#101820"), "Cursos y letras": ("#56B4E9", "#101820"),
+    "Otras": ("#8A949C", "#101820"),
+}
+def grupo(cat):
+    g = _r.GRUPO_DE_CATEGORIA.get(cat, _r.GRUPO_POR_DEFECTO)
+    return "Cursos y letras" if g in ("Cursos y talleres", "Letras y debate") else g
+ev["grupo"] = ev.categoria.map(grupo)
+lista = lista.assign(grupo=lista.categoria.map(grupo))
+
+def mapa_color():
+    out = [f'<svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Mapa de barrios; los puntos de color son eventos por tipo">']
+    for f in geo["features"]:
+        cod = f["properties"]["cod_barrio"]
+        d = "".join("M" + "L".join("%.1f,%.1f" % px(*c) for c in a) + "Z" for a in anillos(f["geometry"]))
+        out.append(f'<path d="{d}" fill="{color(vals.get(cod, 0), ["#F1F1F1","#D9D9D9","#BDBDBD","#9A9A9A","#777777","#4D4D4D"], cortes)}" stroke="#fff" stroke-width=".6"/>')
+    sem = ev[(ev.larga_duracion == False) & ev.lat.notna()].sort_values("fecha_inicio").head(70)
+    for _, r in sem.iterrows():
+        x, y = px(r.lon, r.lat)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{GRUPOS_COLOR[r.grupo][0]}" stroke="#101820" stroke-width="1.6"/>')
+    return "".join(out) + "</svg>"
+
+def tarjetas_color():
+    out = []
+    for _, r in lista.iterrows():
+        b = ind.loc[int(r.cod_barrio), "barrio"].split(" - ")[0]
+        fondo, txt = GRUPOS_COLOR[r.grupo]
+        fecha = pd.to_datetime(r.fecha_inicio).strftime("%d/%m")
+        out.append(f'<article class="ev"><div class="ev-f" style="background:{fondo};color:{txt}">{fecha}<small>{html.escape(str(r.hora))[:5]}</small></div>'
+                   f'<div><h3>{html.escape(r.titulo[:70])}</h3><p>{html.escape(str(r.instalacion))}, {html.escape(b)}</p>'
+                   f'<span class="chip" style="background:{fondo};color:{txt}">{r.grupo}</span><span class="chip">{precio(r)}</span></div></article>')
+    return "".join(out)
+
+leyenda_cat = "".join(f'<span class="cat"><i style="background:{c[0]}"></i>{g}</span>' for g, c in GRUPOS_COLOR.items() if g != "Otras")
+barras_g = "".join(f'<i style="background:{c}"></i>' for c in ["#F1F1F1","#D9D9D9","#BDBDBD","#9A9A9A","#777777","#4D4D4D"])
+css4 = """
+body{background:#EEF0F1;color:#101820;font-family:"Archivo Narrow","Arial Narrow","Helvetica Neue",Arial,sans-serif;font-stretch:condensed}
+header{border-bottom:3px solid #101820;background:#fff}
+.logo{font-weight:800;font-size:30px;letter-spacing:-.5px;text-transform:uppercase;border:3px solid #101820;padding:2px 12px;background:#E8B000}
+.lema{font-size:15px;color:#3A4650}
+nav span,.filtros span{border:2px solid #101820;background:#fff;font-weight:700;font-size:15px}
+nav .on,.filtros .on{background:#101820;color:#fff}
+.filtros{padding-top:14px}
+.cat{display:inline-flex;align-items:center;gap:6px;border:2px solid #101820;background:#fff;padding:5px 12px;font-weight:700;font-size:14px}
+.cat i{width:14px;height:14px;border:2px solid #101820;display:inline-block}
+.card,.ev{background:#fff;border:3px solid #101820}
+.tit-mapa{position:absolute;top:14px;left:16px;font-weight:800;font-size:18px;text-transform:uppercase}
+.tit{font-weight:800;text-transform:uppercase;font-size:15px}
+.ev-f{font-weight:800;border:2px solid #101820;padding:8px 6px;text-align:center;align-self:start}
+.ev h3{font-weight:800}
+.chip{border:2px solid #101820;font-weight:700}
+main{height:calc(100vh - 168px)}
+.leyenda i{border:1px solid #101820}
+"""
+placa_color = f"""<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dirección 4 · Placa con color</title><style>{BASE}{css4}</style>
+<header><div class="logo">RadarXmadrid</div><div class="lema">Qué pasa en tu barrio esta semana</div><nav><span class="on">Vecinos</span><span>Ayuntamiento</span><span>Metodología</span></nav></header>
+<div class="filtros"><span class="on">Esta semana</span><span>Distrito</span><span>Público</span><span>Gratis</span><span>Accesible</span></div>
+<div class="filtros">{leyenda_cat}</div>
+<main><section class="mapa card"><div class="tit-mapa">Eventos por 1.000 habitantes y barrio</div>{mapa_color()}
+<div class="leyenda">menos {barras_g} más</div></section>
+<aside class="lateral"><p class="tit">Próximos cerca de ti</p>{tarjetas_color()}</aside></main></html>"""
+open("docs/mockups/direccion_4_placa_color.html", "w").write(placa_color)
