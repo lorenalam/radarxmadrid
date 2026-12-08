@@ -1,0 +1,78 @@
+/* Maquetación de la app (usa los tokens de tokens.css). Dirección Placa con color. */
+* { box-sizing: border-box; }
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+a { color: inherit; }
+
+.cabecera { display: flex; align-items: center; gap: 20px; padding: 12px var(--gutter); background: var(--card); border-bottom: var(--borde); flex-wrap: wrap; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 28px; text-decoration: none; border: var(--borde); padding: 0 12px; background: var(--signal); line-height: 1.3; }
+.lema { color: var(--ink-2); font-size: 15px; }
+.cabecera nav { display: flex; gap: 6px; margin-left: auto; }
+.nav-link { text-decoration: none; border: var(--borde-fino); padding: 8px 14px; background: var(--card); font-weight: 600; min-height: 40px; display: inline-flex; align-items: center; }
+.nav-activo { background: var(--ink); color: #fff; }
+
+.pagina { flex: 1; padding: 14px var(--gutter) 20px; display: flex; flex-direction: column; gap: 14px; }
+.panel { background: var(--card); border: var(--borde); padding: 14px 16px; }
+
+.filtros { display: flex; flex-direction: column; gap: 10px; }
+.filtros-resumen { display: none; font-weight: 600; border: var(--borde-fino); background: var(--card); padding: 8px 14px; min-height: 40px; cursor: pointer; }
+.fila-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+.selector { min-width: 180px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { display: inline-flex; align-items: center; gap: 6px; border: var(--borde-fino); background: var(--card); padding: 8px 14px; min-height: 40px; font-weight: 600; cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label:has(input:checked) { background: var(--ink); color: #fff; }
+.chips label:has(input:focus-visible) { outline: 3px solid var(--signal); outline-offset: 2px; }
+.opt-tipo { display: inline-flex; align-items: center; gap: 8px; }
+.opt-tipo i { width: 14px; height: 14px; border: 2px solid var(--ink); display: inline-block; background: var(--card); }
+.chips label:has(input:checked) .opt-tipo i { border-color: #fff; }
+
+.cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; flex: 1; min-height: 560px; }
+.mapa-panel { position: relative; padding: 0; display: flex; flex-direction: column; min-height: 520px; }
+.titulo-mapa { position: absolute; top: 12px; left: 16px; z-index: 5; margin: 0; font-size: 18px; background: var(--card); padding: 0 6px; }
+.grafico-mapa { height: calc(100vh - 250px); min-height: 520px; }
+.leyenda-mapa { position: absolute; left: 16px; bottom: 12px; z-index: 5; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); background: var(--card); padding: 2px 6px; }
+.leyenda-mapa span { display: inline-flex; align-items: center; gap: 3px; }
+.leyenda-mapa i { width: 18px; height: 12px; border: 1px solid var(--ink); display: inline-block; }
+
+.lateral { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.resumen { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.lista { display: flex; flex-direction: column; gap: 10px; overflow: auto; max-height: calc(100vh - 260px); padding-right: 4px; }
+.evento { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 12px; background: var(--card); border: var(--borde); }
+.fecha { border: var(--borde-fino); text-align: center; padding: 8px 2px; font-family: var(--font-display); font-weight: 800; font-size: 20px; align-self: start; line-height: 1.1; }
+.fecha small { display: block; font-family: var(--font-body); font-weight: 600; font-size: 12px; margin-top: 4px; }
+.evento h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; }
+.evento h3 a { text-decoration: none; }
+.evento h3 a:hover { text-decoration: underline; }
+.evento p { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-orient, .chip-sim { border-style: dashed; background: var(--card); }
+.chip-sim { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(16,24,32,.09) 5px 7px); }
+.nota { font-size: 13px; color: var(--muted); }
+
+.vacio { background: var(--card); border: var(--borde); padding: 24px 16px; text-align: center; }
+.vacio h3 { margin: 0 0 12px; }
+.boton { font: inherit; font-weight: 600; border: var(--borde-fino); background: var(--ink); color: #fff; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+.boton:hover { background: var(--ink-2); }
+.boton-peq { padding: 4px 10px; min-height: 32px; font-size: 13px; background: var(--card); color: var(--ink); }
+
+.pie { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 12px var(--gutter); border-top: var(--borde-fino); font-size: 12px; color: var(--muted); background: var(--card); }
+
+/* Dropdown de Dash con el estilo de placa */
+.dash-dropdown.selector { border: var(--borde-fino); border-radius: 0; min-height: 40px; background: var(--card); color: var(--ink); font: inherit; font-weight: 600; }
+.dash-dropdown-placeholder { color: var(--ink-2); }
+.dash-dropdown-content { border: var(--borde-fino); border-radius: 0; box-shadow: none; font-family: var(--font-body); }
+
+@media (max-width: 899px) {
+  .lema { display: none; }
+  .cabecera nav { margin-left: 0; width: 100%; }
+  .nav-link { flex: 1; justify-content: center; padding: 8px 6px; }
+  .logo { font-size: 24px; }
+  .filtros-resumen { display: block; }
+  .chips label { padding: 6px 10px; font-size: 14px; }
+  .fila-filtros { gap: 8px; }
+  .cuerpo { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .mapa-panel { min-width: 0; }
+  .mapa-panel, .grafico-mapa { min-height: 360px; height: 360px; }
+  .lista { max-height: none; }
+  .selector { flex: 1 1 140px; }
+}

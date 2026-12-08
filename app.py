@@ -1,17 +1,26 @@
-"""Punto de entrada de la app de Dash (eventos de barrio de Madrid)."""
-from dash import Dash, html
+"""Punto de entrada de la app de Dash: RadarXmadrid (eventos de barrio de Madrid)."""
+import dash
+from dash import Dash, Input, Output, dcc, html
 
-app = Dash(__name__, title="Eventos de barrio · Madrid")
+from src.components.layout import NAV, cabecera, pie
+from src.data import store
+from src.viz.theme import registrar_plantilla
+
+registrar_plantilla()
+
+app = Dash(__name__, use_pages=True, suppress_callback_exceptions=True, title="RadarXmadrid", update_title=None)
 server = app.server  # lo usa gunicorn en Render
 
-app.layout = html.Main(
-    [
-        html.H1("Eventos de barrio de Madrid"),
-        html.P("Qué hay cerca de ti y qué barrios tienen menos oferta de la que les corresponde."),
-        html.P("En construcción."),
-    ],
-    style={"fontFamily": "system-ui, sans-serif", "maxWidth": "720px", "margin": "4rem auto", "padding": "0 1rem"},
+app.layout = html.Div(
+    [dcc.Location(id="url"), cabecera(), dash.page_container, pie(store.fecha_referencia().strftime("%d/%m/%Y"))],
+    className="app",
 )
+
+
+@app.callback([Output(f"nav-{h.strip('/') or 'vecinos'}", "className") for _, h in NAV], Input("url", "pathname"))
+def marcar_activo(ruta):
+    return ["nav-link nav-activo" if (ruta or "/") == h else "nav-link" for _, h in NAV]
+
 
 if __name__ == "__main__":
     app.run(debug=True)
