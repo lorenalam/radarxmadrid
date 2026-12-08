@@ -33,7 +33,7 @@ id,grupo,aforo,reservas,ocupacion_pct,guardados,valoracion,origen
 50509300,Música,250,181,72.4,160,4.0,simulado
 50496826,Escena,120,90,75.0,101,3.6,simulado
 50498160,Escena,350,206,58.9,179,4.3,simulado
-50322768,Escena,120,47,39.2,55,4.3,simulado
+50322768,Escena,120,39,32.5,47,4.3,simulado
 50182270,Escena,100,62,62.0,62,3.5,simulado
 50508020,Otras,100,32,32.0,48,3.2,simulado
 50509811,Otras,180,102,56.7,95,3.4,simulado
@@ -953,7 +953,7 @@ id,grupo,aforo,reservas,ocupacion_pct,guardados,valoracion,origen
 50487792,Fiestas y Navidad,250,225,90.0,171,3.9,simulado
 50508978,Familiar e infantil,130,98,75.4,96,4.0,simulado
 50455451,Otras,240,158,65.8,144,4.0,simulado
-50455375,Otras,140,75,53.6,64,3.7,simulado
+50455375,Otras,140,54,38.6,47,3.6,simulado
 50500543,Fiestas y Navidad,280,243,86.8,193,4.9,simulado
 50477248,Familiar e infantil,110,85,77.3,67,4.5,simulado
 50486154,Otras,230,159,69.1,128,3.9,simulado
@@ -1029,11 +1029,11 @@ id,grupo,aforo,reservas,ocupacion_pct,guardados,valoracion,origen
 50488283,Fiestas y Navidad,430,337,78.4,281,3.5,simulado
 50487026,Escena,250,207,82.8,160,4.3,simulado
 50409196,Letras y debate,90,39,43.3,46,4.1,simulado
-50399385,Otras,210,105,50.0,74,4.3,simulado
+50399385,Otras,210,90,42.9,63,4.2,simulado
 50455381,Otras,150,57,38.0,42,3.6,simulado
-50399370,Otras,260,87,33.5,74,3.8,simulado
+50399370,Otras,260,71,27.3,61,3.7,simulado
 50501518,Otras,130,53,40.8,46,4.0,simulado
-50450293,Otras,160,68,42.5,62,4.6,simulado
+50450293,Otras,160,57,35.6,53,4.6,simulado
 50409218,Letras y debate,130,48,36.9,49,3.8,simulado
 50485753,Otras,320,203,63.4,172,3.8,simulado
 50509001,Otras,110,72,65.5,70,3.7,simulado
@@ -1104,7 +1104,7 @@ id,grupo,aforo,reservas,ocupacion_pct,guardados,valoracion,origen
 50463038,Cursos y talleres,40,12,30.0,10,3.8,simulado
 50398094,Cursos y talleres,40,14,35.0,8,4.0,simulado
 50487505,Otras,320,200,62.5,167,3.7,simulado
-50487388,Otras,290,196,67.6,165,4.2,simulado
+50487388,Otras,290,155,53.4,131,4.1,simulado
 50481022,Cursos y talleres,30,11,36.7,13,4.0,simulado
 50094827,Cursos y talleres,20,12,60.0,10,3.7,simulado
 50387092,Cursos y talleres,20,12,60.0,12,4.6,simulado

@@ -1,20 +1,20 @@
 {
   "afluencia": {
     "n_eventos": 1467,
-    "r2_validacion": 0.255,
-    "mae_validacion_pct": 10.9,
-    "r2_base_media_por_grupo": 0.027,
-    "mae_base_pct": 12.69,
-    "sigma_error_pct": 13.5,
+    "r2_validacion": 0.264,
+    "mae_validacion_pct": 10.86,
+    "r2_base_media_por_grupo": 0.028,
+    "mae_base_pct": 12.72,
+    "sigma_error_pct": 13.46,
     "validacion": "5 bloques agrupados por sede; el objetivo es simulado"
   },
   "necesidades": {
     "filas_entrenamiento": 50304,
-    "r2_barrios_no_vistos": 0.9085,
-    "mae_barrios_no_vistos": 0.0242,
-    "r2_base_solo_poblacion": 0.8553,
+    "r2_barrios_no_vistos": 0.9082,
+    "mae_barrios_no_vistos": 0.0241,
+    "r2_base_solo_poblacion": 0.8552,
     "mae_base_solo_poblacion": 0.0364,
-    "elasticidad_poblacion": 0.999,
+    "elasticidad_poblacion": 0.998,
     "validacion": "5 bloques agrupados por barrio; el objetivo se deriva de datos simulados"
   },
   "fecha": "2026-12-08"

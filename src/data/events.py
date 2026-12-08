@@ -1,4 +1,5 @@
 """Limpieza de la agenda de eventos."""
+import html
 import re
 
 import pandas as pd
@@ -59,6 +60,16 @@ def _precio_eur(precio: object) -> float | None:
     return float(m.group(1).replace(",", ".")) if m else None
 
 
+DURACION_MAXIMA_PUNTUAL_DIAS = 14  # más días que esto no es un evento "de un día", aunque el portal no lo marque
+_ETIQUETAS_HTML = re.compile(r"<[^>]+>")
+
+
+def _limpiar_texto(texto: pd.Series) -> pd.Series:
+    """Quita etiquetas HTML y entidades (`&amp;` -> `&`, también las codificadas dos veces) y colapsa espacios."""
+    limpio = texto.map(lambda t: html.unescape(html.unescape(_ETIQUETAS_HTML.sub(" ", t))) if isinstance(t, str) else t)
+    return limpio.str.replace(r"\s+", " ", regex=True).str.strip()
+
+
 _TEXTO_GRATIS = re.compile(r"gratuit|acceso libre|entrada libre|libre hasta", flags=re.IGNORECASE)
 
 
@@ -84,19 +95,21 @@ def clean_events(raw: pd.DataFrame, today: pd.Timestamp) -> pd.DataFrame:
     df["categoria"] = df["TIPO"].map(_categoria)
     df = _con_publico(df)
     inicio = pd.to_datetime(df["FECHA"].str[:10])
+    fin = pd.to_datetime(df["FECHA-FIN"].str[:10])
+    larga = df["LARGA-DURACION"].eq(1) | ((fin - inicio).dt.days > DURACION_MAXIMA_PUNTUAL_DIAS)
     codigos = df["ACCESIBILIDAD-INSTALACION"]
     out = pd.DataFrame(
         {
             "id": df["ID-EVENTO"],
-            "titulo": df["TITULO"].str.strip(),
-            "descripcion": df["DESCRIPCION"],
+            "titulo": _limpiar_texto(df["TITULO"]),
+            "descripcion": _limpiar_texto(df["DESCRIPCION"]),
             "fecha_inicio": inicio,
-            "fecha_fin": pd.to_datetime(df["FECHA-FIN"].str[:10]),
+            "fecha_fin": fin,
             "hora": df["HORA"],
             "hora_inicio": pd.to_numeric(df["HORA"].str[:2], errors="coerce"),
-            "dia_semana": inicio.dt.day_of_week.where(df["LARGA-DURACION"].eq(0)),  # 0 = lunes; solo puntuales
-            "dias_apertura": df["DIAS-SEMANA"].where(df["LARGA-DURACION"].eq(1)),  # solo válido en larga duración
-            "larga_duracion": df["LARGA-DURACION"].eq(1),
+            "dia_semana": inicio.dt.day_of_week.where(~larga),  # 0 = lunes; solo puntuales
+            "dias_apertura": df["DIAS-SEMANA"].where(larga),  # solo válido en larga duración
+            "larga_duracion": larga,  # marca del portal o más de 14 días
             "gratuito": df["GRATUITO"].eq(1),
             "precio_texto": df["PRECIO"],
             "precio_eur": df["PRECIO"].map(_precio_eur),

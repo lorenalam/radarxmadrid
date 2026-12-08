@@ -164,3 +164,13 @@ def test_precio_orientativo_usa_sede_y_no_toca_el_dato_real():
     assert r.loc["nuevo1", "precio_clase"] == "probable_gratuito" and r.loc["nuevo1", "precio_orientativo_eur"] == 0
     assert r.loc["nuevo2", "precio_clase"] == "probable_pago" and r.loc["nuevo2", "precio_orientativo_eur"] == 20.0
     assert r.loc["p0", "precio_origen"] == "texto" and r.loc["p0", "p_pago"] == 1.0  # lo real no cambia
+
+
+def test_texto_sin_entidades_html_y_larga_duracion_corregida():
+    raw = _raw_events().iloc[[0, 3]].copy()
+    raw["TITULO"] = ["Fito &amp; Fitipaldis", "Residencia"]
+    raw["DESCRIPCION"] = ["<p>Hola&nbsp;mundo &amp;gt; fin</p>", None]
+    raw["LARGA-DURACION"] = [0, 0]  # el portal no marca el segundo, pero dura meses
+    limpio = events.clean_events(raw, pd.Timestamp("2026-12-08")).set_index("id")
+    assert limpio.loc[1, "titulo"] == "Fito & Fitipaldis" and limpio.loc[1, "descripcion"] == "Hola mundo > fin"
+    assert not limpio.loc[1, "larga_duracion"] and limpio.loc[3, "larga_duracion"]
