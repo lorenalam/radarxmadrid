@@ -7,7 +7,7 @@ import argparse
 import pandas as pd
 
 from src import config
-from src.data import events, geo, indicators, loaders
+from src.data import events, geo, indicators, loaders, socioeconomic
 
 
 def run(today: pd.Timestamp) -> dict[str, int]:
@@ -20,7 +20,8 @@ def run(today: pd.Timestamp) -> dict[str, int]:
     equipamientos = indicators.prepare_equipamientos(equip_raw, barrios)
 
     poblacion = indicators.population_by_barrio(loaders.load_padron())
-    tabla = indicators.build_indicators(barrios, poblacion, equipamientos, eventos)
+    socio = socioeconomic.build_socioeconomic(loaders.load_panel(), barrios)
+    tabla = indicators.build_indicators(barrios, poblacion, equipamientos, eventos, socio)
 
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
     eventos.to_csv(config.PROCESSED / "eventos.csv", index=False)

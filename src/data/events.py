@@ -4,6 +4,7 @@ import re
 import pandas as pd
 
 from src import config
+from src.data import accessibility
 
 _PUBLICOS = {
     "Niños": "infancia",
@@ -63,14 +64,19 @@ def clean_events(raw: pd.DataFrame, today: pd.Timestamp) -> pd.DataFrame:
     df = raw.drop_duplicates("ID-EVENTO").copy()
     df["categoria"] = df["TIPO"].map(_categoria)
     df = _con_publico(df)
+    inicio = pd.to_datetime(df["FECHA"].str[:10])
+    codigos = df["ACCESIBILIDAD-INSTALACION"]
     out = pd.DataFrame(
         {
             "id": df["ID-EVENTO"],
             "titulo": df["TITULO"].str.strip(),
             "descripcion": df["DESCRIPCION"],
-            "fecha_inicio": pd.to_datetime(df["FECHA"].str[:10]),
+            "fecha_inicio": inicio,
             "fecha_fin": pd.to_datetime(df["FECHA-FIN"].str[:10]),
             "hora": df["HORA"],
+            "hora_inicio": pd.to_numeric(df["HORA"].str[:2], errors="coerce"),
+            "dia_semana": inicio.dt.day_of_week.where(df["LARGA-DURACION"].eq(0)),  # 0 = lunes; solo puntuales
+            "dias_apertura": df["DIAS-SEMANA"].where(df["LARGA-DURACION"].eq(1)),  # solo válido en larga duración
             "larga_duracion": df["LARGA-DURACION"].eq(1),
             "gratuito": df["GRATUITO"].eq(1),
             "precio_texto": df["PRECIO"],
@@ -79,6 +85,8 @@ def clean_events(raw: pd.DataFrame, today: pd.Timestamp) -> pd.DataFrame:
             "publicos": df["publicos"],
             "publico_origen": df["publico_origen"],
             "instalacion": df["NOMBRE-INSTALACION"],
+            "accesible": accessibility.has_code(codigos, accessibility.ACCESIBLE),
+            "lengua_signos": accessibility.has_code(codigos, accessibility.LENGUA_SIGNOS),
             "direccion": (df["CLASE-VIAL-INSTALACION"].fillna("") + " " + df["NOMBRE-VIA-INSTALACION"].fillna("")).str.strip(),
             "lat": df["LATITUD"],
             "lon": df["LONGITUD"],

@@ -9,7 +9,7 @@ def _barrios():
     """Dos barrios cuadrados de 1 km en ETRS89 (Madrid: x~440000, y~4474000)."""
     cuadrado = lambda x: Polygon([(x, 4474000), (x + 1000, 4474000), (x + 1000, 4475000), (x, 4475000)])
     raw = gpd.GeoDataFrame(
-        {"CODDIS": [1, 1], "NUM_BAR": [1, 8], "NOMBRE": ["Palacio", "Sol"], "NOMDIS": ["Centro"] * 2, "AREA": [1e6, 1e6]},
+        {"CODDIS": [1, 1], "NUM_BAR": [1, 8], "COD_DISBAR": ["11", "18"], "NOMBRE": ["Palacio", "Sol"], "NOMDIS": ["Centro"] * 2, "AREA": [1e6, 1e6]},
         geometry=[cuadrado(440000), cuadrado(441000)],
         crs="EPSG:25830",
     )
@@ -38,7 +38,9 @@ def _raw_events():
             "DESCRIPCION": [None] * 4,
             "FECHA": ["2026-12-10 00:00:00.0", "2026-01-01 00:00:00.0", "2026-01-01 00:00:00.0", "2026-12-01 00:00:00.0"],
             "FECHA-FIN": ["2026-12-10 23:59:00.0", "2026-06-01 23:59:00.0", "2026-06-01 23:59:00.0", "2027-01-31 23:59:00.0"],
-            "HORA": [None] * 4,
+            "HORA": ["18:30", None, None, "12:00"],
+            "DIAS-SEMANA": [None, None, None, "L,M,X"],
+            "ACCESIBILIDAD-INSTALACION": ["1", None, None, "1,6"],
             "LARGA-DURACION": [0, 0, 0, 1],
             "GRATUITO": [1, 0, 0, 0],
             "PRECIO": [None, None, None, "18 euros"],
@@ -97,3 +99,38 @@ def test_los_tramos_de_edad_suman_la_poblacion_total():
     fila = indicators.population_by_barrio(padron).loc[101]
     assert (fila["pob_0_14"], fila["pob_15_29"], fila["pob_30_64"], fila["pob_65_mas"]) == (2, 2, 2, 0)
     assert fila["pob_total"] == fila[["pob_0_14", "pob_15_29", "pob_30_64", "pob_65_mas"]].sum()
+
+
+def test_has_code_lee_listas_de_codigos():
+    from src.data import accessibility
+
+    codigos = pd.Series(["1", "1,6", "0", None])
+    assert accessibility.has_code(codigos, "1").tolist() == [True, True, False, False]
+    assert accessibility.has_code(codigos, "6").tolist() == [False, True, False, False]
+
+
+def test_clean_events_hora_dia_y_accesibilidad():
+    limpio = events.clean_events(_raw_events(), pd.Timestamp("2026-12-08")).set_index("id")
+    assert limpio.loc[1, "hora_inicio"] == 18 and limpio.loc[1, "dia_semana"] == 3  # jueves 10-dic
+    assert pd.isna(limpio.loc[3, "dia_semana"]) and limpio.loc[3, "dias_apertura"] == "L,M,X"  # larga duración
+    assert limpio.loc[1, "accesible"] and not limpio.loc[1, "lengua_signos"]
+
+
+def test_socioeconomico_toma_el_ultimo_ano_y_traduce_codigos():
+    from src.data import socioeconomic
+
+    panel = pd.DataFrame(
+        {
+            "cod_barrio": [11.0, 11.0, 11.0, 11.0],
+            "año": [2022.0, 2023.0, 2023.0, 2023.0],
+            "indicador_completo": ["Renta neta media anual de los hogares (Urban Audit)"] * 2
+            + ["Nivel de estudios de la población mayor/igual de 25 años"]
+            + ["Población mayor/igual de 25 años con estudios superiores, grado"],
+            "indicador_nivel2": [None, None, "Total", None],
+            "valor_indicador": ["40000", "45000", "200", "50"],
+        }
+    )
+    barrios = pd.DataFrame({"cod_barrio": [101], "cod_panel": [11]})
+    fila = socioeconomic.build_socioeconomic(panel, barrios).loc[101]
+    assert fila["renta_hogar"] == 45000  # año más reciente
+    assert fila["pct_estudios_superiores"] == 25.0
