@@ -72,7 +72,7 @@ def test_population_by_barrio_tramos_de_edad():
     padron = pd.DataFrame(
         {
             "COD_DIST_BARRIO": [101.0, 101.0, 101.0, None],
-            "COD_EDAD_INT": ["        5", "       70", "100 o +", "       10"],
+            "COD_EDAD_INT": ["        5", "       70", "100 o +", "       10"],  # niño, mayor, mayor, sin barrio
             "ESPANOLESHOMBRES": [1, 2, 3, 9],
             "ESPANOLESMUJERES": [1, 0, 0, 9],
             "EXTRANJEROSHOMBRES": [0, 1, 0, 9],
@@ -81,3 +81,19 @@ def test_population_by_barrio_tramos_de_edad():
     )
     fila = indicators.population_by_barrio(padron).loc[101]
     assert (fila["pob_total"], fila["pob_0_14"], fila["pob_65_mas"]) == (8, 2, 6)
+
+
+def test_los_tramos_de_edad_suman_la_poblacion_total():
+    padron = pd.DataFrame(
+        {
+            "COD_DIST_BARRIO": [101.0] * 6,
+            "COD_EDAD_INT": ["0", "14", "15", "29", "30", "64"],
+            "ESPANOLESHOMBRES": [1] * 6,
+            "ESPANOLESMUJERES": [0] * 6,
+            "EXTRANJEROSHOMBRES": [0] * 6,
+            "EXTRANJEROSMUJERES": [0] * 6,
+        }
+    )
+    fila = indicators.population_by_barrio(padron).loc[101]
+    assert (fila["pob_0_14"], fila["pob_15_29"], fila["pob_30_64"], fila["pob_65_mas"]) == (2, 2, 2, 0)
+    assert fila["pob_total"] == fila[["pob_0_14", "pob_15_29", "pob_30_64", "pob_65_mas"]].sum()

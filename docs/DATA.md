@@ -53,7 +53,7 @@ Se genera con `PYTHONPATH=. venv/bin/python -m src.data.pipeline [--hoy AAAA-MM-
 | Fichero | Una fila por | Columnas principales |
 |---|---|---|
 | `eventos.csv` | evento vigente (1.467 a 2026-12-08) | `id, titulo, fecha_inicio, fecha_fin, hora, larga_duracion, gratuito, precio_eur, categoria, publicos, publico_origen, instalacion, lat, lon, cod_barrio, url` |
-| `barrios_indicadores.csv` | barrio (131) | `cod_barrio, barrio, distrito, area_km2, pob_total, pob_0_14, pob_15_29, pob_65_mas, n_biblioteca, n_centro_cultural, n_centro_mayores, eventos_total, eventos_puntuales_total, eventos_por_1000_hab` |
+| `barrios_indicadores.csv` | barrio (131) | `cod_barrio, barrio, distrito, area_km2, pob_total, pob_0_14, pob_15_29, pob_30_64, pob_65_mas, n_biblioteca, n_centro_cultural, n_centro_mayores, eventos_total, eventos_puntuales_total, eventos_por_1000_hab` |
 | `equipamientos.csv` | equipamiento (276) | `nombre, tipo, lat, lon, cod_barrio` |
 | `barrios.geojson` | barrio | polígonos simplificados (20 m) en lat/lon |
 

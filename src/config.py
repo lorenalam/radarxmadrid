@@ -16,6 +16,7 @@ COD_BARRIO_SOL_PADRON = 106
 # Tramos de edad del padrón (años cumplidos)
 EDAD_INFANCIA_MAX = 14
 EDAD_JOVENES = (15, 29)
+EDAD_ADULTOS = (30, 64)
 EDAD_MAYORES_MIN = 65
 
 # Nombres de categoría legibles (primer nivel de TIPO)

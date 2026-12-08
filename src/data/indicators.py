@@ -21,9 +21,10 @@ def population_by_barrio(padron: pd.DataFrame) -> pd.DataFrame:
 
     df["pob_0_14"] = tramo(0, config.EDAD_INFANCIA_MAX)
     df["pob_15_29"] = tramo(*config.EDAD_JOVENES)
+    df["pob_30_64"] = tramo(*config.EDAD_ADULTOS)
     df["pob_65_mas"] = tramo(config.EDAD_MAYORES_MIN)
     return (
-        df.groupby("cod_barrio")[["personas", "pob_0_14", "pob_15_29", "pob_65_mas"]]
+        df.groupby("cod_barrio")[["personas", "pob_0_14", "pob_15_29", "pob_30_64", "pob_65_mas"]]
         .sum()
         .rename(columns={"personas": "pob_total"})
         .astype(int)
