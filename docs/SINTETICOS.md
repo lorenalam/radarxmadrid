@@ -43,7 +43,7 @@ La mediana por categoría fallaba, pero la **sede** sí informa: ninguno de los 
 Validación ocultando uno a uno los 1.181 eventos con precio conocido: AUC 0,984; solo 1 de 74 eventos de pago se clasifica como probable gratuito; el 82 % de los "probable pago" lo son; error mediano del precio 3,5 € (precio mediano real 15 €). **Límite**: se valida sobre eventos que ya traen información de precio, y los que no la traen pueden comportarse distinto; por eso es *orientativo* y va en columnas aparte (`p_pago`, `precio_clase`, `precio_orientativo_eur`, `precio_si_pago_eur`) sin tocar `precio_origen` ni `precio_final_eur`.
 
 ### Por qué la mediana por categoría no sirve
-Se probó primero la mediana por categoría y daba un precio a una cabalgata o a un coro de navidad en un centro sociocultural (casi seguro gratuitos), mientras otros sin importe (Teatro Circo Price, Cineteca) son claramente de pago. Ni "todo gratis" ni "mediana" es correcto: se prefiere decir "sin información".
+Se probó primero la mediana por categoría y daba un precio a una cabalgata o a un coro de navidad en un centro sociocultural (casi seguro gratuitos), mientras otros sin importe (Teatro Circo Price, Cineteca) son claramente de pago. Ni "todo gratis" ni "mediana" es correcto; hace falta mirar la sede (ver arriba).
 
 El modelo de scikit-learn que exige la asignatura irá sobre las capas simuladas (previsión semanal y ocupación), documentado como tal.
 
