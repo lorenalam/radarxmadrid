@@ -56,9 +56,10 @@ def test_callback_actualiza_y_vacio():
     import app  # noqa: F401  (registra las páginas)
     from pages import vecinos
 
-    figura, lista, resumen = vecinos.actualizar("semana", [], None, None, [], None)
+    figura, lista, resumen, tarjeta = vecinos.actualizar("semana", [], None, None, [], None)
+    assert tarjeta is None
     assert len(figura.data) >= 2 and len(lista) > 0
-    _, vacio, _ = vecinos.actualizar("hoy", ["Fiestas y Navidad"], "Vallecas", "mayores", ["gratis", "accesible"], None)
+    _, vacio, _, _ = vecinos.actualizar("hoy", ["Fiestas y Navidad"], "Vallecas", "mayores", ["gratis", "accesible"], None)
     assert "No hay eventos" in str(vacio)
 
 
@@ -81,3 +82,33 @@ def test_pagina_metodologia_usa_datos_reales():
     assert d["barrios"] == 131 and d["puntuales"] + d["larga"] == d["eventos"]
     texto = str(metodologia.layout())
     assert "Afluencia prevista" in texto and "CC BY 4.0" in texto and str(d["barrios"]) in texto
+
+
+def test_presupuesto_y_franja(ev):
+    rango = rango_fechas("mes", store.fecha_referencia())
+    barato = filtrar(ev, rango, precio_max=8)
+    assert (barato["precio_num"].fillna(0) <= 8).all() and len(barato) < len(filtrar(ev, rango))
+    noche = filtrar(ev, rango, franja="noche")
+    assert (noche["hora_inicio"].dropna() >= 20).all()
+
+
+def test_ver_como_cada_persona_tiene_planes():
+    import app  # noqa: F401
+    from pages import vecinos
+
+    assert vecinos.filtros_de_persona("Nadie") is None
+    for nombre in store.personas()["nombre"]:
+        f = vecinos.filtros_de_persona(nombre)
+        assert f["tipos"] and f["cuando"] in ("mes", "finde")
+        _, lista, _, tarjeta = vecinos.actualizar(f["cuando"], f["tipos"], None, None, f["extras"], None, nombre)
+        assert tarjeta is not None and len(lista) > 0, nombre
+    antonio = vecinos.filtros_de_persona("Antonio")
+    assert antonio["extras"] == ["accesible"]
+
+
+def test_orden_por_cercania(ev):
+    from src.logic.filters import ordenar_por_cercania
+
+    lat, lon = store.centroides()[205]
+    orden = ordenar_por_cercania(ev.dropna(subset=["lat"]), lat, lon)
+    assert (orden["distancia_km"].diff().dropna() >= -1e-9).all()

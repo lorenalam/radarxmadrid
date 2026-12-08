@@ -131,3 +131,7 @@ a { color: inherit; }
   .met-rejilla, .met-rejilla-2 { grid-template-columns: minmax(0, 1fr); }
   .met h2 { font-size: 22px; }
 }
+
+.persona-card { border: var(--borde); background: var(--signal); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.persona-card .chip { background: var(--card); }
+.persona-card .chip-sim { background-color: var(--card); }

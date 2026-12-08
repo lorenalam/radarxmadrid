@@ -5,8 +5,9 @@ from dash import Input, Output, State, dcc, html, no_update
 from src.components.event_card import tarjeta_evento
 from src.components.filters import barra_filtros
 from src.components.layout import estado_vacio
+from src.components.persona import tarjeta_persona
 from src.data import store
-from src.logic.filters import CUANDO, filtrar, rango_fechas
+from src.logic.filters import CUANDO, FRANJAS, filtrar, ordenar_por_cercania, rango_fechas
 from src.viz import theme
 from src.viz.map import ETIQUETAS_TRAMO, figura_mapa
 
@@ -17,7 +18,7 @@ _DISTRITOS = sorted(store.barrios()["distrito"].unique())
 
 layout = html.Main(
     [
-        barra_filtros(_DISTRITOS),
+        barra_filtros(_DISTRITOS, list(store.personas()["nombre"])),
         html.Div(
             [
                 html.Section(
@@ -28,7 +29,7 @@ layout = html.Main(
                     ],
                     className="panel mapa-panel",
                 ),
-                html.Aside([html.Div(id="resumen", className="resumen"), html.Div(id="lista", className="lista")], className="lateral"),
+                html.Aside([html.Div(id="persona"), html.Div(id="resumen", className="resumen"), html.Div(id="lista", className="lista")], className="lateral"),
             ],
             className="cuerpo",
         ),
@@ -39,28 +40,34 @@ layout = html.Main(
 
 
 @dash.callback(
-    Output("mapa", "figure"), Output("lista", "children"), Output("resumen", "children"),
+    Output("mapa", "figure"), Output("lista", "children"), Output("resumen", "children"), Output("persona", "children"),
     Input("f-cuando", "value"), Input("f-tipos", "value"), Input("f-distrito", "value"), Input("f-publico", "value"),
-    Input("f-extras", "value"), Input("sel-barrio", "data"),
+    Input("f-extras", "value"), Input("sel-barrio", "data"), Input("f-persona", "value"),
 )
-def actualizar(cuando, tipos, distrito, publico, extras, barrio):
+def actualizar(cuando, tipos, distrito, publico, extras, barrio, persona=None):
     ev = store.eventos()
     rango = rango_fechas(cuando, store.fecha_referencia())
     base = dict(grupos=tipos, distrito=distrito, publico=publico, gratis="gratis" in (extras or []), accesible="accesible" in (extras or []))
+    ficha = store.persona(persona)
+    if ficha is not None:  # lo que no se ve en los filtros: presupuesto y franja horaria
+        base.update(precio_max=float(ficha["presupuesto_max_eur"]), franja=ficha["franja_preferida"] if ficha["franja_preferida"] in FRANJAS else None)
     en_mapa = filtrar(ev, rango, **base)  # el mapa muestra todos los barrios; la selección solo resalta
     en_lista = filtrar(ev, rango, barrio=barrio, **base) if barrio else en_mapa
+    casa = int(ficha["cod_barrio"]) if ficha is not None else None
+    if casa:  # «cerca de mí»: primero lo más próximo al barrio de la persona
+        en_lista = ordenar_por_cercania(en_lista, *store.centroides()[casa])
     nombre = store.barrios().set_index("cod_barrio")["barrio"].get(barrio, "").split(" - ")[0] if barrio else ""
-    figura = figura_mapa(store.geojson(), store.barrios(), en_mapa, barrio)
+    figura = figura_mapa(store.geojson(), store.barrios(), en_mapa, barrio or casa)
     n = len(en_lista)
     resumen = [html.Strong(f"{n} eventos" if n != 1 else "1 evento"), f" · {CUANDO[cuando].lower()}" + (f" · {nombre}" if nombre else "")]
     if barrio:
         resumen.append(html.Button("Ver todos los barrios", id="quitar-barrio", className="boton boton-peq"))
     if n == 0:
-        return figura, estado_vacio("No hay eventos con estos filtros", "quitar-filtros"), resumen
+        return figura, estado_vacio("No hay eventos con estos filtros", "quitar-filtros"), resumen, tarjeta_persona(ficha) if ficha is not None else None
     tarjetas = [tarjeta_evento(r) for _, r in en_lista.head(MAX_TARJETAS).iterrows()]
     if n > MAX_TARJETAS:
         tarjetas.append(html.P(f"Mostrando {MAX_TARJETAS} de {n}. Afina con los filtros.", className="nota"))
-    return figura, tarjetas, resumen
+    return figura, tarjetas, resumen, tarjeta_persona(ficha) if ficha is not None else None
 
 
 @dash.callback(Output("sel-barrio", "data"), Input("mapa", "clickData"), State("sel-barrio", "data"), prevent_initial_call=True)
@@ -77,10 +84,32 @@ def elegir_barrio(click, actual):
 @dash.callback(
     Output("sel-barrio", "data", allow_duplicate=True), Output("f-cuando", "value"), Output("f-tipos", "value"),
     Output("f-distrito", "value"), Output("f-publico", "value"), Output("f-extras", "value"),
-    Input("quitar-filtros", "n_clicks"), prevent_initial_call=True,
+    Output("f-persona", "value", allow_duplicate=True), Input("quitar-filtros", "n_clicks"), prevent_initial_call=True,
 )
 def quitar_filtros(n):
-    return (None, "semana", [], None, None, []) if n else (no_update,) * 6
+    return (None, "semana", [], None, None, [], None) if n else (no_update,) * 7
+
+
+@dash.callback(
+    Output("sel-barrio", "data", allow_duplicate=True), Output("f-cuando", "value", allow_duplicate=True), Output("f-tipos", "value", allow_duplicate=True),
+    Output("f-distrito", "value", allow_duplicate=True), Output("f-publico", "value", allow_duplicate=True), Output("f-extras", "value", allow_duplicate=True),
+    Input("f-persona", "value"), prevent_initial_call=True,
+)
+def ver_como(nombre):
+    """Aplica los intereses y la accesibilidad de la persona (la zona se resalta en el mapa y ordena la lista); presupuesto y franja se aplican al filtrar."""
+    p = filtros_de_persona(nombre)
+    if p is None:
+        return (no_update,) * 6
+    return None, p["cuando"], p["tipos"], None, None, p["extras"]
+
+
+def filtros_de_persona(nombre: str | None) -> dict | None:
+    """Valores de los controles para una persona ficticia; None si no hay persona."""
+    p = store.persona(nombre)
+    if p is None:
+        return None
+    return {"tipos": list(p["tipos"]), "extras": ["accesible"] if p["necesita_accesibilidad"] else [],
+            "cuando": "finde" if p["franja_preferida"] == "fin de semana" else "mes"}
 
 
 @dash.callback(Output("sel-barrio", "data", allow_duplicate=True), Input("quitar-barrio", "n_clicks"), prevent_initial_call=True)
