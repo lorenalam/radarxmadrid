@@ -92,6 +92,17 @@ a { color: inherit; }
 .ay-fila { display: grid; gap: 14px; }
 .ay-fila-1 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 .ay-fila-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.plan { margin-top: 14px; }
+.plan-titulo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.plan-titulo h3 { margin: 0; }
+.plan-controles { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; margin: 8px 0 16px; }
+.plan-control { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.plan-control .nota { margin: 0; }
+.campo { font: inherit; border: var(--borde-fino); background: var(--card); padding: 8px 10px; min-height: 40px; width: 100%; max-width: 160px; }
+.plan-graficos { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; margin-top: 8px; }
+.plan-sub { margin: 14px 0 0; font-size: 16px; }
+.plan-pie { margin-top: 12px; }
+@media (max-width: 900px) { .plan-controles, .plan-graficos { grid-template-columns: minmax(0, 1fr); } }
 .panel h3 { margin: 0 0 2px; font-size: 18px; }
 .panel .nota { margin: 0 0 8px; }
 .ay-mapa { height: 460px; }

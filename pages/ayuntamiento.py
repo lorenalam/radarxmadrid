@@ -1,10 +1,11 @@
 """Vista del Ayuntamiento: ¿qué barrios tienen menos oferta de la que les corresponde, y de qué tipo? (layout C1)."""
 import dash
-from dash import Input, Output, ctx, dcc, html, no_update
+from dash import Input, Output, State, ctx, dcc, html, no_update
 
 from src.components.kpi import chip_origen, kpi
+from src.components.planner import panel_planificador
 from src.data import store
-from src.logic import gap
+from src.logic import gap, planner
 from src.viz import gap as fig_gap
 
 dash.register_page(__name__, path="/ayuntamiento", title="RadarXmadrid · Ayuntamiento")
@@ -67,6 +68,7 @@ layout = html.Main(
             ],
             className="ay-fila ay-fila-2",
         ),
+        panel_planificador(),
         dcc.Store(id="ay-barrio"),
     ],
     className="pagina",
@@ -130,3 +132,40 @@ def detalle(elegido, distrito, tramo, mes, pct):
         if pct else f"A {nombre} le corresponden {base.sum():.1f} actividades al mes para {gap.TRAMOS[tramo]} años. Mueve el control para simular un cambio de población."
     )
     return f"Qué le corresponde a {nombre}", fig_gap.necesidades(base, esc), texto
+
+
+def _plan(distrito, tipo):
+    """Las dos secuencias (una por criterio) para el conjunto filtrado."""
+    df = _df(distrito)
+    return df, {k: planner.secuencia(df, tipo or None, k) for k in planner.ESTRATEGIAS}
+
+
+@dash.callback(
+    Output("pl-kpis", "children"), Output("pl-nota", "children"), Output("pl-barras", "figure"), Output("pl-curva", "figure"),
+    Input("ay-distrito", "value"), Input("pl-n", "value"), Input("pl-tipo", "value"), Input("pl-estrategia", "value"), Input("pl-coste", "value"),
+)
+def planificar(distrito, n, tipo, estrategia, coste):
+    coste = planner.COSTE_POR_DEFECTO if coste is None else coste
+    df, seqs = _plan(distrito, tipo)
+    r = planner.resumen(df, seqs[estrategia], n, coste)
+    tarjetas = [
+        kpi("Déficit cubierto", f"{r['reduccion']:.0%}", f"de {r['antes']:.0f} actividades que faltan", "simulado"),
+        kpi("Barrios que salen del déficit", f"{r['barrios_salen']}", f"{r['barrios']} barrios reciben actividades", "simulado"),
+        kpi("Coste estimado", f"{r['coste']:,.0f} €".replace(",", "."), f"{r['asignadas']} actividades a {coste:,.0f} €".replace(",", "."), "simulado"),
+        kpi("Déficit que queda", f"{r['despues']:.0f}", "actividades pendientes", "simulado"),
+    ]
+    nota = f"Solo se pueden repartir {r['asignadas']} de las {n} actividades: no queda más déficit en ese tipo." if r["sin_asignar"] else ""
+    curvas = {k: planner.curva(df, s, 10) for k, s in seqs.items()}
+    return tarjetas, nota, fig_gap.plan_barras(planner.plan_por_barrio(seqs[estrategia], n)), fig_gap.plan_curva(curvas, planner.ESTRATEGIAS, n, estrategia)
+
+
+@dash.callback(
+    Output("pl-descarga", "data"), Input("pl-descargar", "n_clicks"),
+    State("ay-distrito", "value"), State("pl-n", "value"), State("pl-tipo", "value"), State("pl-estrategia", "value"),
+    prevent_initial_call=True,
+)
+def descargar(_clics, distrito, n, tipo, estrategia):
+    _, seqs = _plan(distrito, tipo)
+    tabla = planner.plan_por_barrio(seqs[estrategia], n)
+    tabla["total"] = tabla.sum(axis=1)
+    return dcc.send_data_frame(tabla.reset_index().to_csv, "plan_actuaciones.csv", index=False)

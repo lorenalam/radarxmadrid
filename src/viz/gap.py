@@ -92,3 +92,36 @@ def necesidades(base: pd.Series, escenario: pd.Series) -> go.Figure:
     fig.update_xaxes(title=dict(text="Actividades al mes que le corresponden", standoff=16), automargin=True, ticklabelstandoff=6)
     fig.update_layout(barmode="group", bargap=0.3, bargroupgap=0.06, margin=dict(l=8, r=16, t=40, b=8), height=420, legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0))
     return fig
+
+
+def plan_barras(tabla: pd.DataFrame, n_barrios: int = 12) -> go.Figure:
+    """Actividades nuevas por barrio (los que más reciben), apiladas por tipo."""
+    t = tabla.head(n_barrios).iloc[::-1]
+    fig = go.Figure()
+    for tipo in [g for g in theme.COLOR_TIPO if g in t.columns]:
+        fig.add_trace(
+            go.Bar(
+                y=[_corto(b, 26) for b in t.index], x=t[tipo], orientation="h", name=CORTO.get(tipo, tipo), marker=dict(color=theme.COLOR_TIPO[tipo][0], line=dict(color=theme.TINTA, width=1.5)),
+                hovertemplate="<b>%{y}</b><br>" + tipo + ": %{x} nuevas<extra></extra>",
+            )
+        )
+    fig.update_xaxes(title=dict(text="Actividades nuevas", standoff=16), dtick=1, automargin=True, ticklabelstandoff=6)
+    fig.update_yaxes(automargin=True, ticklabelstandoff=12)
+    fig.update_layout(barmode="stack", bargap=0.3, margin=dict(l=8, r=16, t=40, b=8), height=max(360, 34 * len(t) + 110), legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0, font=dict(size=11)))
+    return fig
+
+
+def plan_curva(curvas: dict[str, pd.DataFrame], nombres: dict[str, str], n: int, estrategia: str) -> go.Figure:
+    """Barrios que siguen con déficit según las actividades programadas, una línea por estrategia y un punto en el plan elegido."""
+    estilo = {"mayor": (theme.TINTA, "solid"), "cerrar": (theme.SENAL, "solid")}
+    fig = go.Figure()
+    for clave, c in curvas.items():
+        color, dash = estilo[clave]
+        fig.add_trace(go.Scatter(x=c["n"], y=c["barrios"], mode="lines", name=nombres[clave], line=dict(color=color, width=4, dash=dash), hovertemplate="%{x} actividades: %{y} barrios con déficit<extra>" + nombres[clave] + "</extra>"))
+    c = curvas[estrategia]
+    punto = c.iloc[(c["n"] - n).abs().argmin()]
+    fig.add_trace(go.Scatter(x=[punto["n"]], y=[punto["barrios"]], mode="markers", showlegend=False, marker=dict(size=14, color="#FFFFFF", line=dict(color=theme.TINTA, width=3)), hoverinfo="skip"))
+    fig.update_xaxes(title=dict(text="Actividades nuevas programadas", standoff=16), automargin=True, ticklabelstandoff=6)
+    fig.update_yaxes(title=dict(text="Barrios con déficit", standoff=12), rangemode="tozero", automargin=True, ticklabelstandoff=8)
+    fig.update_layout(margin=dict(l=8, r=16, t=40, b=8), height=360, legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0))
+    return fig
