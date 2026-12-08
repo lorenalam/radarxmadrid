@@ -30,8 +30,8 @@ def rejilla(df: pd.DataFrame, seleccionado: int | None) -> go.Figure:
             hovertemplate="<b>%{customdata[1]}</b><br>%{customdata[2]}: %{customdata[3]:+.1f} actividades<extra></extra>",
         )
     )
-    fig.update_yaxes(autorange="reversed", tickfont=dict(size=12), automargin=True)
-    fig.update_xaxes(side="top", tickangle=-40, tickfont=dict(size=11), automargin=True, fixedrange=True)
+    fig.update_yaxes(autorange="reversed", tickfont=dict(size=12), automargin=True, ticklabelstandoff=12)
+    fig.update_xaxes(side="top", tickangle=-40, tickfont=dict(size=11), automargin=True, fixedrange=True, ticklabelstandoff=8)
     if seleccionado in list(m.index):
         i = list(m.index).index(seleccionado)
         fig.add_shape(type="rect", xref="paper", yref="y", x0=0, x1=1, y0=i - 0.5, y1=i + 0.5, line=dict(color=theme.TINTA, width=3))
@@ -51,8 +51,8 @@ def ranking(df: pd.DataFrame, seleccionado: int | None, n: int = 10) -> go.Figur
         )
     )
     fig.update_xaxes(visible=False)
-    fig.update_yaxes(automargin=True, tickfont=dict(size=12))
-    fig.update_layout(margin=dict(l=4, r=60, t=8, b=4), height=max(300, 34 * n + 20))
+    fig.update_yaxes(automargin=True, tickfont=dict(size=12), ticklabelstandoff=12)
+    fig.update_layout(margin=dict(l=8, r=96, t=12, b=8), height=max(320, 38 * n + 20), bargap=0.32)
     return fig
 
 
@@ -88,7 +88,7 @@ def necesidades(base: pd.Series, escenario: pd.Series) -> go.Figure:
             hovertemplate="%{y}: %{x:.2f} al mes<extra>Escenario</extra>",
         )
     )
-    fig.update_yaxes(autorange="reversed", automargin=True)
-    fig.update_xaxes(title="Actividades al mes que le corresponden", automargin=True)
-    fig.update_layout(barmode="group", margin=dict(l=4, r=8, t=8, b=4), height=360, legend=dict(orientation="h", y=1.1, x=0))
+    fig.update_yaxes(autorange="reversed", automargin=True, ticklabelstandoff=12)
+    fig.update_xaxes(title=dict(text="Actividades al mes que le corresponden", standoff=16), automargin=True, ticklabelstandoff=6)
+    fig.update_layout(barmode="group", bargap=0.3, bargroupgap=0.06, margin=dict(l=8, r=16, t=40, b=8), height=420, legend=dict(orientation="h", y=1.0, yanchor="bottom", x=0))
     return fig
