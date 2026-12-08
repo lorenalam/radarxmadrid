@@ -45,3 +45,21 @@ Lectura de CSV: separador `;`, codificación **latin-1** (eventos y equipamiento
 ## Pendiente
 - Leer `eventos_estructura.pdf` para confirmar el significado de `AUDIENCIA` y `TIPO`.
 - Renta por hogares (opcional): no descargada.
+
+## Salida del pipeline (`data/processed/`)
+
+Se genera con `PYTHONPATH=. venv/bin/python -m src.data.pipeline [--hoy AAAA-MM-DD]` (código en `src/data/`).
+
+| Fichero | Una fila por | Columnas principales |
+|---|---|---|
+| `eventos.csv` | evento vigente (1.467 a 2026-12-08) | `id, titulo, fecha_inicio, fecha_fin, hora, larga_duracion, gratuito, precio_eur, categoria, publicos, publico_origen, instalacion, lat, lon, cod_barrio, url` |
+| `barrios_indicadores.csv` | barrio (131) | `cod_barrio, barrio, distrito, area_km2, pob_total, pob_0_14, pob_15_29, pob_65_mas, n_biblioteca, n_centro_cultural, n_centro_mayores, eventos_total, eventos_puntuales_total, eventos_por_1000_hab` |
+| `equipamientos.csv` | equipamiento (276) | `nombre, tipo, lat, lon, cod_barrio` |
+| `barrios.geojson` | barrio | polígonos simplificados (20 m) en lat/lon |
+
+Decisiones:
+- **Vigente** = `fecha_fin >= hoy`. Incluye exposiciones y cursos de larga duración (`larga_duracion`); los indicadores cuentan ambos (`eventos_total`) y solo los puntuales (`eventos_puntuales_total`).
+- **Público**: `publico_origen` indica si viene de `AUDIENCIA` (declarado, 39 %), se infiere de la categoría (inferido, 1 %) o no hay dato (sin_dato, 60 %). La inferencia es deliberadamente conservadora.
+- `precio_eur` solo existe cuando el texto libre de `PRECIO` trae un importe (75 eventos).
+- Eventos sin coordenadas (163) quedan con `cod_barrio` vacío.
+- 33 barrios no tienen ningún evento vigente; Sol no aparece en ningún evento del dato original.
