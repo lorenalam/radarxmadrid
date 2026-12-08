@@ -1,0 +1,1049 @@
+cod_barrio,grupo,reales,corresponden,brecha,origen
+101,Cursos y talleres,3.0,0.66,2.34,mixto
+101,Escena,2.0,0.86,1.14,mixto
+101,Exposiciones y cine,0.0,0.27,-0.27,mixto
+101,Familiar e infantil,1.0,0.49,0.51,mixto
+101,Fiestas y Navidad,0.0,1.24,-1.24,mixto
+101,Letras y debate,4.0,0.5,3.5,mixto
+101,Música,0.0,1.03,-1.03,mixto
+101,Otras,0.0,0.81,-0.81,mixto
+102,Cursos y talleres,0.0,1.34,-1.34,mixto
+102,Escena,1.0,1.6,-0.6,mixto
+102,Exposiciones y cine,0.0,0.49,-0.49,mixto
+102,Familiar e infantil,0.0,1.05,-1.05,mixto
+102,Fiestas y Navidad,0.0,2.55,-2.55,mixto
+102,Letras y debate,2.0,0.88,1.12,mixto
+102,Música,0.0,2.09,-2.09,mixto
+102,Otras,1.0,1.65,-0.65,mixto
+103,Cursos y talleres,0.0,0.3,-0.3,mixto
+103,Escena,1.0,0.39,0.61,mixto
+103,Exposiciones y cine,0.0,0.12,-0.12,mixto
+103,Familiar e infantil,0.0,0.23,-0.23,mixto
+103,Fiestas y Navidad,0.0,0.57,-0.57,mixto
+103,Letras y debate,0.0,0.23,-0.23,mixto
+103,Música,0.0,0.47,-0.47,mixto
+103,Otras,0.0,0.37,-0.37,mixto
+104,Cursos y talleres,13.0,0.49,12.51,mixto
+104,Escena,0.0,0.69,-0.69,mixto
+104,Exposiciones y cine,1.0,0.22,0.78,mixto
+104,Familiar e infantil,1.0,0.39,0.61,mixto
+104,Fiestas y Navidad,0.0,0.96,-0.96,mixto
+104,Letras y debate,10.0,0.4,9.6,mixto
+104,Música,0.0,0.78,-0.78,mixto
+104,Otras,2.0,0.62,1.38,mixto
+105,Cursos y talleres,1.0,0.93,0.07,mixto
+105,Escena,1.0,1.18,-0.18,mixto
+105,Exposiciones y cine,0.0,0.37,-0.37,mixto
+105,Familiar e infantil,0.0,0.7,-0.7,mixto
+105,Fiestas y Navidad,1.0,1.77,-0.77,mixto
+105,Letras y debate,2.0,0.67,1.33,mixto
+105,Música,4.0,1.48,2.52,mixto
+105,Otras,6.0,1.16,4.84,mixto
+106,Cursos y talleres,0.0,0.23,-0.23,mixto
+106,Escena,0.0,0.29,-0.29,mixto
+106,Exposiciones y cine,0.0,0.09,-0.09,mixto
+106,Familiar e infantil,0.0,0.16,-0.16,mixto
+106,Fiestas y Navidad,0.0,0.43,-0.43,mixto
+106,Letras y debate,0.0,0.16,-0.16,mixto
+106,Música,0.0,0.37,-0.37,mixto
+106,Otras,0.0,0.28,-0.28,mixto
+201,Cursos y talleres,0.0,0.69,-0.69,mixto
+201,Escena,0.0,0.93,-0.93,mixto
+201,Exposiciones y cine,0.0,0.29,-0.29,mixto
+201,Familiar e infantil,0.0,0.55,-0.55,mixto
+201,Fiestas y Navidad,0.0,1.32,-1.32,mixto
+201,Letras y debate,0.0,0.55,-0.55,mixto
+201,Música,1.0,1.02,-0.02,mixto
+201,Otras,0.0,0.82,-0.82,mixto
+202,Cursos y talleres,0.0,1.02,-1.02,mixto
+202,Escena,0.0,1.38,-1.38,mixto
+202,Exposiciones y cine,0.0,0.42,-0.42,mixto
+202,Familiar e infantil,0.0,0.77,-0.77,mixto
+202,Fiestas y Navidad,0.0,1.91,-1.91,mixto
+202,Letras y debate,0.0,0.84,-0.84,mixto
+202,Música,2.0,1.48,0.52,mixto
+202,Otras,0.0,1.18,-1.18,mixto
+203,Cursos y talleres,1.0,0.58,0.42,mixto
+203,Escena,0.0,0.72,-0.72,mixto
+203,Exposiciones y cine,2.0,0.22,1.78,mixto
+203,Familiar e infantil,0.0,0.46,-0.46,mixto
+203,Fiestas y Navidad,9.0,1.1,7.9,mixto
+203,Letras y debate,8.0,0.41,7.59,mixto
+203,Música,8.0,0.85,7.15,mixto
+203,Otras,39.0,0.68,38.32,mixto
+204,Cursos y talleres,1.0,0.55,0.45,mixto
+204,Escena,0.0,0.79,-0.79,mixto
+204,Exposiciones y cine,0.0,0.24,-0.24,mixto
+204,Familiar e infantil,0.0,0.51,-0.51,mixto
+204,Fiestas y Navidad,0.0,1.11,-1.11,mixto
+204,Letras y debate,0.0,0.44,-0.44,mixto
+204,Música,1.0,0.81,0.19,mixto
+204,Otras,0.0,0.66,-0.66,mixto
+205,Cursos y talleres,0.0,0.83,-0.83,mixto
+205,Escena,0.0,1.09,-1.09,mixto
+205,Exposiciones y cine,0.0,0.33,-0.33,mixto
+205,Familiar e infantil,0.0,0.69,-0.69,mixto
+205,Fiestas y Navidad,0.0,1.6,-1.6,mixto
+205,Letras y debate,0.0,0.62,-0.62,mixto
+205,Música,1.0,1.23,-0.23,mixto
+205,Otras,0.0,0.98,-0.98,mixto
+206,Cursos y talleres,0.0,0.73,-0.73,mixto
+206,Escena,0.0,0.92,-0.92,mixto
+206,Exposiciones y cine,1.0,0.28,0.72,mixto
+206,Familiar e infantil,0.0,0.56,-0.56,mixto
+206,Fiestas y Navidad,7.0,1.37,5.63,mixto
+206,Letras y debate,0.0,0.53,-0.53,mixto
+206,Música,8.0,1.1,6.9,mixto
+206,Otras,1.0,0.87,0.13,mixto
+207,Cursos y talleres,0.0,0.09,-0.09,mixto
+207,Escena,0.0,0.12,-0.12,mixto
+207,Exposiciones y cine,0.0,0.04,-0.04,mixto
+207,Familiar e infantil,0.0,0.08,-0.08,mixto
+207,Fiestas y Navidad,0.0,0.18,-0.18,mixto
+207,Letras y debate,0.0,0.07,-0.07,mixto
+207,Música,0.0,0.14,-0.14,mixto
+207,Otras,0.0,0.11,-0.11,mixto
+301,Cursos y talleres,0.0,0.96,-0.96,mixto
+301,Escena,1.0,1.27,-0.27,mixto
+301,Exposiciones y cine,0.0,0.39,-0.39,mixto
+301,Familiar e infantil,0.0,0.73,-0.73,mixto
+301,Fiestas y Navidad,11.0,1.8,9.2,mixto
+301,Letras y debate,0.0,0.76,-0.76,mixto
+301,Música,0.0,1.41,-1.41,mixto
+301,Otras,0.0,1.12,-1.12,mixto
+302,Cursos y talleres,0.0,0.54,-0.54,mixto
+302,Escena,3.0,0.74,2.26,mixto
+302,Exposiciones y cine,0.0,0.23,-0.23,mixto
+302,Familiar e infantil,0.0,0.44,-0.44,mixto
+302,Fiestas y Navidad,5.0,1.03,3.97,mixto
+302,Letras y debate,0.0,0.43,-0.43,mixto
+302,Música,0.0,0.79,-0.79,mixto
+302,Otras,0.0,0.63,-0.63,mixto
+303,Cursos y talleres,0.0,0.64,-0.64,mixto
+303,Escena,0.0,0.97,-0.97,mixto
+303,Exposiciones y cine,0.0,0.3,-0.3,mixto
+303,Familiar e infantil,0.0,0.5,-0.5,mixto
+303,Fiestas y Navidad,0.0,1.22,-1.22,mixto
+303,Letras y debate,0.0,0.6,-0.6,mixto
+303,Música,0.0,0.92,-0.92,mixto
+303,Otras,0.0,0.73,-0.73,mixto
+304,Cursos y talleres,0.0,0.6,-0.6,mixto
+304,Escena,0.0,0.86,-0.86,mixto
+304,Exposiciones y cine,0.0,0.27,-0.27,mixto
+304,Familiar e infantil,0.0,0.47,-0.47,mixto
+304,Fiestas y Navidad,3.0,1.15,1.85,mixto
+304,Letras y debate,0.0,0.51,-0.51,mixto
+304,Música,0.0,0.89,-0.89,mixto
+304,Otras,0.0,0.71,-0.71,mixto
+305,Cursos y talleres,10.0,0.18,9.82,mixto
+305,Escena,7.0,0.31,6.69,mixto
+305,Exposiciones y cine,0.0,0.1,-0.1,mixto
+305,Familiar e infantil,20.0,0.15,19.85,mixto
+305,Fiestas y Navidad,11.0,0.36,10.64,mixto
+305,Letras y debate,8.0,0.19,7.81,mixto
+305,Música,3.0,0.27,2.73,mixto
+305,Otras,9.0,0.22,8.78,mixto
+306,Cursos y talleres,0.0,0.42,-0.42,mixto
+306,Escena,0.0,0.69,-0.69,mixto
+306,Exposiciones y cine,0.0,0.22,-0.22,mixto
+306,Familiar e infantil,0.0,0.35,-0.35,mixto
+306,Fiestas y Navidad,0.0,0.82,-0.82,mixto
+306,Letras y debate,0.0,0.43,-0.43,mixto
+306,Música,0.0,0.6,-0.6,mixto
+306,Otras,0.0,0.48,-0.48,mixto
+401,Cursos y talleres,0.0,0.4,-0.4,mixto
+401,Escena,0.0,0.73,-0.73,mixto
+401,Exposiciones y cine,0.0,0.24,-0.24,mixto
+401,Familiar e infantil,0.0,0.33,-0.33,mixto
+401,Fiestas y Navidad,2.0,0.81,1.19,mixto
+401,Letras y debate,0.0,0.47,-0.47,mixto
+401,Música,1.0,0.62,0.38,mixto
+401,Otras,1.0,0.49,0.51,mixto
+402,Cursos y talleres,0.0,0.82,-0.82,mixto
+402,Escena,0.0,1.2,-1.2,mixto
+402,Exposiciones y cine,0.0,0.38,-0.38,mixto
+402,Familiar e infantil,0.0,0.62,-0.62,mixto
+402,Fiestas y Navidad,0.0,1.57,-1.57,mixto
+402,Letras y debate,0.0,0.72,-0.72,mixto
+402,Música,0.0,1.26,-1.26,mixto
+402,Otras,0.0,0.98,-0.98,mixto
+403,Cursos y talleres,2.0,0.61,1.39,mixto
+403,Escena,1.0,0.81,0.19,mixto
+403,Exposiciones y cine,0.0,0.25,-0.25,mixto
+403,Familiar e infantil,0.0,0.47,-0.47,mixto
+403,Fiestas y Navidad,5.0,1.15,3.85,mixto
+403,Letras y debate,4.0,0.47,3.53,mixto
+403,Música,1.0,0.9,0.1,mixto
+403,Otras,0.0,0.71,-0.71,mixto
+404,Cursos y talleres,0.0,1.21,-1.21,mixto
+404,Escena,1.0,1.67,-0.67,mixto
+404,Exposiciones y cine,0.0,0.52,-0.52,mixto
+404,Familiar e infantil,2.0,0.96,1.04,mixto
+404,Fiestas y Navidad,4.0,2.31,1.69,mixto
+404,Letras y debate,1.0,0.98,0.02,mixto
+404,Música,2.0,1.8,0.2,mixto
+404,Otras,0.0,1.42,-1.42,mixto
+405,Cursos y talleres,0.0,0.58,-0.58,mixto
+405,Escena,0.0,0.85,-0.85,mixto
+405,Exposiciones y cine,0.0,0.27,-0.27,mixto
+405,Familiar e infantil,0.0,0.44,-0.44,mixto
+405,Fiestas y Navidad,0.0,1.11,-1.11,mixto
+405,Letras y debate,0.0,0.51,-0.51,mixto
+405,Música,1.0,0.89,0.11,mixto
+405,Otras,0.0,0.69,-0.69,mixto
+406,Cursos y talleres,0.0,0.45,-0.45,mixto
+406,Escena,0.0,0.78,-0.78,mixto
+406,Exposiciones y cine,0.0,0.26,-0.26,mixto
+406,Familiar e infantil,0.0,0.35,-0.35,mixto
+406,Fiestas y Navidad,0.0,0.89,-0.89,mixto
+406,Letras y debate,0.0,0.48,-0.48,mixto
+406,Música,1.0,0.72,0.28,mixto
+406,Otras,0.0,0.55,-0.55,mixto
+501,Cursos y talleres,3.0,0.47,2.53,mixto
+501,Escena,0.0,0.85,-0.85,mixto
+501,Exposiciones y cine,0.0,0.27,-0.27,mixto
+501,Familiar e infantil,0.0,0.43,-0.43,mixto
+501,Fiestas y Navidad,0.0,0.96,-0.96,mixto
+501,Letras y debate,0.0,0.52,-0.52,mixto
+501,Música,0.0,0.7,-0.7,mixto
+501,Otras,0.0,0.56,-0.56,mixto
+502,Cursos y talleres,0.0,1.04,-1.04,mixto
+502,Escena,0.0,1.41,-1.41,mixto
+502,Exposiciones y cine,0.0,0.43,-0.43,mixto
+502,Familiar e infantil,0.0,0.81,-0.81,mixto
+502,Fiestas y Navidad,0.0,1.97,-1.97,mixto
+502,Letras y debate,0.0,0.83,-0.83,mixto
+502,Música,0.0,1.52,-1.52,mixto
+502,Otras,0.0,1.21,-1.21,mixto
+503,Cursos y talleres,29.0,0.54,28.46,mixto
+503,Escena,3.0,0.72,2.28,mixto
+503,Exposiciones y cine,0.0,0.22,-0.22,mixto
+503,Familiar e infantil,1.0,0.43,0.57,mixto
+503,Fiestas y Navidad,15.0,1.02,13.98,mixto
+503,Letras y debate,0.0,0.42,-0.42,mixto
+503,Música,0.0,0.78,-0.78,mixto
+503,Otras,0.0,0.62,-0.62,mixto
+504,Cursos y talleres,0.0,0.89,-0.89,mixto
+504,Escena,0.0,1.43,-1.43,mixto
+504,Exposiciones y cine,0.0,0.45,-0.45,mixto
+504,Familiar e infantil,0.0,0.78,-0.78,mixto
+504,Fiestas y Navidad,0.0,1.77,-1.77,mixto
+504,Letras y debate,0.0,0.87,-0.87,mixto
+504,Música,0.0,1.29,-1.29,mixto
+504,Otras,0.0,1.03,-1.03,mixto
+505,Cursos y talleres,0.0,0.69,-0.69,mixto
+505,Escena,0.0,1.22,-1.22,mixto
+505,Exposiciones y cine,1.0,0.38,0.62,mixto
+505,Familiar e infantil,0.0,0.65,-0.65,mixto
+505,Fiestas y Navidad,0.0,1.42,-1.42,mixto
+505,Letras y debate,0.0,0.73,-0.73,mixto
+505,Música,0.0,1.02,-1.02,mixto
+505,Otras,0.0,0.82,-0.82,mixto
+506,Cursos y talleres,0.0,0.5,-0.5,mixto
+506,Escena,0.0,0.74,-0.74,mixto
+506,Exposiciones y cine,0.0,0.23,-0.23,mixto
+506,Familiar e infantil,2.0,0.42,1.58,mixto
+506,Fiestas y Navidad,0.0,0.97,-0.97,mixto
+506,Letras y debate,0.0,0.43,-0.43,mixto
+506,Música,0.0,0.73,-0.73,mixto
+506,Otras,0.0,0.57,-0.57,mixto
+601,Cursos y talleres,1.0,0.88,0.12,mixto
+601,Escena,0.0,1.06,-1.06,mixto
+601,Exposiciones y cine,0.0,0.32,-0.32,mixto
+601,Familiar e infantil,1.0,0.7,0.3,mixto
+601,Fiestas y Navidad,5.0,1.66,3.34,mixto
+601,Letras y debate,0.0,0.58,-0.58,mixto
+601,Música,0.0,1.33,-1.33,mixto
+601,Otras,0.0,1.04,-1.04,mixto
+602,Cursos y talleres,0.0,1.01,-1.01,mixto
+602,Escena,0.0,1.37,-1.37,mixto
+602,Exposiciones y cine,0.0,0.42,-0.42,mixto
+602,Familiar e infantil,0.0,0.81,-0.81,mixto
+602,Fiestas y Navidad,0.0,1.94,-1.94,mixto
+602,Letras y debate,0.0,0.79,-0.79,mixto
+602,Música,0.0,1.51,-1.51,mixto
+602,Otras,0.0,1.2,-1.2,mixto
+603,Cursos y talleres,0.0,0.6,-0.6,mixto
+603,Escena,0.0,0.83,-0.83,mixto
+603,Exposiciones y cine,0.0,0.26,-0.26,mixto
+603,Familiar e infantil,0.0,0.47,-0.47,mixto
+603,Fiestas y Navidad,0.0,1.15,-1.15,mixto
+603,Letras y debate,0.0,0.49,-0.49,mixto
+603,Música,0.0,0.9,-0.9,mixto
+603,Otras,0.0,0.71,-0.71,mixto
+604,Cursos y talleres,0.0,0.69,-0.69,mixto
+604,Escena,0.0,0.83,-0.83,mixto
+604,Exposiciones y cine,1.0,0.25,0.75,mixto
+604,Familiar e infantil,1.0,0.54,0.46,mixto
+604,Fiestas y Navidad,7.0,1.3,5.7,mixto
+604,Letras y debate,1.0,0.45,0.55,mixto
+604,Música,0.0,1.06,-1.06,mixto
+604,Otras,22.0,0.82,21.18,mixto
+605,Cursos y talleres,0.0,0.84,-0.84,mixto
+605,Escena,0.0,0.98,-0.98,mixto
+605,Exposiciones y cine,0.0,0.3,-0.3,mixto
+605,Familiar e infantil,0.0,0.68,-0.68,mixto
+605,Fiestas y Navidad,0.0,1.59,-1.59,mixto
+605,Letras y debate,0.0,0.53,-0.53,mixto
+605,Música,0.0,1.27,-1.27,mixto
+605,Otras,0.0,0.99,-0.99,mixto
+606,Cursos y talleres,0.0,0.78,-0.78,mixto
+606,Escena,0.0,0.92,-0.92,mixto
+606,Exposiciones y cine,0.0,0.28,-0.28,mixto
+606,Familiar e infantil,0.0,0.62,-0.62,mixto
+606,Fiestas y Navidad,1.0,1.47,-0.47,mixto
+606,Letras y debate,0.0,0.5,-0.5,mixto
+606,Música,0.0,1.18,-1.18,mixto
+606,Otras,0.0,0.92,-0.92,mixto
+701,Cursos y talleres,0.0,0.67,-0.67,mixto
+701,Escena,0.0,0.92,-0.92,mixto
+701,Exposiciones y cine,0.0,0.29,-0.29,mixto
+701,Familiar e infantil,0.0,0.49,-0.49,mixto
+701,Fiestas y Navidad,0.0,1.26,-1.26,mixto
+701,Letras y debate,0.0,0.54,-0.54,mixto
+701,Música,0.0,1.05,-1.05,mixto
+701,Otras,0.0,0.8,-0.8,mixto
+702,Cursos y talleres,3.0,0.7,2.3,mixto
+702,Escena,6.0,0.95,5.05,mixto
+702,Exposiciones y cine,0.0,0.3,-0.3,mixto
+702,Familiar e infantil,0.0,0.52,-0.52,mixto
+702,Fiestas y Navidad,4.0,1.32,2.68,mixto
+702,Letras y debate,2.0,0.56,1.44,mixto
+702,Música,0.0,1.07,-1.07,mixto
+702,Otras,7.0,0.83,6.17,mixto
+703,Cursos y talleres,0.0,0.7,-0.7,mixto
+703,Escena,0.0,0.95,-0.95,mixto
+703,Exposiciones y cine,0.0,0.3,-0.3,mixto
+703,Familiar e infantil,0.0,0.54,-0.54,mixto
+703,Fiestas y Navidad,1.0,1.33,-0.33,mixto
+703,Letras y debate,0.0,0.55,-0.55,mixto
+703,Música,0.0,1.06,-1.06,mixto
+703,Otras,0.0,0.84,-0.84,mixto
+704,Cursos y talleres,0.0,0.52,-0.52,mixto
+704,Escena,0.0,0.89,-0.89,mixto
+704,Exposiciones y cine,0.0,0.29,-0.29,mixto
+704,Familiar e infantil,0.0,0.43,-0.43,mixto
+704,Fiestas y Navidad,3.0,1.03,1.97,mixto
+704,Letras y debate,0.0,0.56,-0.56,mixto
+704,Música,0.0,0.79,-0.79,mixto
+704,Otras,2.0,0.63,1.37,mixto
+705,Cursos y talleres,0.0,0.78,-0.78,mixto
+705,Escena,0.0,1.14,-1.14,mixto
+705,Exposiciones y cine,0.0,0.35,-0.35,mixto
+705,Familiar e infantil,0.0,0.63,-0.63,mixto
+705,Fiestas y Navidad,0.0,1.51,-1.51,mixto
+705,Letras y debate,0.0,0.67,-0.67,mixto
+705,Música,0.0,1.17,-1.17,mixto
+705,Otras,0.0,0.92,-0.92,mixto
+706,Cursos y talleres,0.0,0.57,-0.57,mixto
+706,Escena,0.0,0.87,-0.87,mixto
+706,Exposiciones y cine,0.0,0.27,-0.27,mixto
+706,Familiar e infantil,0.0,0.45,-0.45,mixto
+706,Fiestas y Navidad,0.0,1.09,-1.09,mixto
+706,Letras y debate,0.0,0.53,-0.53,mixto
+706,Música,0.0,0.85,-0.85,mixto
+706,Otras,0.0,0.66,-0.66,mixto
+801,Cursos y talleres,0.0,0.1,-0.1,mixto
+801,Escena,1.0,0.12,0.88,mixto
+801,Exposiciones y cine,0.0,0.04,-0.04,mixto
+801,Familiar e infantil,1.0,0.08,0.92,mixto
+801,Fiestas y Navidad,0.0,0.19,-0.19,mixto
+801,Letras y debate,0.0,0.07,-0.07,mixto
+801,Música,2.0,0.14,1.86,mixto
+801,Otras,0.0,0.11,-0.11,mixto
+802,Cursos y talleres,0.0,0.1,-0.1,mixto
+802,Escena,0.0,0.19,-0.19,mixto
+802,Exposiciones y cine,0.0,0.06,-0.06,mixto
+802,Familiar e infantil,0.0,0.1,-0.1,mixto
+802,Fiestas y Navidad,0.0,0.2,-0.2,mixto
+802,Letras y debate,0.0,0.11,-0.11,mixto
+802,Música,0.0,0.14,-0.14,mixto
+802,Otras,0.0,0.11,-0.11,mixto
+803,Cursos y talleres,0.0,1.3,-1.3,mixto
+803,Escena,3.0,1.76,1.24,mixto
+803,Exposiciones y cine,0.0,0.53,-0.53,mixto
+803,Familiar e infantil,2.0,1.02,0.98,mixto
+803,Fiestas y Navidad,0.0,2.44,-2.44,mixto
+803,Letras y debate,1.0,1.05,-0.05,mixto
+803,Música,1.0,1.85,-0.85,mixto
+803,Otras,0.0,1.46,-1.46,mixto
+804,Cursos y talleres,0.0,1.35,-1.35,mixto
+804,Escena,1.0,1.63,-0.63,mixto
+804,Exposiciones y cine,1.0,0.49,0.51,mixto
+804,Familiar e infantil,2.0,1.0,1.0,mixto
+804,Fiestas y Navidad,0.0,2.48,-2.48,mixto
+804,Letras y debate,2.0,0.95,1.05,mixto
+804,Música,2.0,1.94,0.06,mixto
+804,Otras,1.0,1.53,-0.53,mixto
+805,Cursos y talleres,0.0,0.91,-0.91,mixto
+805,Escena,0.0,1.33,-1.33,mixto
+805,Exposiciones y cine,0.0,0.41,-0.41,mixto
+805,Familiar e infantil,1.0,0.66,0.34,mixto
+805,Fiestas y Navidad,0.0,1.68,-1.68,mixto
+805,Letras y debate,2.0,0.85,1.15,mixto
+805,Música,1.0,1.27,-0.27,mixto
+805,Otras,0.0,1.01,-1.01,mixto
+806,Cursos y talleres,0.0,1.94,-1.94,mixto
+806,Escena,0.0,2.56,-2.56,mixto
+806,Exposiciones y cine,0.0,0.77,-0.77,mixto
+806,Familiar e infantil,0.0,1.81,-1.81,mixto
+806,Fiestas y Navidad,0.0,3.85,-3.85,mixto
+806,Letras y debate,0.0,1.34,-1.34,mixto
+806,Música,0.0,2.84,-2.84,mixto
+806,Otras,0.0,2.23,-2.23,mixto
+807,Cursos y talleres,0.0,1.06,-1.06,mixto
+807,Escena,1.0,1.73,-0.73,mixto
+807,Exposiciones y cine,0.0,0.53,-0.53,mixto
+807,Familiar e infantil,0.0,1.07,-1.07,mixto
+807,Fiestas y Navidad,0.0,2.18,-2.18,mixto
+807,Letras y debate,0.0,0.97,-0.97,mixto
+807,Música,3.0,1.51,1.49,mixto
+807,Otras,0.0,1.2,-1.2,mixto
+808,Cursos y talleres,2.0,0.55,1.45,mixto
+808,Escena,1.0,0.87,0.13,mixto
+808,Exposiciones y cine,0.0,0.26,-0.26,mixto
+808,Familiar e infantil,5.0,0.6,4.4,mixto
+808,Fiestas y Navidad,0.0,1.16,-1.16,mixto
+808,Letras y debate,0.0,0.46,-0.46,mixto
+808,Música,0.0,0.79,-0.79,mixto
+808,Otras,0.0,0.63,-0.63,mixto
+901,Cursos y talleres,0.0,0.39,-0.39,mixto
+901,Escena,1.0,0.52,0.48,mixto
+901,Exposiciones y cine,0.0,0.16,-0.16,mixto
+901,Familiar e infantil,0.0,0.29,-0.29,mixto
+901,Fiestas y Navidad,0.0,0.73,-0.73,mixto
+901,Letras y debate,0.0,0.3,-0.3,mixto
+901,Música,2.0,0.58,1.42,mixto
+901,Otras,5.0,0.46,4.54,mixto
+902,Cursos y talleres,0.0,0.7,-0.7,mixto
+902,Escena,0.0,1.02,-1.02,mixto
+902,Exposiciones y cine,0.0,0.32,-0.32,mixto
+902,Familiar e infantil,0.0,0.53,-0.53,mixto
+902,Fiestas y Navidad,0.0,1.33,-1.33,mixto
+902,Letras y debate,0.0,0.61,-0.61,mixto
+902,Música,1.0,1.08,-0.08,mixto
+902,Otras,0.0,0.84,-0.84,mixto
+903,Cursos y talleres,2.0,0.48,1.52,mixto
+903,Escena,0.0,0.76,-0.76,mixto
+903,Exposiciones y cine,0.0,0.24,-0.24,mixto
+903,Familiar e infantil,0.0,0.38,-0.38,mixto
+903,Fiestas y Navidad,0.0,0.94,-0.94,mixto
+903,Letras y debate,0.0,0.45,-0.45,mixto
+903,Música,0.0,0.74,-0.74,mixto
+903,Otras,1.0,0.57,0.43,mixto
+904,Cursos y talleres,0.0,0.92,-0.92,mixto
+904,Escena,4.0,1.13,2.87,mixto
+904,Exposiciones y cine,0.0,0.34,-0.34,mixto
+904,Familiar e infantil,0.0,0.71,-0.71,mixto
+904,Fiestas y Navidad,0.0,1.71,-1.71,mixto
+904,Letras y debate,0.0,0.65,-0.65,mixto
+904,Música,2.0,1.33,0.67,mixto
+904,Otras,0.0,1.04,-1.04,mixto
+905,Cursos y talleres,0.0,0.21,-0.21,mixto
+905,Escena,0.0,0.4,-0.4,mixto
+905,Exposiciones y cine,0.0,0.13,-0.13,mixto
+905,Familiar e infantil,0.0,0.23,-0.23,mixto
+905,Fiestas y Navidad,0.0,0.46,-0.46,mixto
+905,Letras y debate,0.0,0.22,-0.22,mixto
+905,Música,0.0,0.31,-0.31,mixto
+905,Otras,0.0,0.25,-0.25,mixto
+906,Cursos y talleres,0.0,0.09,-0.09,mixto
+906,Escena,0.0,0.14,-0.14,mixto
+906,Exposiciones y cine,0.0,0.04,-0.04,mixto
+906,Familiar e infantil,0.0,0.08,-0.08,mixto
+906,Fiestas y Navidad,0.0,0.18,-0.18,mixto
+906,Letras y debate,0.0,0.08,-0.08,mixto
+906,Música,0.0,0.13,-0.13,mixto
+906,Otras,0.0,0.1,-0.1,mixto
+907,Cursos y talleres,0.0,0.79,-0.79,mixto
+907,Escena,1.0,1.28,-0.28,mixto
+907,Exposiciones y cine,1.0,0.4,0.6,mixto
+907,Familiar e infantil,0.0,0.71,-0.71,mixto
+907,Fiestas y Navidad,0.0,1.59,-1.59,mixto
+907,Letras y debate,0.0,0.73,-0.73,mixto
+907,Música,5.0,1.19,3.81,mixto
+907,Otras,0.0,0.92,-0.92,mixto
+1001,Cursos y talleres,0.0,0.53,-0.53,mixto
+1001,Escena,0.0,0.63,-0.63,mixto
+1001,Exposiciones y cine,0.0,0.19,-0.19,mixto
+1001,Familiar e infantil,0.0,0.42,-0.42,mixto
+1001,Fiestas y Navidad,0.0,1.0,-1.0,mixto
+1001,Letras y debate,0.0,0.34,-0.34,mixto
+1001,Música,0.0,0.8,-0.8,mixto
+1001,Otras,0.0,0.62,-0.62,mixto
+1002,Cursos y talleres,0.0,1.32,-1.32,mixto
+1002,Escena,2.0,1.55,0.45,mixto
+1002,Exposiciones y cine,0.0,0.47,-0.47,mixto
+1002,Familiar e infantil,0.0,1.01,-1.01,mixto
+1002,Fiestas y Navidad,0.0,2.46,-2.46,mixto
+1002,Letras y debate,0.0,0.85,-0.85,mixto
+1002,Música,1.0,1.99,-0.99,mixto
+1002,Otras,0.0,1.55,-1.55,mixto
+1003,Cursos y talleres,0.0,1.1,-1.1,mixto
+1003,Escena,4.0,1.3,2.7,mixto
+1003,Exposiciones y cine,0.0,0.39,-0.39,mixto
+1003,Familiar e infantil,0.0,0.83,-0.83,mixto
+1003,Fiestas y Navidad,0.0,2.04,-2.04,mixto
+1003,Letras y debate,0.0,0.72,-0.72,mixto
+1003,Música,2.0,1.65,0.35,mixto
+1003,Otras,0.0,1.27,-1.27,mixto
+1004,Cursos y talleres,2.0,2.0,0.0,mixto
+1004,Escena,2.0,2.36,-0.36,mixto
+1004,Exposiciones y cine,0.0,0.71,-0.71,mixto
+1004,Familiar e infantil,2.0,1.46,0.54,mixto
+1004,Fiestas y Navidad,0.0,3.65,-3.65,mixto
+1004,Letras y debate,5.0,1.36,3.64,mixto
+1004,Música,3.0,2.91,0.09,mixto
+1004,Otras,0.0,2.26,-2.26,mixto
+1005,Cursos y talleres,0.0,0.61,-0.61,mixto
+1005,Escena,2.0,0.72,1.28,mixto
+1005,Exposiciones y cine,0.0,0.21,-0.21,mixto
+1005,Familiar e infantil,0.0,0.47,-0.47,mixto
+1005,Fiestas y Navidad,0.0,1.12,-1.12,mixto
+1005,Letras y debate,0.0,0.4,-0.4,mixto
+1005,Música,1.0,0.89,0.11,mixto
+1005,Otras,0.0,0.69,-0.69,mixto
+1006,Cursos y talleres,0.0,0.21,-0.21,mixto
+1006,Escena,0.0,0.26,-0.26,mixto
+1006,Exposiciones y cine,0.0,0.08,-0.08,mixto
+1006,Familiar e infantil,0.0,0.19,-0.19,mixto
+1006,Fiestas y Navidad,0.0,0.42,-0.42,mixto
+1006,Letras y debate,0.0,0.13,-0.13,mixto
+1006,Música,0.0,0.32,-0.32,mixto
+1006,Otras,0.0,0.25,-0.25,mixto
+1007,Cursos y talleres,0.0,1.52,-1.52,mixto
+1007,Escena,5.0,1.77,3.23,mixto
+1007,Exposiciones y cine,0.0,0.53,-0.53,mixto
+1007,Familiar e infantil,0.0,1.12,-1.12,mixto
+1007,Fiestas y Navidad,0.0,2.76,-2.76,mixto
+1007,Letras y debate,0.0,1.02,-1.02,mixto
+1007,Música,12.0,2.2,9.8,mixto
+1007,Otras,0.0,1.71,-1.71,mixto
+1101,Cursos y talleres,0.0,0.69,-0.69,mixto
+1101,Escena,0.0,0.81,-0.81,mixto
+1101,Exposiciones y cine,0.0,0.24,-0.24,mixto
+1101,Familiar e infantil,0.0,0.53,-0.53,mixto
+1101,Fiestas y Navidad,0.0,1.28,-1.28,mixto
+1101,Letras y debate,0.0,0.46,-0.46,mixto
+1101,Música,0.0,1.02,-1.02,mixto
+1101,Otras,0.0,0.8,-0.8,mixto
+1102,Cursos y talleres,0.0,1.04,-1.04,mixto
+1102,Escena,2.0,1.21,0.79,mixto
+1102,Exposiciones y cine,0.0,0.37,-0.37,mixto
+1102,Familiar e infantil,0.0,0.8,-0.8,mixto
+1102,Fiestas y Navidad,9.0,1.94,7.06,mixto
+1102,Letras y debate,0.0,0.67,-0.67,mixto
+1102,Música,1.0,1.55,-0.55,mixto
+1102,Otras,0.0,1.21,-1.21,mixto
+1103,Cursos y talleres,0.0,1.23,-1.23,mixto
+1103,Escena,0.0,1.41,-1.41,mixto
+1103,Exposiciones y cine,0.0,0.42,-0.42,mixto
+1103,Familiar e infantil,2.0,0.97,1.03,mixto
+1103,Fiestas y Navidad,5.0,2.3,2.7,mixto
+1103,Letras y debate,0.0,0.77,-0.77,mixto
+1103,Música,0.0,1.83,-1.83,mixto
+1103,Otras,0.0,1.43,-1.43,mixto
+1104,Cursos y talleres,1.0,1.46,-0.46,mixto
+1104,Escena,0.0,1.68,-1.68,mixto
+1104,Exposiciones y cine,0.0,0.5,-0.5,mixto
+1104,Familiar e infantil,1.0,1.12,-0.12,mixto
+1104,Fiestas y Navidad,0.0,2.7,-2.7,mixto
+1104,Letras y debate,0.0,0.93,-0.93,mixto
+1104,Música,0.0,2.17,-2.17,mixto
+1104,Otras,0.0,1.68,-1.68,mixto
+1105,Cursos y talleres,0.0,1.13,-1.13,mixto
+1105,Escena,1.0,1.28,-0.28,mixto
+1105,Exposiciones y cine,0.0,0.39,-0.39,mixto
+1105,Familiar e infantil,0.0,0.9,-0.9,mixto
+1105,Fiestas y Navidad,5.0,2.12,2.88,mixto
+1105,Letras y debate,0.0,0.68,-0.68,mixto
+1105,Música,0.0,1.71,-1.71,mixto
+1105,Otras,0.0,1.31,-1.31,mixto
+1106,Cursos y talleres,0.0,1.51,-1.51,mixto
+1106,Escena,0.0,1.8,-1.8,mixto
+1106,Exposiciones y cine,0.0,0.54,-0.54,mixto
+1106,Familiar e infantil,2.0,1.28,0.72,mixto
+1106,Fiestas y Navidad,4.0,2.89,1.11,mixto
+1106,Letras y debate,1.0,0.94,0.06,mixto
+1106,Música,0.0,2.26,-2.26,mixto
+1106,Otras,0.0,1.76,-1.76,mixto
+1107,Cursos y talleres,0.0,0.96,-0.96,mixto
+1107,Escena,0.0,1.11,-1.11,mixto
+1107,Exposiciones y cine,0.0,0.33,-0.33,mixto
+1107,Familiar e infantil,0.0,0.77,-0.77,mixto
+1107,Fiestas y Navidad,0.0,1.8,-1.8,mixto
+1107,Letras y debate,0.0,0.59,-0.59,mixto
+1107,Música,0.0,1.45,-1.45,mixto
+1107,Otras,0.0,1.11,-1.11,mixto
+1201,Cursos y talleres,0.0,0.69,-0.69,mixto
+1201,Escena,3.0,0.79,2.21,mixto
+1201,Exposiciones y cine,0.0,0.24,-0.24,mixto
+1201,Familiar e infantil,2.0,0.54,1.46,mixto
+1201,Fiestas y Navidad,0.0,1.28,-1.28,mixto
+1201,Letras y debate,0.0,0.43,-0.43,mixto
+1201,Música,4.0,1.02,2.98,mixto
+1201,Otras,0.0,0.79,-0.79,mixto
+1202,Cursos y talleres,0.0,0.44,-0.44,mixto
+1202,Escena,1.0,0.5,0.5,mixto
+1202,Exposiciones y cine,0.0,0.15,-0.15,mixto
+1202,Familiar e infantil,1.0,0.36,0.64,mixto
+1202,Fiestas y Navidad,6.0,0.83,5.17,mixto
+1202,Letras y debate,0.0,0.26,-0.26,mixto
+1202,Música,0.0,0.65,-0.65,mixto
+1202,Otras,0.0,0.5,-0.5,mixto
+1203,Cursos y talleres,3.0,0.71,2.29,mixto
+1203,Escena,1.0,0.81,0.19,mixto
+1203,Exposiciones y cine,0.0,0.25,-0.25,mixto
+1203,Familiar e infantil,3.0,0.57,2.43,mixto
+1203,Fiestas y Navidad,7.0,1.34,5.66,mixto
+1203,Letras y debate,0.0,0.43,-0.43,mixto
+1203,Música,6.0,1.08,4.92,mixto
+1203,Otras,0.0,0.83,-0.83,mixto
+1204,Cursos y talleres,0.0,0.71,-0.71,mixto
+1204,Escena,0.0,0.83,-0.83,mixto
+1204,Exposiciones y cine,0.0,0.25,-0.25,mixto
+1204,Familiar e infantil,0.0,0.59,-0.59,mixto
+1204,Fiestas y Navidad,0.0,1.35,-1.35,mixto
+1204,Letras y debate,0.0,0.44,-0.44,mixto
+1204,Música,0.0,1.07,-1.07,mixto
+1204,Otras,0.0,0.83,-0.83,mixto
+1205,Cursos y talleres,0.0,0.84,-0.84,mixto
+1205,Escena,0.0,0.96,-0.96,mixto
+1205,Exposiciones y cine,0.0,0.29,-0.29,mixto
+1205,Familiar e infantil,0.0,0.66,-0.66,mixto
+1205,Fiestas y Navidad,0.0,1.56,-1.56,mixto
+1205,Letras y debate,0.0,0.52,-0.52,mixto
+1205,Música,1.0,1.25,-0.25,mixto
+1205,Otras,0.0,0.98,-0.98,mixto
+1206,Cursos y talleres,0.0,0.45,-0.45,mixto
+1206,Escena,2.0,0.51,1.49,mixto
+1206,Exposiciones y cine,0.0,0.15,-0.15,mixto
+1206,Familiar e infantil,3.0,0.36,2.64,mixto
+1206,Fiestas y Navidad,0.0,0.84,-0.84,mixto
+1206,Letras y debate,0.0,0.27,-0.27,mixto
+1206,Música,3.0,0.67,2.33,mixto
+1206,Otras,0.0,0.52,-0.52,mixto
+1207,Cursos y talleres,8.0,0.59,7.41,mixto
+1207,Escena,2.0,0.66,1.34,mixto
+1207,Exposiciones y cine,0.0,0.2,-0.2,mixto
+1207,Familiar e infantil,0.0,0.48,-0.48,mixto
+1207,Fiestas y Navidad,3.0,1.12,1.88,mixto
+1207,Letras y debate,0.0,0.34,-0.34,mixto
+1207,Música,2.0,0.89,1.11,mixto
+1207,Otras,0.0,0.69,-0.69,mixto
+1301,Cursos y talleres,0.0,1.11,-1.11,mixto
+1301,Escena,4.0,1.21,2.79,mixto
+1301,Exposiciones y cine,0.0,0.36,-0.36,mixto
+1301,Familiar e infantil,1.0,0.88,0.12,mixto
+1301,Fiestas y Navidad,8.0,2.05,5.95,mixto
+1301,Letras y debate,0.0,0.64,-0.64,mixto
+1301,Música,5.0,1.63,3.37,mixto
+1301,Otras,0.0,1.25,-1.25,mixto
+1302,Cursos y talleres,2.0,1.51,0.49,mixto
+1302,Escena,1.0,1.63,-0.63,mixto
+1302,Exposiciones y cine,0.0,0.49,-0.49,mixto
+1302,Familiar e infantil,2.0,1.26,0.74,mixto
+1302,Fiestas y Navidad,1.0,2.84,-1.84,mixto
+1302,Letras y debate,0.0,0.83,-0.83,mixto
+1302,Música,0.0,2.26,-2.26,mixto
+1302,Otras,4.0,1.73,2.27,mixto
+1303,Cursos y talleres,0.0,1.2,-1.2,mixto
+1303,Escena,0.0,1.41,-1.41,mixto
+1303,Exposiciones y cine,0.0,0.43,-0.43,mixto
+1303,Familiar e infantil,0.0,0.93,-0.93,mixto
+1303,Fiestas y Navidad,2.0,2.24,-0.24,mixto
+1303,Letras y debate,0.0,0.77,-0.77,mixto
+1303,Música,0.0,1.81,-1.81,mixto
+1303,Otras,2.0,1.4,0.6,mixto
+1304,Cursos y talleres,0.0,1.3,-1.3,mixto
+1304,Escena,0.0,1.49,-1.49,mixto
+1304,Exposiciones y cine,0.0,0.44,-0.44,mixto
+1304,Familiar e infantil,0.0,1.02,-1.02,mixto
+1304,Fiestas y Navidad,0.0,2.41,-2.41,mixto
+1304,Letras y debate,0.0,0.81,-0.81,mixto
+1304,Música,0.0,1.9,-1.9,mixto
+1304,Otras,0.0,1.48,-1.48,mixto
+1305,Cursos y talleres,1.0,0.88,0.12,mixto
+1305,Escena,0.0,0.98,-0.98,mixto
+1305,Exposiciones y cine,0.0,0.29,-0.29,mixto
+1305,Familiar e infantil,0.0,0.69,-0.69,mixto
+1305,Fiestas y Navidad,1.0,1.63,-0.63,mixto
+1305,Letras y debate,0.0,0.53,-0.53,mixto
+1305,Música,0.0,1.29,-1.29,mixto
+1305,Otras,1.0,1.0,0.0,mixto
+1306,Cursos y talleres,0.0,1.49,-1.49,mixto
+1306,Escena,0.0,1.68,-1.68,mixto
+1306,Exposiciones y cine,2.0,0.5,1.5,mixto
+1306,Familiar e infantil,0.0,1.16,-1.16,mixto
+1306,Fiestas y Navidad,3.0,2.77,0.23,mixto
+1306,Letras y debate,2.0,0.9,1.1,mixto
+1306,Música,0.0,2.23,-2.23,mixto
+1306,Otras,0.0,1.72,-1.72,mixto
+1401,Cursos y talleres,0.0,0.26,-0.26,mixto
+1401,Escena,0.0,0.32,-0.32,mixto
+1401,Exposiciones y cine,0.0,0.1,-0.1,mixto
+1401,Familiar e infantil,0.0,0.18,-0.18,mixto
+1401,Fiestas y Navidad,0.0,0.48,-0.48,mixto
+1401,Letras y debate,0.0,0.19,-0.19,mixto
+1401,Música,0.0,0.4,-0.4,mixto
+1401,Otras,0.0,0.3,-0.3,mixto
+1402,Cursos y talleres,0.0,0.18,-0.18,mixto
+1402,Escena,0.0,0.24,-0.24,mixto
+1402,Exposiciones y cine,0.0,0.07,-0.07,mixto
+1402,Familiar e infantil,0.0,0.14,-0.14,mixto
+1402,Fiestas y Navidad,0.0,0.34,-0.34,mixto
+1402,Letras y debate,0.0,0.13,-0.13,mixto
+1402,Música,0.0,0.28,-0.28,mixto
+1402,Otras,0.0,0.21,-0.21,mixto
+1403,Cursos y talleres,0.0,0.75,-0.75,mixto
+1403,Escena,0.0,0.96,-0.96,mixto
+1403,Exposiciones y cine,0.0,0.29,-0.29,mixto
+1403,Familiar e infantil,0.0,0.53,-0.53,mixto
+1403,Fiestas y Navidad,0.0,1.37,-1.37,mixto
+1403,Letras y debate,0.0,0.58,-0.58,mixto
+1403,Música,1.0,1.09,-0.09,mixto
+1403,Otras,0.0,0.85,-0.85,mixto
+1404,Cursos y talleres,0.0,0.51,-0.51,mixto
+1404,Escena,0.0,0.62,-0.62,mixto
+1404,Exposiciones y cine,0.0,0.19,-0.19,mixto
+1404,Familiar e infantil,0.0,0.38,-0.38,mixto
+1404,Fiestas y Navidad,1.0,0.93,0.07,mixto
+1404,Letras y debate,1.0,0.36,0.64,mixto
+1404,Música,1.0,0.73,0.27,mixto
+1404,Otras,0.0,0.57,-0.57,mixto
+1405,Cursos y talleres,0.0,0.52,-0.52,mixto
+1405,Escena,0.0,0.6,-0.6,mixto
+1405,Exposiciones y cine,0.0,0.18,-0.18,mixto
+1405,Familiar e infantil,0.0,0.4,-0.4,mixto
+1405,Fiestas y Navidad,0.0,0.96,-0.96,mixto
+1405,Letras y debate,0.0,0.33,-0.33,mixto
+1405,Música,2.0,0.76,1.24,mixto
+1405,Otras,0.0,0.59,-0.59,mixto
+1406,Cursos y talleres,0.0,0.5,-0.5,mixto
+1406,Escena,8.0,0.58,7.42,mixto
+1406,Exposiciones y cine,1.0,0.17,0.83,mixto
+1406,Familiar e infantil,0.0,0.37,-0.37,mixto
+1406,Fiestas y Navidad,0.0,0.91,-0.91,mixto
+1406,Letras y debate,0.0,0.34,-0.34,mixto
+1406,Música,10.0,0.72,9.28,mixto
+1406,Otras,0.0,0.57,-0.57,mixto
+1501,Cursos y talleres,0.0,1.5,-1.5,mixto
+1501,Escena,0.0,1.77,-1.77,mixto
+1501,Exposiciones y cine,0.0,0.53,-0.53,mixto
+1501,Familiar e infantil,1.0,1.14,-0.14,mixto
+1501,Fiestas y Navidad,0.0,2.78,-2.78,mixto
+1501,Letras y debate,0.0,0.99,-0.99,mixto
+1501,Música,5.0,2.22,2.78,mixto
+1501,Otras,0.0,1.75,-1.75,mixto
+1502,Cursos y talleres,0.0,1.87,-1.87,mixto
+1502,Escena,0.0,2.22,-2.22,mixto
+1502,Exposiciones y cine,0.0,0.67,-0.67,mixto
+1502,Familiar e infantil,2.0,1.44,0.56,mixto
+1502,Fiestas y Navidad,0.0,3.48,-3.48,mixto
+1502,Letras y debate,1.0,1.24,-0.24,mixto
+1502,Música,1.0,2.77,-1.77,mixto
+1502,Otras,0.0,2.17,-2.17,mixto
+1503,Cursos y talleres,0.0,0.77,-0.77,mixto
+1503,Escena,0.0,0.92,-0.92,mixto
+1503,Exposiciones y cine,0.0,0.28,-0.28,mixto
+1503,Familiar e infantil,0.0,0.59,-0.59,mixto
+1503,Fiestas y Navidad,0.0,1.43,-1.43,mixto
+1503,Letras y debate,0.0,0.51,-0.51,mixto
+1503,Música,0.0,1.13,-1.13,mixto
+1503,Otras,0.0,0.89,-0.89,mixto
+1504,Cursos y talleres,0.0,0.64,-0.64,mixto
+1504,Escena,0.0,0.8,-0.8,mixto
+1504,Exposiciones y cine,0.0,0.24,-0.24,mixto
+1504,Familiar e infantil,0.0,0.5,-0.5,mixto
+1504,Fiestas y Navidad,0.0,1.2,-1.2,mixto
+1504,Letras y debate,0.0,0.46,-0.46,mixto
+1504,Música,0.0,0.94,-0.94,mixto
+1504,Otras,0.0,0.75,-0.75,mixto
+1505,Cursos y talleres,1.0,0.54,0.46,mixto
+1505,Escena,2.0,0.71,1.29,mixto
+1505,Exposiciones y cine,1.0,0.22,0.78,mixto
+1505,Familiar e infantil,1.0,0.42,0.58,mixto
+1505,Fiestas y Navidad,0.0,1.01,-1.01,mixto
+1505,Letras y debate,0.0,0.42,-0.42,mixto
+1505,Música,1.0,0.78,0.22,mixto
+1505,Otras,0.0,0.62,-0.62,mixto
+1506,Cursos y talleres,0.0,0.37,-0.37,mixto
+1506,Escena,0.0,0.55,-0.55,mixto
+1506,Exposiciones y cine,0.0,0.17,-0.17,mixto
+1506,Familiar e infantil,0.0,0.32,-0.32,mixto
+1506,Fiestas y Navidad,0.0,0.72,-0.72,mixto
+1506,Letras y debate,0.0,0.32,-0.32,mixto
+1506,Música,0.0,0.54,-0.54,mixto
+1506,Otras,0.0,0.43,-0.43,mixto
+1507,Cursos y talleres,0.0,0.19,-0.19,mixto
+1507,Escena,0.0,0.28,-0.28,mixto
+1507,Exposiciones y cine,0.0,0.09,-0.09,mixto
+1507,Familiar e infantil,0.0,0.16,-0.16,mixto
+1507,Fiestas y Navidad,0.0,0.38,-0.38,mixto
+1507,Letras y debate,0.0,0.16,-0.16,mixto
+1507,Música,0.0,0.28,-0.28,mixto
+1507,Otras,0.0,0.23,-0.23,mixto
+1508,Cursos y talleres,0.0,0.05,-0.05,mixto
+1508,Escena,0.0,0.08,-0.08,mixto
+1508,Exposiciones y cine,0.0,0.02,-0.02,mixto
+1508,Familiar e infantil,0.0,0.04,-0.04,mixto
+1508,Fiestas y Navidad,0.0,0.09,-0.09,mixto
+1508,Letras y debate,0.0,0.05,-0.05,mixto
+1508,Música,0.0,0.07,-0.07,mixto
+1508,Otras,0.0,0.05,-0.05,mixto
+1509,Cursos y talleres,0.0,0.62,-0.62,mixto
+1509,Escena,2.0,0.99,1.01,mixto
+1509,Exposiciones y cine,0.0,0.31,-0.31,mixto
+1509,Familiar e infantil,0.0,0.52,-0.52,mixto
+1509,Fiestas y Navidad,0.0,1.22,-1.22,mixto
+1509,Letras y debate,0.0,0.6,-0.6,mixto
+1509,Música,2.0,0.92,1.08,mixto
+1509,Otras,0.0,0.72,-0.72,mixto
+1601,Cursos y talleres,0.0,0.19,-0.19,mixto
+1601,Escena,0.0,0.35,-0.35,mixto
+1601,Exposiciones y cine,0.0,0.11,-0.11,mixto
+1601,Familiar e infantil,0.0,0.18,-0.18,mixto
+1601,Fiestas y Navidad,0.0,0.4,-0.4,mixto
+1601,Letras y debate,0.0,0.21,-0.21,mixto
+1601,Música,0.0,0.29,-0.29,mixto
+1601,Otras,0.0,0.23,-0.23,mixto
+1602,Cursos y talleres,0.0,0.41,-0.41,mixto
+1602,Escena,0.0,0.76,-0.76,mixto
+1602,Exposiciones y cine,0.0,0.24,-0.24,mixto
+1602,Familiar e infantil,0.0,0.4,-0.4,mixto
+1602,Fiestas y Navidad,0.0,0.86,-0.86,mixto
+1602,Letras y debate,0.0,0.45,-0.45,mixto
+1602,Música,0.0,0.62,-0.62,mixto
+1602,Otras,0.0,0.5,-0.5,mixto
+1603,Cursos y talleres,0.0,1.16,-1.16,mixto
+1603,Escena,5.0,1.48,3.52,mixto
+1603,Exposiciones y cine,5.0,0.45,4.55,mixto
+1603,Familiar e infantil,3.0,0.87,2.13,mixto
+1603,Fiestas y Navidad,7.0,2.14,4.86,mixto
+1603,Letras y debate,3.0,0.88,2.12,mixto
+1603,Música,6.0,1.67,4.33,mixto
+1603,Otras,0.0,1.31,-1.31,mixto
+1604,Cursos y talleres,0.0,1.55,-1.55,mixto
+1604,Escena,4.0,1.86,2.14,mixto
+1604,Exposiciones y cine,0.0,0.56,-0.56,mixto
+1604,Familiar e infantil,3.0,1.17,1.83,mixto
+1604,Fiestas y Navidad,8.0,2.85,5.15,mixto
+1604,Letras y debate,0.0,1.07,-1.07,mixto
+1604,Música,1.0,2.24,-1.24,mixto
+1604,Otras,0.0,1.76,-1.76,mixto
+1605,Cursos y talleres,0.0,0.45,-0.45,mixto
+1605,Escena,0.0,0.56,-0.56,mixto
+1605,Exposiciones y cine,0.0,0.17,-0.17,mixto
+1605,Familiar e infantil,0.0,0.35,-0.35,mixto
+1605,Fiestas y Navidad,0.0,0.84,-0.84,mixto
+1605,Letras y debate,0.0,0.32,-0.32,mixto
+1605,Música,0.0,0.66,-0.66,mixto
+1605,Otras,0.0,0.52,-0.52,mixto
+1606,Cursos y talleres,0.0,2.22,-2.22,mixto
+1606,Escena,0.0,3.22,-3.22,mixto
+1606,Exposiciones y cine,4.0,0.96,3.04,mixto
+1606,Familiar e infantil,0.0,2.4,-2.4,mixto
+1606,Fiestas y Navidad,3.0,4.61,-1.61,mixto
+1606,Letras y debate,2.0,1.66,0.34,mixto
+1606,Música,0.0,3.09,-3.09,mixto
+1606,Otras,0.0,2.51,-2.51,mixto
+1701,Cursos y talleres,2.0,1.53,0.47,mixto
+1701,Escena,4.0,1.71,2.29,mixto
+1701,Exposiciones y cine,0.0,0.51,-0.51,mixto
+1701,Familiar e infantil,0.0,1.24,-1.24,mixto
+1701,Fiestas y Navidad,0.0,2.86,-2.86,mixto
+1701,Letras y debate,0.0,0.9,-0.9,mixto
+1701,Música,0.0,2.27,-2.27,mixto
+1701,Otras,0.0,1.74,-1.74,mixto
+1702,Cursos y talleres,0.0,0.59,-0.59,mixto
+1702,Escena,0.0,0.63,-0.63,mixto
+1702,Exposiciones y cine,0.0,0.19,-0.19,mixto
+1702,Familiar e infantil,0.0,0.51,-0.51,mixto
+1702,Fiestas y Navidad,0.0,1.12,-1.12,mixto
+1702,Letras y debate,0.0,0.3,-0.3,mixto
+1702,Música,1.0,0.88,0.12,mixto
+1702,Otras,0.0,0.66,-0.66,mixto
+1703,Cursos y talleres,1.0,0.67,0.33,mixto
+1703,Escena,3.0,0.78,2.22,mixto
+1703,Exposiciones y cine,2.0,0.23,1.77,mixto
+1703,Familiar e infantil,1.0,0.6,0.4,mixto
+1703,Fiestas y Navidad,0.0,1.3,-1.3,mixto
+1703,Letras y debate,0.0,0.39,-0.39,mixto
+1703,Música,3.0,1.0,2.0,mixto
+1703,Otras,1.0,0.77,0.23,mixto
+1704,Cursos y talleres,0.0,1.14,-1.14,mixto
+1704,Escena,1.0,1.32,-0.32,mixto
+1704,Exposiciones y cine,0.0,0.4,-0.4,mixto
+1704,Familiar e infantil,0.0,0.89,-0.89,mixto
+1704,Fiestas y Navidad,0.0,2.13,-2.13,mixto
+1704,Letras y debate,0.0,0.72,-0.72,mixto
+1704,Música,2.0,1.72,0.28,mixto
+1704,Otras,0.0,1.32,-1.32,mixto
+1705,Cursos y talleres,2.0,1.12,0.88,mixto
+1705,Escena,1.0,1.29,-0.29,mixto
+1705,Exposiciones y cine,1.0,0.38,0.62,mixto
+1705,Familiar e infantil,0.0,0.88,-0.88,mixto
+1705,Fiestas y Navidad,0.0,2.08,-2.08,mixto
+1705,Letras y debate,0.0,0.71,-0.71,mixto
+1705,Música,2.0,1.63,0.37,mixto
+1705,Otras,0.0,1.27,-1.27,mixto
+1801,Cursos y talleres,1.0,1.27,-0.27,mixto
+1801,Escena,4.0,1.42,2.58,mixto
+1801,Exposiciones y cine,3.0,0.42,2.58,mixto
+1801,Familiar e infantil,1.0,1.04,-0.04,mixto
+1801,Fiestas y Navidad,3.0,2.38,0.62,mixto
+1801,Letras y debate,1.0,0.74,0.26,mixto
+1801,Música,1.0,1.88,-0.88,mixto
+1801,Otras,0.0,1.44,-1.44,mixto
+1802,Cursos y talleres,1.0,0.69,0.31,mixto
+1802,Escena,1.0,0.85,0.15,mixto
+1802,Exposiciones y cine,1.0,0.26,0.74,mixto
+1802,Familiar e infantil,1.0,0.51,0.49,mixto
+1802,Fiestas y Navidad,3.0,1.27,1.73,mixto
+1802,Letras y debate,1.0,0.5,0.5,mixto
+1802,Música,4.0,0.99,3.01,mixto
+1802,Otras,1.0,0.78,0.22,mixto
+1803,Cursos y talleres,1.0,1.76,-0.76,mixto
+1803,Escena,1.0,2.07,-1.07,mixto
+1803,Exposiciones y cine,1.0,0.6,0.4,mixto
+1803,Familiar e infantil,0.0,1.76,-1.76,mixto
+1803,Fiestas y Navidad,1.0,3.5,-2.5,mixto
+1803,Letras y debate,2.0,1.02,0.98,mixto
+1803,Música,2.0,2.46,-0.46,mixto
+1803,Otras,0.0,1.99,-1.99,mixto
+1901,Cursos y talleres,0.0,1.08,-1.08,mixto
+1901,Escena,0.0,1.21,-1.21,mixto
+1901,Exposiciones y cine,0.0,0.36,-0.36,mixto
+1901,Familiar e infantil,0.0,0.84,-0.84,mixto
+1901,Fiestas y Navidad,0.0,2.0,-2.0,mixto
+1901,Letras y debate,0.0,0.65,-0.65,mixto
+1901,Música,2.0,1.6,0.4,mixto
+1901,Otras,0.0,1.23,-1.23,mixto
+1902,Cursos y talleres,0.0,0.48,-0.48,mixto
+1902,Escena,0.0,0.62,-0.62,mixto
+1902,Exposiciones y cine,0.0,0.2,-0.2,mixto
+1902,Familiar e infantil,1.0,0.35,0.65,mixto
+1902,Fiestas y Navidad,1.0,0.9,0.1,mixto
+1902,Letras y debate,1.0,0.35,0.65,mixto
+1902,Música,3.0,0.76,2.24,mixto
+1902,Otras,0.0,0.58,-0.58,mixto
+1903,Cursos y talleres,0.0,0.49,-0.49,mixto
+1903,Escena,5.0,0.64,4.36,mixto
+1903,Exposiciones y cine,0.0,0.2,-0.2,mixto
+1903,Familiar e infantil,0.0,0.44,-0.44,mixto
+1903,Fiestas y Navidad,1.0,0.97,0.03,mixto
+1903,Letras y debate,0.0,0.33,-0.33,mixto
+1903,Música,1.0,0.77,0.23,mixto
+1903,Otras,1.0,0.6,0.4,mixto
+1904,Cursos y talleres,0.0,0.8,-0.8,mixto
+1904,Escena,0.0,0.97,-0.97,mixto
+1904,Exposiciones y cine,0.0,0.27,-0.27,mixto
+1904,Familiar e infantil,0.0,0.9,-0.9,mixto
+1904,Fiestas y Navidad,0.0,1.65,-1.65,mixto
+1904,Letras y debate,0.0,0.46,-0.46,mixto
+1904,Música,0.0,1.05,-1.05,mixto
+1904,Otras,0.0,0.88,-0.88,mixto
+2001,Cursos y talleres,0.0,0.88,-0.88,mixto
+2001,Escena,0.0,1.06,-1.06,mixto
+2001,Exposiciones y cine,0.0,0.32,-0.32,mixto
+2001,Familiar e infantil,0.0,0.71,-0.71,mixto
+2001,Fiestas y Navidad,1.0,1.67,-0.67,mixto
+2001,Letras y debate,0.0,0.57,-0.57,mixto
+2001,Música,0.0,1.33,-1.33,mixto
+2001,Otras,0.0,1.04,-1.04,mixto
+2002,Cursos y talleres,0.0,0.3,-0.3,mixto
+2002,Escena,0.0,0.34,-0.34,mixto
+2002,Exposiciones y cine,0.0,0.1,-0.1,mixto
+2002,Familiar e infantil,0.0,0.24,-0.24,mixto
+2002,Fiestas y Navidad,0.0,0.56,-0.56,mixto
+2002,Letras y debate,0.0,0.18,-0.18,mixto
+2002,Música,0.0,0.44,-0.44,mixto
+2002,Otras,0.0,0.34,-0.34,mixto
+2003,Cursos y talleres,0.0,0.3,-0.3,mixto
+2003,Escena,0.0,0.33,-0.33,mixto
+2003,Exposiciones y cine,0.0,0.1,-0.1,mixto
+2003,Familiar e infantil,0.0,0.24,-0.24,mixto
+2003,Fiestas y Navidad,0.0,0.56,-0.56,mixto
+2003,Letras y debate,0.0,0.17,-0.17,mixto
+2003,Música,0.0,0.45,-0.45,mixto
+2003,Otras,0.0,0.34,-0.34,mixto
+2004,Cursos y talleres,0.0,0.75,-0.75,mixto
+2004,Escena,7.0,0.89,6.11,mixto
+2004,Exposiciones y cine,0.0,0.27,-0.27,mixto
+2004,Familiar e infantil,1.0,0.61,0.39,mixto
+2004,Fiestas y Navidad,2.0,1.42,0.58,mixto
+2004,Letras y debate,0.0,0.48,-0.48,mixto
+2004,Música,0.0,1.13,-1.13,mixto
+2004,Otras,0.0,0.87,-0.87,mixto
+2005,Cursos y talleres,2.0,0.84,1.16,mixto
+2005,Escena,0.0,1.13,-1.13,mixto
+2005,Exposiciones y cine,0.0,0.35,-0.35,mixto
+2005,Familiar e infantil,3.0,0.64,2.36,mixto
+2005,Fiestas y Navidad,1.0,1.6,-0.6,mixto
+2005,Letras y debate,1.0,0.64,0.36,mixto
+2005,Música,0.0,1.3,-1.3,mixto
+2005,Otras,0.0,1.01,-1.01,mixto
+2006,Cursos y talleres,0.0,0.53,-0.53,mixto
+2006,Escena,3.0,0.67,2.33,mixto
+2006,Exposiciones y cine,0.0,0.2,-0.2,mixto
+2006,Familiar e infantil,2.0,0.48,1.52,mixto
+2006,Fiestas y Navidad,2.0,1.03,0.97,mixto
+2006,Letras y debate,0.0,0.35,-0.35,mixto
+2006,Música,0.0,0.77,-0.77,mixto
+2006,Otras,0.0,0.61,-0.61,mixto
+2007,Cursos y talleres,0.0,0.88,-0.88,mixto
+2007,Escena,2.0,1.05,0.95,mixto
+2007,Exposiciones y cine,10.0,0.32,9.68,mixto
+2007,Familiar e infantil,1.0,0.68,0.32,mixto
+2007,Fiestas y Navidad,3.0,1.64,1.36,mixto
+2007,Letras y debate,0.0,0.59,-0.59,mixto
+2007,Música,2.0,1.3,0.7,mixto
+2007,Otras,0.0,1.01,-1.01,mixto
+2008,Cursos y talleres,0.0,0.32,-0.32,mixto
+2008,Escena,0.0,0.47,-0.47,mixto
+2008,Exposiciones y cine,0.0,0.15,-0.15,mixto
+2008,Familiar e infantil,0.0,0.25,-0.25,mixto
+2008,Fiestas y Navidad,0.0,0.62,-0.62,mixto
+2008,Letras y debate,0.0,0.29,-0.29,mixto
+2008,Música,0.0,0.48,-0.48,mixto
+2008,Otras,8.0,0.38,7.62,mixto
+2101,Cursos y talleres,1.0,0.57,0.43,mixto
+2101,Escena,0.0,0.81,-0.81,mixto
+2101,Exposiciones y cine,0.0,0.25,-0.25,mixto
+2101,Familiar e infantil,0.0,0.46,-0.46,mixto
+2101,Fiestas y Navidad,1.0,1.08,-0.08,mixto
+2101,Letras y debate,0.0,0.48,-0.48,mixto
+2101,Música,0.0,0.81,-0.81,mixto
+2101,Otras,1.0,0.64,0.36,mixto
+2102,Cursos y talleres,0.0,0.06,-0.06,mixto
+2102,Escena,0.0,0.06,-0.06,mixto
+2102,Exposiciones y cine,0.0,0.02,-0.02,mixto
+2102,Familiar e infantil,0.0,0.05,-0.05,mixto
+2102,Fiestas y Navidad,0.0,0.11,-0.11,mixto
+2102,Letras y debate,0.0,0.03,-0.03,mixto
+2102,Música,0.0,0.08,-0.08,mixto
+2102,Otras,0.0,0.07,-0.07,mixto
+2103,Cursos y talleres,0.0,0.26,-0.26,mixto
+2103,Escena,3.0,0.3,2.7,mixto
+2103,Exposiciones y cine,0.0,0.09,-0.09,mixto
+2103,Familiar e infantil,0.0,0.2,-0.2,mixto
+2103,Fiestas y Navidad,2.0,0.48,1.52,mixto
+2103,Letras y debate,2.0,0.17,1.83,mixto
+2103,Música,1.0,0.38,0.62,mixto
+2103,Otras,0.0,0.3,-0.3,mixto
+2104,Cursos y talleres,0.0,0.35,-0.35,mixto
+2104,Escena,0.0,0.45,-0.45,mixto
+2104,Exposiciones y cine,0.0,0.14,-0.14,mixto
+2104,Familiar e infantil,0.0,0.32,-0.32,mixto
+2104,Fiestas y Navidad,2.0,0.69,1.31,mixto
+2104,Letras y debate,0.0,0.24,-0.24,mixto
+2104,Música,0.0,0.52,-0.52,mixto
+2104,Otras,0.0,0.41,-0.41,mixto
+2105,Cursos y talleres,0.0,0.21,-0.21,mixto
+2105,Escena,0.0,0.34,-0.34,mixto
+2105,Exposiciones y cine,0.0,0.11,-0.11,mixto
+2105,Familiar e infantil,1.0,0.2,0.8,mixto
+2105,Fiestas y Navidad,0.0,0.43,-0.43,mixto
+2105,Letras y debate,2.0,0.19,1.81,mixto
+2105,Música,0.0,0.32,-0.32,mixto
+2105,Otras,0.0,0.25,-0.25,mixto
