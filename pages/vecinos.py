@@ -6,6 +6,7 @@ from src.components.event_card import tarjeta_evento
 from src.components.filters import barra_filtros
 from src.components.layout import esqueleto_lista, estado_vacio
 from src.data import store
+from src.logic import agenda
 from src.logic.filters import CUANDO, filtrar, rango_fechas
 from src.viz import theme
 from src.viz.map import ETIQUETAS_TRAMO, figura_mapa
@@ -42,6 +43,22 @@ layout = html.Main(
 )
 
 
+def _aviso_sin_mapa(fechados):
+    """Aviso de los eventos con fecha sin coordenadas: salen en la lista pero no en el mapa."""
+    sin = agenda.sin_ubicacion(fechados)
+    if sin.empty:
+        return None
+    con = len(fechados) - len(sin)
+    return html.Details(
+        [
+            html.Summary(f"{len(sin)} de {len(fechados)} no salen en el mapa (sin sede indicada)"),
+            html.Div(html.I(style={"width": f"{con / len(fechados) * 100:.0f}%"}), className="sin-mapa-barra", title=f"{con} con ubicación"),
+            html.Ul([html.Li(f"{t} ({g})") for t, g in zip(sin["titulo"].head(8), sin["grupo"].head(8))]),
+        ],
+        className="sin-mapa",
+    )
+
+
 @dash.callback(
     Output("mapa", "figure"), Output("lista", "children"), Output("resumen", "children"),
     Input("f-cuando", "value"), Input("f-tipos", "value"), Input("f-distrito", "value"), Input("f-publico", "value"),
@@ -65,6 +82,9 @@ def actualizar(cuando, tipos, distrito, publico, extras, barrio, ancho=None):
         otros = len(filtrar(ev, rango, barrio=barrio, en_cartel=True, **base)) - len(fechados)
         if otros > 0:
             resumen.append(html.Span(f"+{otros} en cartel (exposiciones y larga duración): actívalas con «En cartel»", className="nota"))
+    aviso = _aviso_sin_mapa(fechados)
+    if aviso:
+        resumen.append(aviso)
     if barrio:
         resumen.append(html.Button("Ver todos los barrios", id="quitar-barrio", className="boton boton-peq"))
     if n == 0:

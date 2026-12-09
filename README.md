@@ -27,7 +27,7 @@ La agenda cultural y de ocio del Ayuntamiento tiene casi 1.500 actividades en un
 
 **Vecinos.** Mapa de barrios coloreado por número de eventos, con un punto por actividad según su tipo. Filtros por cuándo (hoy, esta semana, fin de semana, 30 días), tipo, distrito, público, gratis, accesible y «en cartel». Un clic en un barrio acerca el mapa y filtra la lista, que muestra fecha, sede, precio, accesibilidad y afluencia prevista.
 
-**Ayuntamiento.** Cifras clave de déficit, rejilla de barrios por tipo de actividad, mapa de la brecha y ranking de dónde actuar primero. Un simulador calcula qué le corresponde a cada barrio si cambia su población. Una sección de tipos de barrio compara cada uno con los cinco más parecidos, y el planificador reparte actividades nuevas entre barrios y tipos, con coste estimado y descarga en CSV.
+**Ayuntamiento.** Cifras clave de déficit, rejilla de barrios por tipo de actividad, mapa de la brecha y ranking de dónde actuar primero. Un bloque de agenda muestra cuándo se concentra la oferta: por día y por día de la semana y hora. Un simulador calcula qué le corresponde a un barrio, a un distrito o a todo Madrid si cambia su población. Una sección de tipos de barrio compara cada uno con los cinco más parecidos, y el planificador reparte actividades nuevas entre barrios y tipos, con coste estimado y descarga en CSV.
 
 **Metodología.** Fuentes, pasos del pipeline, modelos con sus métricas, límites y lo que se probó y se descartó.
 
@@ -88,5 +88,5 @@ Servicio web de Python en Render (`render.yaml`) con `gunicorn app:server`. Cada
 
 - La agenda es una foto del día de la descarga (unas 5 semanas de oferta) y no se actualiza sola.
 - Solo cuenta la programación municipal: «menos oferta» significa menos oferta municipal.
-- El 11 % de los eventos no tiene coordenadas y no sale en el mapa.
+- El 11 % de los eventos no tiene coordenadas y no sale en el mapa (la app lo avisa y lo lista).
 - Los dos primeros modelos aprenden de datos enriquecidos y la brecha del Ayuntamiento se apoya en una demanda enriquecida: es una maqueta que demuestra el método, no sirve para tomar decisiones reales.

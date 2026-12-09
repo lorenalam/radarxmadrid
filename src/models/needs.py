@@ -106,10 +106,12 @@ def predict(modelo: Pipeline, indicadores: pd.DataFrame, renta_media_std: tuple[
     return grid[["cod_barrio", "tramo", "grupo", "mes", "pob_tramo", "corresponden"]]
 
 
-def escenario_poblacion(indicadores: pd.DataFrame, cod_barrio: int, tramo: str, cambio_pct: float) -> pd.DataFrame:
-    """Copia de los indicadores con el tramo de un barrio multiplicado por (1 + cambio_pct/100)."""
+def escenario_poblacion(indicadores: pd.DataFrame, cod_barrio: int | list[int], tramo: str, cambio_pct: float) -> pd.DataFrame:
+    """Copia de los indicadores con el tramo de uno o varios barrios multiplicado por (1 + cambio_pct/100)."""
     out = indicadores.copy()
-    out.loc[out["cod_barrio"] == cod_barrio, tramo] = (out.loc[out["cod_barrio"] == cod_barrio, tramo] * (1 + cambio_pct / 100)).round()
+    cods = [cod_barrio] if isinstance(cod_barrio, (int, np.integer)) else list(cod_barrio)
+    esta = out["cod_barrio"].isin(cods)
+    out.loc[esta, tramo] = (out.loc[esta, tramo] * (1 + cambio_pct / 100)).round()
     return out
 
 

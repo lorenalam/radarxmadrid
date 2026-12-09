@@ -1,4 +1,5 @@
 """Indicadores de la vista del Ayuntamiento: brecha entre oferta real y oferta que corresponde."""
+import numpy as np
 import pandas as pd
 
 from src.data import store
@@ -46,18 +47,20 @@ def matriz(df: pd.DataFrame, n: int = 15) -> pd.DataFrame:
     return m
 
 
-def necesidad_barrio(cod_barrio: int, tramo: str, mes: int) -> pd.Series:
-    """Actividades al mes que le corresponden al barrio, por tipo (modelo, enriquecido)."""
+def necesidad_barrio(cods: int | list[int], tramo: str, mes: int) -> pd.Series:
+    """Actividades al mes que le corresponden a un barrio (o a un conjunto), por tipo (modelo, enriquecido)."""
     n = store.necesidades()
-    sel = n[(n["cod_barrio"] == cod_barrio) & (n["tramo"] == tramo) & (n["mes"] == mes)]
-    return sel.set_index("grupo")["corresponden"]
+    cods = [cods] if isinstance(cods, (int, np.integer)) else list(cods)
+    sel = n[n["cod_barrio"].isin(cods) & (n["tramo"] == tramo) & (n["mes"] == mes)]
+    return sel.groupby("grupo")["corresponden"].sum()
 
 
-def escenario(cod_barrio: int, tramo: str, mes: int, cambio_pct: float) -> pd.Series:
+def escenario(cods: int | list[int], tramo: str, mes: int, cambio_pct: float) -> pd.Series:
     """Lo mismo con la población del tramo cambiada en cambio_pct % (reentrena nada: solo predice)."""
+    cods = [cods] if isinstance(cods, (int, np.integer)) else list(cods)
     ind = store.barrios()
-    ind = ind[ind["cod_barrio"] == cod_barrio]
-    ind = needs.escenario_poblacion(ind, cod_barrio, tramo, cambio_pct)
+    ind = ind[ind["cod_barrio"].isin(cods)]
+    ind = needs.escenario_poblacion(ind, cods, tramo, cambio_pct)
     m = store.modelo_necesidades()
     pred = needs.predict(m["modelo"], ind, tuple(m["renta_media_std"]))
     pred = pred[(pred["tramo"] == tramo) & (pred["mes"] == mes)].copy()

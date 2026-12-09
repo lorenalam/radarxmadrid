@@ -216,3 +216,15 @@ ol.met-lista li::before { content: counter(paso); position: absolute; left: 0; t
 .panel-azul { border-top: 12px solid #0072B2; }
 .plan-herramienta { border-top-color: #0072B2; background: #E6F1F8; }
 .banner-azul .chip { color: var(--ink); background: var(--card); }
+
+/* Caja del barrio elegido en «Tipos de barrio» */
+.caja-barrio { border: 3px solid var(--ink); border-left: 12px solid var(--ink); background: var(--card); padding: 12px 16px; margin: 16px 0 8px; }
+.caja-barrio h4 { margin: 0 0 4px; font-size: 20px; }
+.caja-barrio p { margin: 0; font-weight: 600; }
+.selector-barrio { max-width: 340px; margin: 4px 0 8px; }
+/* Aviso de eventos sin ubicación */
+.sin-mapa { flex-basis: 100%; border: 2px dashed var(--ink); padding: 8px 12px; font-size: 14px; background: var(--card); }
+.sin-mapa summary { cursor: pointer; font-weight: 600; }
+.sin-mapa-barra { display: flex; height: 10px; border: 2px solid var(--ink); margin: 6px 0; }
+.sin-mapa-barra i { background: var(--ink); }
+.sin-mapa ul { margin: 6px 0 0; padding-left: 18px; max-height: 160px; overflow: auto; }

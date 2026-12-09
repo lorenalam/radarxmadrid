@@ -2,6 +2,7 @@
 import dash
 from dash import Input, Output, State, ctx, dcc, html, no_update
 
+from src.components.agenda import panel_agenda
 from src.components.kpi import chip_origen, kpi
 from src.components.planner import panel_planificador
 from src.components.tipos import panel_tipos
@@ -14,6 +15,8 @@ from src.viz import theme
 dash.register_page(__name__, path="/ayuntamiento", title="RadarXmadrid · Ayuntamiento")
 
 _DISTRITOS = sorted(store.barrios()["distrito"].unique())
+_BARRIOS = store.barrios().sort_values("barrio")
+_OPCIONES_BARRIO = [{"label": "Todos los barrios", "value": 0}] + [{"label": b.split(" - ")[0], "value": int(c)} for c, b in zip(_BARRIOS["cod_barrio"], _BARRIOS["barrio"])]
 _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 _GRAFICO = {"displayModeBar": False}
 _AYUDA = (
@@ -53,6 +56,7 @@ layout = html.Main(
                 html.Section(
                     [
                         html.H3(id="ay-detalle-titulo"),
+                        dcc.Dropdown(id="ay-corr-barrio", options=_OPCIONES_BARRIO, value=0, clearable=False, searchable=True, className="selector selector-barrio", placeholder="Elige un barrio"),
                         html.Div(
                             [
                                 dcc.RadioItems(id="ay-tramo", options=[{"label": v, "value": k} for k, v in gap.TRAMOS.items()], value="pob_0_14", className="chips", inline=True),
@@ -71,6 +75,7 @@ layout = html.Main(
             ],
             className="ay-fila ay-fila-2",
         ),
+        panel_agenda(),
         panel_tipos(),
         panel_planificador(),
         dcc.Store(id="ay-barrio"),
@@ -121,18 +126,24 @@ def barrio_de_click(origen: str, click: dict) -> int:
     return int(p["location"])
 
 
+# Un clic en el mapa, la rejilla o el ranking elige también el barrio de «Qué le corresponde».
+dash.clientside_callback("function(c) { return c ? c : window.dash_clientside.no_update; }", Output("ay-corr-barrio", "value"), Input("ay-barrio", "data"))
+
+
 @dash.callback(
     Output("ay-detalle-titulo", "children"), Output("ay-necesidades", "figure"), Output("ay-escenario", "children"),
-    Input("ay-barrio", "data"), Input("ay-distrito", "value"), Input("ay-tramo", "value"), Input("ay-mes", "value"), Input("ay-pct", "value"),
+    Input("ay-corr-barrio", "value"), Input("ay-distrito", "value"), Input("ay-tramo", "value"), Input("ay-mes", "value"), Input("ay-pct", "value"),
 )
-def detalle(elegido, distrito, tramo, mes, pct):
-    sel = gap.barrio_efectivo(_df(distrito), elegido)
-    nombre = store.barrios().set_index("cod_barrio").loc[sel, "barrio"].split(" - ")[0]
-    base = gap.necesidad_barrio(sel, tramo, mes)
-    esc = gap.escenario(sel, tramo, mes, pct)
+def detalle(barrio, distrito, tramo, mes, pct):
+    todos = barrio in (0, None)
+    cods = sorted(_df(distrito)["cod_barrio"].unique()) if todos else int(barrio)
+    nombre = (distrito or "Madrid") if todos else store.barrios().set_index("cod_barrio").loc[cods, "barrio"].split(" - ")[0]
+    base = gap.necesidad_barrio(cods, tramo, mes)
+    esc = gap.escenario(cods, tramo, mes, pct)
     dif = esc.sum() - base.sum()
+    alcance = "En todos los barrios de " + nombre if todos else nombre
     texto = (
-        f"Con {pct:+d} % de población de {gap.TRAMOS[tramo]} años, le corresponden {esc.sum():.1f} actividades al mes ({dif:+.1f})."
+        f"{alcance}, con {pct:+d} % de población de {gap.TRAMOS[tramo]} años, corresponden {esc.sum():.1f} actividades al mes ({dif:+.1f})."
         if pct else f"A {nombre} le corresponden {base.sum():.1f} actividades al mes para {gap.TRAMOS[tramo]} años. Mueve el control para simular un cambio de población."
     )
     return f"Qué le corresponde a {nombre}", fig_gap.necesidades(base, esc), texto

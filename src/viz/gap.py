@@ -2,7 +2,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 
-from src.logic import gap
+from src.logic import agenda, gap
 from src.viz import theme
 
 CORTO = {"Cursos y letras": "Cursos", "Exposiciones y cine": "Expos.", "Familiar e infantil": "Familiar", "Fiestas y Navidad": "Fiestas"}
@@ -213,4 +213,36 @@ def perfil_puntos(d: pd.DataFrame, nombre: str) -> go.Figure:
     fig.update_xaxes(title=dict(text="Frente a la media de Madrid (0)", standoff=16), automargin=True, ticklabelstandoff=6, zeroline=False)
     fig.update_yaxes(automargin=True, ticklabelstandoff=12)
     fig.update_layout(margin=dict(l=8, r=16, t=36, b=8), height=360, legend=dict(orientation="h", y=1.12, x=0))
+    return fig
+
+
+def oferta_diaria(t: pd.DataFrame) -> go.Figure:
+    """Actividades por día, apiladas por tipo (área); el fin de semana va sombreado."""
+    fig = go.Figure()
+    for tipo in [x for x in theme.COLOR_TIPO if x in t.columns]:
+        fig.add_trace(go.Scatter(
+            x=t.index, y=t[tipo], name=tipo, stackgroup="uno", mode="lines", line=dict(width=1.5, color=theme.TINTA), fillcolor=theme.COLOR_TIPO[tipo][0],
+            hovertemplate=f"{tipo}: %{{y}}<extra></extra>",
+        ))
+    for dia in t.index[t.index.dayofweek == 5]:
+        fig.add_vrect(x0=dia - pd.Timedelta(hours=12), x1=dia + pd.Timedelta(hours=36), fillcolor="#101820", opacity=0.07, line_width=0, layer="below")
+    fig.update_xaxes(tickformat="%-d %b", dtick=7 * 86400000, tickangle=0, automargin=True, ticklabelstandoff=6)
+    fig.update_yaxes(title=dict(text="Actividades por día", standoff=16), automargin=True, ticklabelstandoff=6)
+    fig.update_layout(margin=dict(l=8, r=16, t=16, b=8), height=420, hovermode="x unified", legend=dict(orientation="h", y=-0.2, yanchor="top", x=0, font=dict(size=12)))
+    return fig
+
+
+def semana_hora_mapa(t: pd.DataFrame) -> go.Figure:
+    """Mapa de calor: día de la semana por hora de inicio (gris: cuanta más oferta, más oscuro)."""
+    horas = [f"{h}h" for h in t.columns]
+    horas[0], horas[-1] = f"≤{t.columns[0]}h", f"≥{t.columns[-1]}h"
+    fig = go.Figure(go.Heatmap(
+        z=t.values, x=horas, y=[d[:3] for d in agenda.DIAS], xgap=3, ygap=3, showscale=False,
+        colorscale=[[i / (len(theme.SECUENCIAL) - 1), c] for i, c in enumerate(theme.SECUENCIAL)],
+        text=[[str(v) if v else "" for v in fila] for fila in t.values], texttemplate="%{text}", textfont=dict(size=12),
+        hovertemplate="%{y} a las %{x}: %{z} actividades<extra></extra>",
+    ))
+    fig.update_yaxes(autorange="reversed", automargin=True, ticklabelstandoff=10)
+    fig.update_xaxes(automargin=True, ticklabelstandoff=6, side="top")
+    fig.update_layout(margin=dict(l=8, r=16, t=40, b=8), height=380)
     return fig
