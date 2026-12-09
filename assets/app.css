@@ -228,3 +228,7 @@ ol.met-lista li::before { content: counter(paso); position: absolute; left: 0; t
 .sin-mapa-barra { display: flex; height: 10px; border: 2px solid var(--ink); margin: 6px 0; }
 .sin-mapa-barra i { background: var(--ink); }
 .sin-mapa ul { margin: 6px 0 0; padding-left: 18px; max-height: 160px; overflow: auto; }
+
+/* «Dónde actuar primero»: el gráfico se centra en la caja cuando la caja de al lado es más alta */
+.panel-bermellon { display: flex; flex-direction: column; }
+.panel-bermellon > .dash-graph, .panel-bermellon > div:has(.js-plotly-plot) { margin-block: auto; width: 100%; }
