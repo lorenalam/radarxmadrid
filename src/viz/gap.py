@@ -180,17 +180,37 @@ def tipos_brecha(resumen: pd.DataFrame) -> go.Figure:
 
 
 def parecidos_barras(d: pd.DataFrame) -> go.Figure:
-    """Oferta por 1.000 habitantes del barrio elegido (negro) frente a los barrios más parecidos."""
+    """Oferta por 1.000 habitantes del barrio elegido (negro) frente a los barrios más parecidos, con su media como línea."""
+    media = d.loc[~d["elegido"], "reales_por_1000"].mean()
     d = d.iloc[::-1]
     colores = [theme.TINTA if e else "#BDBDBD" for e in d["elegido"]]
     fig = go.Figure(
         go.Bar(
             x=d["reales_por_1000"], y=[_corto(b, 26) for b in d["barrio"]], orientation="h", marker=dict(color=colores, line=dict(color=theme.TINTA, width=2)),
-            text=[f"{v:.2f}" for v in d["reales_por_1000"]], textposition="outside", cliponaxis=False,
-            hovertemplate="<b>%{y}</b><br>%{x:.2f} actividades por 1.000 habitantes<extra></extra>",
+            text=[f"{v:.2f} · {r:.0f} act." for v, r in zip(d["reales_por_1000"], d["reales"])], textposition="outside", cliponaxis=False,
+            customdata=d["pob_total"], hovertemplate="<b>%{y}</b><br>%{x:.2f} actividades por 1.000 habitantes<br>%{customdata:,.0f} habitantes<extra></extra>",
         )
     )
-    fig.update_xaxes(title=dict(text="Actividades de las próximas 5 semanas por 1.000 habitantes", standoff=16), automargin=True, ticklabelstandoff=6, rangemode="tozero")
+    fig.add_vline(x=media, line=dict(color=theme.SENAL, width=3, dash="dash"), annotation_text=f"Media de parecidos: {media:.2f}", annotation_position="top", annotation_font=dict(size=12))
+    fig.update_xaxes(title=dict(text="Actividades por 1.000 habitantes", standoff=16), automargin=True, ticklabelstandoff=6, rangemode="tozero")
     fig.update_yaxes(automargin=True, ticklabelstandoff=12)
-    fig.update_layout(margin=dict(l=8, r=48, t=12, b=8), height=360, bargap=0.35)
+    fig.update_layout(margin=dict(l=8, r=90, t=36, b=8), height=360, bargap=0.35)
+    return fig
+
+
+def perfil_puntos(d: pd.DataFrame, nombre: str) -> go.Figure:
+    """Por qué se parecen: cada característica del barrio (negro) y de sus parecidos (gris), en desviaciones respecto a la media de Madrid."""
+    d = d.iloc[::-1]
+    y = [_corto(c, 26) for c in d["caracteristica"]]
+    fig = go.Figure()
+    for i, (a, b) in enumerate(zip(d["barrio"], d["parecidos"])):
+        fig.add_shape(type="line", x0=a, x1=b, y0=y[i], y1=y[i], line=dict(color="#8A8A8A", width=3), layer="below")
+    fig.add_trace(go.Scatter(x=d["parecidos"], y=y, mode="markers", name="Barrios parecidos (media)", marker=dict(size=14, color="#BDBDBD", line=dict(color=theme.TINTA, width=2)),
+                             hovertemplate="Parecidos: %{x:+.1f}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=d["barrio"], y=y, mode="markers", name=_corto(nombre, 22), marker=dict(size=14, symbol="square", color=theme.TINTA),
+                             hovertemplate="Barrio: %{x:+.1f}<extra></extra>"))
+    fig.add_vline(x=0, line=dict(color=theme.TINTA, width=1))
+    fig.update_xaxes(title=dict(text="Frente a la media de Madrid (0)", standoff=16), automargin=True, ticklabelstandoff=6, zeroline=False)
+    fig.update_yaxes(automargin=True, ticklabelstandoff=12)
+    fig.update_layout(margin=dict(l=8, r=16, t=36, b=8), height=360, legend=dict(orientation="h", y=1.12, x=0))
     return fig

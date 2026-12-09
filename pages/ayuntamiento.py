@@ -176,7 +176,7 @@ def descargar(_clics, distrito, n, tipo, estrategia):
 
 
 @dash.callback(
-    Output("tp-titulo", "children"), Output("tp-texto", "children"), Output("tp-parecidos", "figure"),
+    Output("tp-titulo", "children"), Output("tp-texto", "children"), Output("tp-parecidos", "figure"), Output("tp-perfil", "figure"),
     Input("ay-barrio", "data"), Input("ay-distrito", "value"),
 )
 def barrios_parecidos(elegido, distrito):
@@ -190,4 +190,4 @@ def barrios_parecidos(elegido, distrito):
         texto = f"{nombre} ({tipo.lower()}) tiene {propio:.2f} actividades por 1.000 habitantes; los barrios que más se le parecen, {media:.2f} de media."
     else:
         texto = f"{nombre} ({tipo.lower()}) tiene {propio:.2f} actividades por 1.000 habitantes; los barrios que más se le parecen, {media:.2f} de media: no destaca por tener menos."
-    return f"{nombre} frente a los barrios que más se le parecen", texto, fig_gap.parecidos_barras(d)
+    return f"{nombre} frente a los barrios que más se le parecen", texto, fig_gap.parecidos_barras(d), fig_gap.perfil_puntos(logica_tipos.perfil_comparado(t, sel), nombre)

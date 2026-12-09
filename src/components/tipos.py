@@ -54,7 +54,13 @@ def panel_tipos() -> html.Section:
             ),
             html.H4(id="tp-titulo", className="plan-sub"),
             html.P(id="tp-texto", className="resumen-escenario"),
-            html.Div(dcc.Graph(id="tp-parecidos", config=_GRAFICO), role="img", **{"aria-label": "Oferta por 1.000 habitantes del barrio elegido frente a los cinco barrios más parecidos."}),
+            html.Div(
+                [
+                    html.Div([html.H4("¿Cuánta oferta tienen?", className="plan-sub"), html.Div(dcc.Graph(id="tp-parecidos", config=_GRAFICO), role="img", **{"aria-label": "Oferta por 1.000 habitantes del barrio elegido frente a los cinco barrios más parecidos."})]),
+                    html.Div([html.H4("¿Por qué se parecen?", className="plan-sub"), html.Div(dcc.Graph(id="tp-perfil", config=_GRAFICO), role="img", **{"aria-label": "Perfil del barrio elegido frente a la media de los cinco barrios más parecidos, en las ocho características usadas para agruparlos."})]),
+                ],
+                className="tipos-fila",
+            ),
         ],
         className="panel plan panel-azul",
     )

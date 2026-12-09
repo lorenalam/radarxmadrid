@@ -41,3 +41,8 @@ def test_resumen_y_parecidos(t):
     assert r["barrios"].sum() == 131
     d = logica.con_parecidos(t, brecha, int(brecha["cod_barrio"].iloc[0]))
     assert d["elegido"].to_list() == [True] + [False] * 5
+
+
+def test_perfil_comparado_tiene_las_ocho_caracteristicas(t):
+    d = logica.perfil_comparado(t, int(t.barrios["cod_barrio"].iloc[0]))
+    assert len(d) == len(typology.CARACTERISTICAS) and d[["barrio", "parecidos"]].notna().all().all()

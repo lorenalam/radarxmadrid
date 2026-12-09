@@ -31,3 +31,11 @@ def con_parecidos(t: typology.Tipologia, brecha: pd.DataFrame, cod_barrio: int, 
     out = d.loc[codigos].reset_index()
     out["elegido"] = out["cod_barrio"] == cod_barrio
     return out.merge(t.barrios[["cod_barrio", "tipo"]], on="cod_barrio")
+
+
+def perfil_comparado(t: typology.Tipologia, cod_barrio: int, n: int = 5) -> pd.DataFrame:
+    """Por característica: valor tipificado del barrio elegido y media de sus parecidos (0 = media de Madrid)."""
+    vecinos = typology.parecidos(t, cod_barrio, n).index
+    return pd.DataFrame(
+        {"caracteristica": [typology.CARACTERISTICAS[c] for c in t.z.columns], "barrio": t.z.loc[cod_barrio].values, "parecidos": t.z.loc[vecinos].mean().values}
+    )
