@@ -28,7 +28,7 @@ Tres modelos de scikit-learn; los dos primeros se entrenan con `PYTHONPATH=. ven
 - **Salidas**: `necesidades_barrio.csv` (barrio x tramo x tipo x mes) y `brecha_actual.csv`.
 
 ## Lo que se ha descartado y por qué
-Ver `docs/AUDITORIA.md` (la oferta no sigue a la población, por lo que un "déficit" predicho no es defendible) y `docs/ENRIQUECIDOS.md` (el clasificador de público falla por datos no ausentes al azar). El precio orientativo (`src/data/pricing.py`) es una estimación jerárquica validada con datos reales (AUC 0,98), no un modelo de aprendizaje.
+Ver `docs/ENRIQUECIDOS.md` (el clasificador de público falla por datos no ausentes al azar). El precio orientativo (`src/data/pricing.py`) es una estimación jerárquica validada con datos reales (AUC 0,98), no un modelo de aprendizaje.
 
 
 ## Tercer modelo: tipos de barrio (K-Means)

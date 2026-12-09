@@ -61,7 +61,7 @@ Tarjetas idénticas con la misma sombra y degradados de adorno; etiquetas en may
 
 ## 2. Dirección visual: Placa con color (decidida 2026-12-08)
 
-Inspirada en la placa de calle: contornos gruesos, rectángulos rectos, rotulación clara. Sobre ella, **una regla de color**: el **gris indica cantidad** y el **color indica tipo de actividad**. Nunca se mezclan en el mismo gráfico. Maqueta de referencia: `docs/mockups/direccion_4_placa_color.html`.
+Inspirada en la placa de calle: contornos gruesos, rectángulos rectos, rotulación clara. Sobre ella, **una regla de color**: el **gris indica cantidad** y el **color indica tipo de actividad**. Nunca se mezclan en el mismo gráfico.
 
 ### Tokens base
 | Token | Valor | Uso | Contraste |
@@ -99,10 +99,6 @@ Inspirada en la placa de calle: contornos gruesos, rectángulos rectos, rotulaci
 - Bordes de 2-3 px `ink`, esquinas rectas (radio 0-2 px), sin sombras. El grosor jerarquiza: 3 px en paneles, 2 px en chips y botones.
 - Espaciado en múltiplos de 8 px, texto base de 15 px, objetivos táctiles de 40 px o más.
 - Botón activo: fondo `ink` y texto blanco. Foco de teclado: contorno de 3 px `signal` con borde `ink`.
-
-### Descartadas (Madroño, Placa y Verbena tienen maqueta en `docs/mockups/`)
-- **Azulejo** (azul institucional) y **Madroño** (verde y ocre): correctas, pero menos propias. Madroño fue la primera elegida y se sustituyó por Placa con color.
-- **Verbena** (modo oscuro): vistosa, pero no encaja con la lectura diurna de una agenda; el modo oscuro queda como extra si sobra tiempo.
 
 ## 3. Layouts: elige uno por vista
 
