@@ -1,6 +1,6 @@
 # Modelos de machine learning
 
-Dos modelos de scikit-learn, entrenados con `PYTHONPATH=. venv/bin/python -m src.models.train` (tras el pipeline y las capas enriquecidas). Modelos en `models/`, métricas en `models/metricas.json`, salidas para la app en `data/enriched/`. Se entrenan en el pipeline, no en los callbacks de Dash.
+Tres modelos de scikit-learn; los dos primeros se entrenan con `PYTHONPATH=. venv/bin/python -m src.models.train` (tras el pipeline y las capas enriquecidas). Modelos en `models/`, métricas en `models/metricas.json`, salidas para la app en `data/enriched/`. Se entrenan en el pipeline, no en los callbacks de Dash.
 
 > **Aviso para la presentación y para la app:** los dos modelos se apoyan en capas **enriquecidas** (ocupación y demanda). Reproducen las reglas con las que se generaron: demuestran el método, no descubren nada sobre Madrid.
 
