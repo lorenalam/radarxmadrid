@@ -74,35 +74,19 @@ tests/              pruebas con pytest
 docs/               datos, diseño, modelos y enriquecimiento
 ```
 
-## Puesta en marcha
-
-```bash
-python3 -m venv venv
-venv/bin/pip install -r requirements-dev.txt
-venv/bin/python app.py
-```
-
-La aplicación queda en http://127.0.0.1:8050. Los datos procesados y los modelos ya están en el repositorio. Para regenerarlos hacen falta los ficheros de [data/raw/LEEME_descargas.md](data/raw/LEEME_descargas.md):
-
-```bash
-venv/bin/python -m src.data.pipeline
-venv/bin/python -m src.enriched.generate
-PYTHONPATH=. venv/bin/python -m src.models.train
-```
-
-Pruebas:
-
-```bash
-venv/bin/python -m pytest
-```
-
 ## Despliegue
 
 Servicio web de Python en Render (`render.yaml`) con `gunicorn app:server`. Cada push a `main` lo redespliega. En el plan gratuito, la primera visita tras un rato de inactividad tarda unos segundos.
 
-## Limitaciones
+## Conclusiones y limitaciones
+
+**Qué cambió tras la presentación.** Cuando presenté la aplicación, David me dio feedback y lo tuve en cuenta: mejoré los modelos que había planteado al principio para conseguir algo más vistoso y útil. Para poder hacer simulaciones (el cambio de población del Ayuntamiento y el planificador de actuaciones) se enriquecieron los datos con ocupación de eventos, demanda por barrio y edad, e histórico semanal. Esos datos se generan con reglas fijas y semilla a partir de datos reales y están siempre marcados como enriquecidos.
+
+**Qué se consigue.** Una herramienta que cruza la agenda real del Ayuntamiento con el territorio y permite al vecino encontrar planes cerca de él y al Ayuntamiento ver dónde falta oferta, comparar barrios parecidos y decidir dónde programar actividades nuevas.
+
+**Limitaciones.**
 
 - La agenda es una foto del día de la descarga (unas 5 semanas de oferta) y no se actualiza sola.
 - Solo cuenta la programación municipal: «menos oferta» significa menos oferta municipal.
 - El 11 % de los eventos no tiene coordenadas y no sale en el mapa.
-- La brecha del Ayuntamiento se apoya en una demanda enriquecida: es una maqueta, no sirve para tomar decisiones reales.
+- Los dos primeros modelos aprenden de datos enriquecidos y la brecha del Ayuntamiento se apoya en una demanda enriquecida: es una maqueta que demuestra el método, no sirve para tomar decisiones reales.
